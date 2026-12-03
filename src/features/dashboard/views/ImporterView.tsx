@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
-import { AlertTriangle, ChevronRight, Droplets, Layers, Scale } from 'lucide-react';
+import { AlertTriangle, ChevronRight, Droplets, Layers, Scale, Star, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Card, FreshnessBadge, SectionHeader, StatTile, EmptyState, itemVariants, listVariants } from '../../../components/ui';
+import { useStore } from '../../../state/store';
 import type { BatchStage, FreshnessLabel } from '../../../types';
 import { BatchDrawer } from '../components/BatchDrawer';
 import { ApprovalNote, ConnectivityChip } from '../components/Chips';
@@ -20,6 +21,10 @@ export function ImporterView() {
   const [label, setLabel] = useState('');
   const [stage, setStage] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
+  // "Add to analysis" on the passport puts a batch on this watchlist.
+  const watchlist = useStore((s) => s.watchlist);
+  const toggleWatch = useStore((s) => s.toggleWatch);
+  const watched = rows.filter((r) => watchlist.includes(r.batch.id));
 
   const productOptions = useMemo(() => [...new Map(rows.map((r) => [r.product.id, r.product])).values()], [rows]);
   const filtered = rows.filter(
@@ -45,6 +50,27 @@ export function ImporterView() {
         <StatTile label={t('kpi.kgSaved')} value={total.kgSaved} unit={t('unit.kgShort')} icon={<Scale size={16} aria-hidden />} />
         <StatTile label={t('kpi.water')} value={total.waterSavedL} unit={t('unit.litres')} icon={<Droplets size={16} aria-hidden />} />
       </div>
+
+      {watched.length > 0 && (
+        <section className="mb-8" data-testid="watchlist">
+          <SectionHeader title={t('watch.title')} subtitle={t('watch.subtitle')} />
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {watched.map((r) => (
+              <li key={r.batch.id} className="flex items-start gap-2 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-amber/40">
+                <Star size={16} className="mt-1 shrink-0 fill-amber text-amber" aria-hidden />
+                <button onClick={() => setOpenId(r.batch.id)} className="min-w-0 flex-1 text-start">
+                  <span className="block font-semibold text-burgundy">{r.batch.id} · {name(r.product.name)}</span>
+                  <span className="mt-1 flex flex-wrap items-center gap-2 text-sm"><FreshnessBadge label={r.shelfLife.label} />{daysRange(r.shelfLife)}</span>
+                  <span className="mt-1 block text-sm text-ink/70">{t('col.destination')}: {destName(r)}</span>
+                </button>
+                <button onClick={() => toggleWatch(r.batch.id)} aria-label={t('watch.remove', { id: r.batch.id })} className="rounded-lg p-1 text-ink/70 hover:bg-peach/60">
+                  <X size={16} aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <SectionHeader title={t('fefo.title')} subtitle={t('fefo.subtitle')} />
       <div className="mb-4 flex flex-wrap gap-2">
@@ -86,7 +112,9 @@ export function ImporterView() {
                     className="cursor-pointer border-b border-peach/50 last:border-0 hover:bg-cream"
                   >
                     <td className="whitespace-nowrap px-4 py-3 font-semibold text-burgundy">
-                      <button onClick={(e) => { e.stopPropagation(); setOpenId(r.batch.id); }} className="hover:underline">{r.batch.id}</button>
+                      <button onClick={(e) => { e.stopPropagation(); setOpenId(r.batch.id); }} className="inline-flex items-center gap-1 hover:underline">
+                        {watchlist.includes(r.batch.id) && <Star size={13} className="fill-amber text-amber" aria-label={t('watch.title')} />}{r.batch.id}
+                      </button>
                     </td>
                     <td className="px-4 py-3">{name(r.product.name)}</td>
                     <td className="whitespace-nowrap px-4 py-3 tabular-nums">{kg(r.batch.quantityKg)}</td>

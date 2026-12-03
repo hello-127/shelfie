@@ -117,13 +117,21 @@ export function useImpactItems(includePending = false): { items: ImpactItem[]; t
     const items: ImpactItem[] = [];
     for (const row of rows) {
       const a = approvals[row.batch.id];
-      const option = a ? optionForApproval(row, a) : includePending ? row.routing.recommended : null;
+      const rec = row.routing.recommended;
+      const option = a ? optionForApproval(row, a) : includePending ? rec : null;
       if (!option) continue;
-      const summary = computeImpact([{ batch: row.batch, option, product: row.product }]);
-      items.push({ row, option, route: routeOf(option.decision), t: a?.approvedAt ?? NOW, pending: !a, summary });
+      // Approving the recommendation approves the engine's whole split plan (e.g. shop + discount + rescue leftover),
+      // so every allocated part counts. Choosing another destination sends the whole batch there.
+      const followsPlan = option.destinationId === rec.destinationId && option.decision === rec.decision;
+      const split = (row.routing.allocations ?? []).filter((o) => o.feasible && o.allocatedKg > 0);
+      const parts = followsPlan && split.length > 0 ? split : [option];
+      for (const part of parts) {
+        const summary = computeImpact([{ batch: row.batch, option: part, product: row.product, routing: row.routing }]);
+        items.push({ row, option: part, route: routeOf(part.decision), t: a?.approvedAt ?? NOW, pending: !a, summary });
+      }
     }
     items.sort((x, y) => x.t.localeCompare(y.t));
-    const total = computeImpact(items.map((i) => ({ batch: i.row.batch, option: i.option, product: i.row.product })));
+    const total = computeImpact(items.map((i) => ({ batch: i.row.batch, option: i.option, product: i.row.product, routing: i.row.routing })));
     return { items, total, rows };
   }, [rows, approvals, includePending]);
 }

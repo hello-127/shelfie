@@ -186,5 +186,10 @@
     "empty": "No decisions yet",
     "emptyBody": "Approve a recommendation on the dashboard, or switch on the preview.",
     "goDashboard": "Go to the dashboard"
+  },
+  "watch": {
+    "title": "Your analysis list",
+    "subtitle": "Batches you added from their passport with \"Add to analysis\".",
+    "remove": "Remove {{id}} from the analysis list"
   }
 }

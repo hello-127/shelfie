@@ -37,14 +37,15 @@ export default function ImpactPage() {
   }, [items, t, dateTime]);
 
   const perProduct = useMemo(() => {
-    const m = new Map<string, { product: string; kg: number; water: number; batches: number }>();
+    const m = new Map<string, { product: string; kg: number; water: number; ids: Set<string> }>();
     for (const i of items) {
       const k = i.row.product.id;
-      const cur = m.get(k) ?? { product: name(i.row.product.name), kg: 0, water: 0, batches: 0 };
-      cur.kg += i.summary.kgSaved; cur.water += i.summary.waterSavedL; cur.batches += 1;
+      const cur = m.get(k) ?? { product: name(i.row.product.name), kg: 0, water: 0, ids: new Set<string>() };
+      cur.kg += i.summary.kgSaved; cur.water += i.summary.waterSavedL; cur.ids.add(i.row.batch.id);
       m.set(k, cur);
     }
-    return [...m.values()].sort((a, b) => b.kg - a.kg);
+    // A split batch has several items: count each batch once.
+    return [...m.values()].map(({ ids, ...v }) => ({ ...v, batches: ids.size })).sort((a, b) => b.kg - a.kg);
   }, [items, name]);
 
   const routeLabel = (r: string) => t(`impact.route.${r}`);
