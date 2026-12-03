@@ -63,6 +63,13 @@ export function routeBatch(batch: Batch, ctx: RouteContext): RoutingResult {
 
     if (!sl.safe) reasons.push({ code: 'batch_unsafe' });
     if (isUseBy && !dest.acceptsUseBy) reasons.push({ code: 'use_by_not_accepted' });
+    if (isUseBy && dest.type === 'rescue' && dest.acceptsUseBy) {
+      const brokenChain = sl.reasons.some((r) => r.code === 'temp_excursion' || r.code === 'severe_excursion');
+      if (brokenChain) reasons.push({ code: 'rescue_cold_chain_broken' });
+      const daysToUseByOnArrival = useByMs !== undefined ? (useByMs - nowMs) / 864e5 - dest.travelHours / 24 : Infinity;
+      if (daysToUseByOnArrival < cfg.rescueUseByMinDays)
+        reasons.push({ code: 'rescue_use_by_too_close', params: { needed: cfg.rescueUseByMinDays, onArrival: round1(Math.max(0, daysToUseByOnArrival)) } });
+    }
     if (useByMs !== undefined && nowMs + dest.travelHours * HOUR_MS >= useByMs)
       reasons.push({ code: 'use_by_before_arrival', params: { useBy: sl.useBy ?? '' } });
     if (onArrP10 < dest.minDaysOnArrival)

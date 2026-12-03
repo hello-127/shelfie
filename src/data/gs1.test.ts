@@ -17,8 +17,9 @@ describe('gs1', () => {
     expect(digitalLinkPath('00012345600012', 'L1')).toBe('/01/00012345600012/10/L1');
   });
   it('dataset has the agreed shape', () => {
-    expect(batches).toHaveLength(16);
-    expect(batches.filter((b) => b.productId === 'strawberry')).toHaveLength(12);
-    expect(batches.filter((b) => b.stage === 'in_transit' && b.connectivity === 'live')).toHaveLength(2);
+    expect(batches).toHaveLength(17);
+    expect(batches.filter((b) => b.productId === 'chicken')).toHaveLength(8);
+    expect(batches.filter((b) => b.productId === 'tomato')).toHaveLength(7);
+    expect(batches.filter((b) => b.stage === 'in_transit' && b.connectivity === 'live')).toHaveLength(3);
   });
 });

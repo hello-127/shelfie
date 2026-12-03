@@ -1,31 +1,36 @@
 // Every engine constant lives here, each with its source or rationale. Owner: chat 2.
 // Values marked "estimate" are engineering judgement for the prototype, not literature.
-import type { DestinationType, Range3 } from '../types';
+import type { DestinationType, Kinetics, Range3 } from '../types';
 
 // ---------------------------------------------------------------------------
 // 1. Product calibration (mirrored in src/data/products.json; a test keeps them in sync)
 // ---------------------------------------------------------------------------
 
 /*
- * STRAWBERRY Q10 DERIVATION (UC Davis Postharvest Technology Center, "Strawberry: Recommendations
- * for Maintaining Postharvest Quality"; USDA Agriculture Handbook 66, 2016, "Strawberry").
- *
- * Respiration (ml CO2 / kg / h):  0 C: 6-10   10 C: 25-50   20 C: 50-100
- * Deterioration rate is taken proportional to respiration (standard postharvest assumption).
- *
- * Q10 over 0 -> 20 C:  Q10 = (R20 / R0)^(10/20) = sqrt(R20 / R0)
- *   lowest ratio   R20/R0 = 50 / 10  = 5.0   -> Q10 = sqrt(5.0)  = 2.24  (min)
- *   midpoint ratio R20/R0 = 75 / 8   = 9.4   -> Q10 = sqrt(9.4)  = 3.06
- *   highest ratio  R20/R0 = 100 / 6  = 16.7  -> Q10 = sqrt(16.7) = 4.08  (max)
- * Cross-check: UC Davis states room temperature deteriorates "about 10x faster than 0 C"
- *   -> Q10 = sqrt(10) = 3.16. Mode = 3.1 (between the respiration midpoint and the 10x rule).
- * Note: the 0 -> 10 C step alone gives Q10 of 2.5-8.3 (strawberry is most temperature-sensitive near 0 C);
- * a single Q10 over 0-20 C is a deliberate simplification documented in docs/model.md.
- *
- * Base shelf life at 0 C, 90-95% RH: USDA HB66 / UC Davis give roughly 5-10 days (about 7 days typical).
+ * CHICKEN (chilled raw poultry, tray-packed). Spoilage = growth of spoilage bacteria (mainly Pseudomonas spp.).
+ * Temperature dependence: Ratkowsky square-root model (Ratkowsky et al. 1982, J. Bacteriol. 149:1-5):
+ *   sqrt(mu_max) = b (T - Tmin)  =>  relative rate vs the ideal temperature = ((T - Tmin) / (Tideal - Tmin))^2.
+ * Tmin -9 / -7 / -5 C: typical range reported for psychrotrophic spoilage bacteria on chilled meat and poultry
+ *   (estimate; replaced by the model trained on ComBase growth records once that file is available: scripts/train-chicken.ts).
+ * Base shelf life at 0 C 7 / 9 / 12 days: estimate; with Tmin -7 C it gives about 4 days at 4 C, in line with
+ *   common guidance for raw chilled chicken.
+ * Ideal temperature 0 C (team matrix: -1 to 2 C). Use-by printed 10 days after packing (estimate).
+ * Safety gate: above 8 C for more than 4 h (UK Food Standards Agency chill-control guidance: 8 C legal limit,
+ *   one period of up to 4 h out of temperature control).
  */
-export const STRAWBERRY_Q10: Range3 = { min: 2.2, mode: 3.1, max: 4.1 };
-export const STRAWBERRY_BASE_DAYS_0C: Range3 = { min: 5, mode: 7, max: 10 };
+export const CHICKEN_TMIN_C: Range3 = { min: -9, mode: -7, max: -5 };
+
+/*
+ * TOMATO (ripening, light-red to red), best before.
+ * Q10 1.9 / 2.2 / 2.6: centred on 2.18, the Q10 measured for tomato soluble-solids change
+ *   (Rona Teknik Pertanian 2019, DOAJ 7f52c18003ad4586a7b498c3da6c95f3).
+ * Ideal 10 C, 85-95 % RH: USDA Agriculture Handbook 66 (ripe tomatoes 7-10 C; mature-green 12.5 C) and
+ *   Western Australia DPIRD storage table (85-95 % RH). Team matrix: 7-13 C for climacteric fruit.
+ * Base life at 10 C 6 / 9 / 13 days: estimate from HB66 / DPIRD (firm-ripe 3-7 days to about 2 weeks).
+ * Chilling injury: tomatoes are chill-sensitive; below 8 C the spoilage rate is tripled (estimate - injury shows
+ *   as pitting and poor ripening after the cold).
+ */
+export const TOMATO_Q10: Range3 = { min: 1.9, mode: 2.2, max: 2.6 };
 
 export interface ProductCalibration {
   idealTempC: number;
@@ -37,21 +42,35 @@ export interface ProductCalibration {
   waterFootprintLPerKg: number;
   /** Severe-excursion safety gate (continuous time above threshold). */
   severeExcursion: { aboveC: number; forHours: number };
+  kinetics?: Kinetics;
+  chilling?: { belowC: number; factor: number };
+  useByDays?: number;
 }
 
 export const PRODUCT_CALIBRATION: Record<string, ProductCalibration> = {
-  strawberry: {
-    // UC Davis Postharvest: ideal 0 C, 90-95% RH.
+  chicken: {
     idealTempC: 0,
-    baseShelfLifeDays: STRAWBERRY_BASE_DAYS_0C,
-    q10: STRAWBERRY_Q10,
-    humidityOptimal: [90, 95],
-    // TODO-VERIFY: Mekonnen & Hoekstra 2011 (HESS 15:1577) strawberry value not confirmed in one lookup
-    // (a figure of 347 L/kg is widely quoted but unverified here). Using the paper's global FRUIT average
-    // (~962 m3/t = 962 L/kg) until verified against the paper's crop table.
-    waterFootprintLPerKg: 962,
-    // Estimate: >30 C for more than 4 h continuously (Qatar port tarmac) -> quality/safety gate.
-    severeExcursion: { aboveC: 30, forHours: 4 },
+    baseShelfLifeDays: { min: 7, mode: 9, max: 12 },
+    // Not used by the square-root model; kept for the routing last-mile factor if lastMileTempC is set.
+    q10: { min: 2.5, mode: 3, max: 3.5 },
+    // Tray-packed: only dry air matters a little (surface drying, team matrix).
+    humidityOptimal: [70, 100],
+    // Mekonnen & Hoekstra 2012 (Ecosystems 15:401), chicken meat global average 4325 L/kg.
+    waterFootprintLPerKg: 4325,
+    severeExcursion: { aboveC: 8, forHours: 4 },
+    kinetics: { model: 'sqrt', tMinC: CHICKEN_TMIN_C },
+    useByDays: 10,
+  },
+  tomato: {
+    idealTempC: 10,
+    baseShelfLifeDays: { min: 6, mode: 9, max: 13 },
+    q10: TOMATO_Q10,
+    humidityOptimal: [85, 95],
+    // Mekonnen & Hoekstra 2011 (HESS 15:1577), tomato global average 214 L/kg.
+    waterFootprintLPerKg: 214,
+    // Estimate: above 35 C for more than 6 h (sun-exposed quay) -> unsafe/unsellable.
+    severeExcursion: { aboveC: 35, forHours: 6 },
+    chilling: { belowC: 8, factor: 3 },
   },
   lettuce: {
     // PREVIEW, estimated. USDA HB66 lettuce: 0 C, 98-100% RH, ~2-3 weeks storage.
@@ -167,6 +186,12 @@ export const ROUTING = {
   /** Sell-through reason bands. */
   highDemandSellThrough: 0.8,
   lowDemandSellThrough: 0.4,
+  /**
+   * Added by chat 6 (team decision): a food rescue partner may take a USE-BY product (e.g. chicken) only if the
+   * cold chain was never broken (no temperature excursion) and at least this many days remain before use-by on arrival.
+   * Shelfie's sensor record is the proof that makes this donation safe.
+   */
+  rescueUseByMinDays: 1,
 };
 
 /**

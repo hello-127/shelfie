@@ -73,7 +73,7 @@ export function HeatSpikeDemo({ d }: { d: PassportData }) {
         <FlaskConical size={20} className="mt-0.5 shrink-0 text-amber" aria-hidden />
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-semibold">{t('demo.title')}</h2>
-          <p className="mt-1 text-sm text-ink/70">{t('demo.body', { hours: 4, lo: 30, hi: 35 })}</p>
+          <p className="mt-1 text-sm text-ink/70">{t('demo.body', { hours: 4, lo: 30, hi: 35, place: t(`places.${d.baseBatch.origin === 'SA' ? 'abu_samra_border' : 'hamad_port'}`) })}</p>
         </div>
       </div>
 
@@ -103,7 +103,7 @@ export function HeatSpikeDemo({ d }: { d: PassportData }) {
       </div>
       <p className="mt-2 text-xs text-ink/70">{t('demo.note')}</p>
 
-      <Toast open={!!alerts} onClose={closeToast} title={t('demo.toastTitle')}>
+      <Toast open={!!alerts} onClose={closeToast} title={t('demo.toastTitle', { place: t(`places.${d.baseBatch.origin === 'SA' ? 'abu_samra_border' : 'hamad_port'}`) })}>
         <ul className="list-disc space-y-1 ps-4">
           {(alerts ?? []).map((a, i) => <li key={`${a.code}-${i}`}>{alertText(a)}</li>)}
         </ul>

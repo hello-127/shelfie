@@ -1,7 +1,7 @@
 // Demo mode: "Simulate heat spike" on a live in-transit batch. ALL DATA IS SIMULATED.
-// Scenario: the reefer container sits unplugged on the quay at Hamad Port for 4 h while the outside air is
-// 30-35 °C. Container walls and the cold load slow the rise, so the air inside climbs from ~2 °C to ~18 °C,
-// then the reefer is plugged back in and pulls the air down again. Readings every 15 min, like the sensors.
+// Scenario: the refrigerated truck/container waits 4 h at the border or port with its cooling off while the outside
+// air is 30-35 °C. Walls and the cold load slow the rise, so the air inside climbs to the product's peak
+// (chicken ~20 °C, tomatoes ~32 °C), then the cooling restarts and pulls it down. Readings every 15 min.
 import type { Batch, BatchEvent, Reading } from '../types';
 import meta from './meta.json';
 
@@ -11,10 +11,13 @@ export interface HeatSpike {
   /** Outside air range during the delay (for the UI copy). */
   outsideC: [number, number];
   hours: number;
+  /** Place code of the delay (translated in the UI). */
+  place: string;
 }
 
 const STEP_MIN = 15;
-const PEAK_INSIDE_C = 18;
+/** Air temperature reached inside the load, per product. Chicken stays just under the 4 h above 8 °C safety limit. */
+const PEAK_INSIDE_C: Record<string, number> = { chicken: 20, tomato: 32 };
 const DELAY_STEPS = 16; // 16 x 15 min = 4 h unplugged
 
 /** Batches that can run the demo: in transit with a live sensor link. */
@@ -24,18 +27,18 @@ export function makeHeatSpike(batch: Batch): HeatSpike {
   const lastT = Date.parse(batch.readings.at(-1)?.t ?? meta.anchor);
   const start = batch.readings.at(-1)?.tempC ?? 2;
   const lastRh = batch.readings.at(-1)?.rh ?? 90;
+  const peak = PEAK_INSIDE_C[batch.productId] ?? 18;
   const inside: number[] = [];
-  for (let i = 0; i < DELAY_STEPS; i++) inside.push(start + (PEAK_INSIDE_C - start) * Math.min(1, (i + 1) / 6));
-  inside.push(PEAK_INSIDE_C * 0.6, PEAK_INSIDE_C * 0.3, 3, 2); // reefer plugged back in: 1 h pull-down
+  for (let i = 0; i < DELAY_STEPS; i++) inside.push(start + (peak - start) * Math.min(1, (i + 1) / 6));
+  inside.push(peak * 0.6, peak * 0.3, start + 1, start + 0.5); // cooling back on: 1 h pull-down
+  const place = batch.origin === 'SA' ? 'abu_samra_border' : 'hamad_port';
   const readings = inside.map((tempC, i) => ({
     t: new Date(lastT + (i + 1) * STEP_MIN * 60_000).toISOString(),
     tempC: Math.round(tempC * 10) / 10,
     rh: Math.round(Math.max(85, lastRh - 2 + (i % 3))),
   }));
-  const events: BatchEvent[] = [
-    { t: new Date(lastT + STEP_MIN * 60_000).toISOString(), type: 'port_delay', place: 'hamad_port' },
-  ];
-  return { readings, events, outsideC: [30, 35], hours: (DELAY_STEPS * STEP_MIN) / 60 };
+  const events: BatchEvent[] = [{ t: new Date(lastT + STEP_MIN * 60_000).toISOString(), type: 'port_delay', place }];
+  return { readings, events, outsideC: [30, 35], hours: (DELAY_STEPS * STEP_MIN) / 60, place };
 }
 
 /** The batch with the simulated spike appended (or unchanged). */

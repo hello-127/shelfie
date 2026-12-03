@@ -29,7 +29,26 @@ export interface ProductProfile {
   waterFootprintLPerKg: number;
   status: 'full' | 'preview';
   sources: string[];
+  /** Added by chat 6: how spoilage speed depends on temperature. Default q10. */
+  kinetics?: Kinetics;
+  /** Added by chat 6: labelled use-by, days after packing (use_by products). Default baseShelfLifeDaysAt0C.mode. */
+  useByDays?: number;
+  /** Added by chat 6: chilling injury (e.g. tomato): below `belowC` the spoilage rate is multiplied by `factor`. */
+  chilling?: { belowC: number; factor: number };
+  /** Added by chat 6: food category in the team's shelf-life matrix (src/data/foodMatrix.ts). */
+  categoryId?: string;
 }
+
+/**
+ * Added by chat 6. Temperature dependence of the spoilage rate, relative to the ideal temperature:
+ * - q10: rate = Q10^((T - Tideal) / 10)  (produce respiration).
+ * - sqrt: Ratkowsky square-root model for bacterial growth, rate = ((T - Tmin) / (Tideal - Tmin))^2, 0 below Tmin.
+ * - ml: a trained model (src/engine/ml) predicts the growth rate at T; rate = mu(T) / mu(Tideal).
+ */
+export type Kinetics =
+  | { model: 'q10' }
+  | { model: 'sqrt'; tMinC: Range3 }
+  | { model: 'ml'; modelId: string; tMinC: Range3 };
 
 export interface Reading {
   /** ISO timestamp */

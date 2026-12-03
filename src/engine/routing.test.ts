@@ -133,8 +133,9 @@ describe('routeBatch - rules', () => {
       (r.allocations ?? []).forEach((o) => expect(o.feasible).toBe(true));
       if (!s.safe) expect(r.recommended.decision).toBe('blocked');
     }
-    const unsafe = batches.find((b) => b.id === 'SHF-STR-012')!;
-    const s = predictShelfLife(unsafe.readings, products[0]!, { packedAt: unsafe.packedAt });
-    expect(routeBatch(unsafe, { product: products[0]!, shelfLife: s, destinations }).recommended.decision).toBe('blocked');
+    const unsafe = batches.find((b) => b.id === 'SHF-CHI-008')!;
+    const chicken = products.find((p) => p.id === 'chicken')!;
+    const s = predictShelfLife(unsafe.readings, chicken, { packedAt: unsafe.packedAt });
+    expect(routeBatch(unsafe, { product: chicken, shelfLife: s, destinations }).recommended.decision).toBe('blocked');
   });
 });

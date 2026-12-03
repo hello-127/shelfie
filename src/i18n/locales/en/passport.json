@@ -137,7 +137,9 @@
     "unallocated": "{{kg}} kg could not be placed.",
     "use_by_before_arrival": "Use-by date passes before it arrives.",
     "use_by_not_accepted": "This destination does not accept use-by products.",
-    "use_by_passed": "Use-by date has passed."
+    "use_by_passed": "Use-by date has passed.",
+    "rescue_cold_chain_broken": "Use-by food can only be donated if the cold chain was never broken.",
+    "rescue_use_by_too_close": "Use-by food needs {{needed}} day(s) left on arrival to be donated; it would have {{onArrival}}."
   },
   "routing": {
     "title": "Where to send it",
@@ -236,18 +238,18 @@
   },
   "demo": {
     "title": "Demo: simulate a heat spike",
-    "body": "Pretend the container waits {{hours}} h on the quay at Hamad Port with its cooling unplugged, while the air outside is {{lo}}–{{hi}} °C. The sensor sends the new readings live and Shelfie re-runs the prediction.",
+    "body": "Pretend the truck waits {{hours}} h at {{place}} with its cooling off, while the air outside is {{lo}}–{{hi}} °C. The sensor sends the new readings live and Shelfie re-runs the prediction.",
     "before": "Before",
-    "after": "After the port delay",
+    "after": "After the delay",
     "pending": "Press the button to see what changes.",
     "sendTo": "Send to:",
     "simulate": "Simulate heat spike",
     "done": "Heat spike added",
     "reset": "Reset demo",
     "note": "Simulated readings for the demo. Reset demo clears every demo change (approvals, scans, edits) but keeps your role and language.",
-    "toastTitle": "Alert: heat spike at Hamad Port",
+    "toastTitle": "Alert: heat spike at {{place}}",
     "alert": {
-      "temp_excursion": "New readings: up to {{max}} °C inside the container for about {{h}} h.",
+      "temp_excursion": "New readings: up to {{max}} °C inside the load for about {{h}} h. The cold chain is broken, so it can no longer be donated if it is use-by food.",
       "below_planned_min": "{{dest}} needs {{needed}} days on arrival; this batch would arrive with {{onArrival}}.",
       "reroute_suggested": "Shelfie now suggests {{dest}} instead. Waiting for your approval.",
       "batch_unsafe": "The batch is no longer safe. Block it; do not sell or donate."

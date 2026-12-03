@@ -96,15 +96,17 @@ describe('predictShelfLife', () => {
     expect(late.reasons.map((x) => x.code)).toContain('use_by_passed');
   });
 
-  it('simulated data: unsafe scenario is unsafe, excellent strawberries are safe and beat bad ones', () => {
+  it('simulated data: unsafe scenarios are unsafe, excellent batches are safe and beat bad ones', () => {
     const run = (id: string) => {
       const b = batches.find((x) => x.id === id)!;
       return predictShelfLife(b.readings, products.find((p) => p.id === b.productId)!, { packedAt: b.packedAt });
     };
-    expect(run('SHF-STR-012').safe).toBe(false);
-    expect(run('SHF-STR-001').safe).toBe(true);
-    expect(run('SHF-STR-001').p50).toBeGreaterThan(run('SHF-STR-011').p50);
-    expect(run('SHF-LET-013').label).toBe('green');
+    expect(run('SHF-CHI-008').safe).toBe(false);
+    expect(run('SHF-TOM-015').safe).toBe(false);
+    expect(run('SHF-CHI-001').safe).toBe(true);
+    expect(run('SHF-CHI-001').p50).toBeGreaterThan(run('SHF-CHI-005').p50);
+    expect(run('SHF-TOM-009').p50).toBeGreaterThan(run('SHF-TOM-014').p50);
+    expect(run('SHF-LET-016').label).toBe('green');
   });
 });
 

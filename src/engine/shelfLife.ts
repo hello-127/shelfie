@@ -1,6 +1,7 @@
 // Shelf-life model: temperature-time integration (Q10) + humidity modifier + Monte Carlo uncertainty.
 // See docs/model.md for the full description, sources and limits.
 import type { Confidence, FreshnessLabel, ProductProfile, Reading, ReasonCode, ShelfLifeResult } from '../types';
+import { mlGrowthRate } from './ml';
 import {
   CONFIDENCE, DEFAULT_SEVERE_EXCURSION, FRESHNESS, HUMIDITY, PRODUCT_CALIBRATION, SHELF_LIFE,
 } from './constants';
@@ -137,23 +138,22 @@ export function predictShelfLife(readingsIn: Reading[], product: ProductProfile,
   const useByMs = opts.useBy
     ? Date.parse(opts.useBy)
     : isUseBy && packedMs !== undefined
-      ? packedMs + product.baseShelfLifeDaysAt0C.mode * DAY_MS
+      ? packedMs + (product.useByDays ?? product.baseShelfLifeDaysAt0C.mode) * DAY_MS
       : undefined;
   const daysToUseBy = useByMs !== undefined && atMs !== undefined ? (useByMs - atMs) / DAY_MS : undefined;
 
-  // --- Monte Carlo over Q10 and base shelf life ---
+  // --- Monte Carlo over the kinetic parameter (Q10 or Tmin) and base shelf life ---
   const rand = mulberry32(opts.seed ?? SHELF_LIFE.seed);
   const storeX = ((opts.storageTempC ?? tRef) - tRef) / 10;
   const left: number[] = new Array(samples);
   const consumed: number[] = new Array(samples);
   for (let s = 0; s < samples; s++) {
-    const q10 = triangular(product.q10, rand());
+    const rate = rateFunction(product, rand());
     const base = triangular(product.baseShelfLifeDaysAt0C, rand());
-    const lnQ = Math.log(q10);
     let usedDays = 0; // equivalent days at Tref
-    for (const g of segs) usedDays += g.dtDays * Math.exp(lnQ * g.x) * g.hum;
+    for (const g of segs) usedDays += g.dtDays * rate(g.x) * g.hum;
     const frac = usedDays / base;
-    let days = ((1 - frac) * base) / Math.exp(lnQ * storeX);
+    let days = ((1 - frac) * base) / Math.max(rate(storeX), 1e-6);
     if (daysToUseBy !== undefined) days = Math.min(days, daysToUseBy);
     left[s] = days;
     consumed[s] = frac;
@@ -193,6 +193,34 @@ export function predictShelfLife(readingsIn: Reading[], product: ProductProfile,
     consumedFraction: round2(quantileSorted(consumed, 0.5)),
     asOf: atMs !== undefined ? new Date(atMs).toISOString() : undefined,
     useBy: useByMs !== undefined ? new Date(useByMs).toISOString() : undefined,
+  };
+}
+
+/**
+ * Relative spoilage rate as a function of x = (T - Tideal) / 10, for one Monte Carlo draw `u` in [0,1).
+ * 1 at the ideal temperature. Chilling injury (if set) multiplies the rate below its threshold.
+ */
+export function rateFunction(product: ProductProfile, u: number): (x: number) => number {
+  const tRef = product.idealTempC;
+  const k = product.kinetics ?? { model: 'q10' as const };
+  let base: (tC: number) => number;
+  if (k.model === 'q10') {
+    const lnQ = Math.log(triangular(product.q10, u));
+    base = (tC) => Math.exp(lnQ * ((tC - tRef) / 10));
+  } else if (k.model === 'sqrt') {
+    const tMin = triangular(k.tMinC, u);
+    base = (tC) => (tC <= tMin ? 0 : ((tC - tMin) / (tRef - tMin)) ** 2);
+  } else {
+    // Trained model: mu(T) / mu(Tref). The draw shifts temperature by the model's Tmin uncertainty band (small).
+    const shift = triangular(k.tMinC, u) - k.tMinC.mode;
+    const ref = Math.max(mlGrowthRate(k.modelId, tRef - shift), 1e-6);
+    base = (tC) => Math.max(0, mlGrowthRate(k.modelId, tC - shift)) / ref;
+  }
+  const chill = product.chilling;
+  return (x) => {
+    const tC = tRef + 10 * x;
+    const r = base(tC);
+    return chill && tC < chill.belowC ? r * chill.factor : r;
   };
 }
 

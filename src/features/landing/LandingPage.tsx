@@ -15,8 +15,8 @@ import { useStore } from '../../state/store';
 import type { Role } from '../../types';
 import { useFormat, usePassport, useRangeText } from '../passport/usePassport';
 
-/** The one strawberry example used across landing, dashboard and passport. */
-export const DEMO_BATCH_ID = 'SHF-STR-001';
+/** The one chicken example used across landing, dashboard and passport. */
+export const DEMO_BATCH_ID = 'SHF-CHI-001';
 const EXAMPLE_SHOPS = ['dest-sup-a', 'dest-sup-b', 'dest-sup-c'];
 
 const stats = [
@@ -168,7 +168,7 @@ function RoleCard({ role, Icon }: { role: Exclude<Role, 'public'>; Icon: LucideI
   );
 }
 
-/** Live demo QR for the strawberry example, with the engine's current answer for Retailers A/B/C. */
+/** Live demo QR for the chicken example, with the engine's current answer for Retailers A/B/C. */
 function DemoQrCard() {
   const { t, i18n } = useTranslation(['landing', 'passport']);
   const f = useFormat();
