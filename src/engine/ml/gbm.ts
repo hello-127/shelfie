@@ -88,7 +88,8 @@ export function trainGbm(X: number[][], y: number[], features: string[], opts: T
   const mean = y.reduce((a, b) => a + b, 0) / Math.max(n, 1);
   const init = o.kind === 'binary' ? Math.log(Math.max(mean, 1e-6) / Math.max(1 - mean, 1e-6)) : mean;
   const F = new Array<number>(n).fill(init);
-  const cuts = features.map((_, f) => thresholds(X.map((r) => r[f]!), o.maxBins));
+  const nFeat = X[0]?.length ?? 0;
+  const cuts = Array.from({ length: nFeat }, (_, f) => thresholds(X.map((r) => r[f]!), o.maxBins));
   const all = Array.from({ length: n }, (_, i) => i);
   const trees: TreeNode[] = [];
   const g = new Array<number>(n), h = new Array<number>(n);

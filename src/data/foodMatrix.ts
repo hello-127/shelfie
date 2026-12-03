@@ -37,7 +37,7 @@ export const foodMatrix: FoodCategory[] = [
       en: 'Extremely fragile to road vibration. High humidity causes mould; low humidity causes shrivelling. Not sensitive to ethylene.',
       ar: 'هشّ جدًا أمام اهتزازات الطريق. الرطوبة العالية تسبب العفن، والرطوبة المنخفضة تسبب الذبول. لا يتأثر بالإيثيلين.',
     },
-    productIds: ['strawberry'],
+    productIds: [],
   },
   {
     id: 'climacteric',
@@ -52,7 +52,7 @@ export const foodMatrix: FoodCategory[] = [
       en: 'All 4 apply. Bruising from vibration triggers spikes in internal ethylene, causing rapid self-ripening.',
       ar: 'تنطبق العوامل الأربعة. الكدمات الناتجة عن الاهتزاز ترفع إنتاج الإيثيلين داخل الثمرة، فتنضج بسرعة من تلقاء نفسها.',
     },
-    productIds: [],
+    productIds: ['tomato'],
   },
   {
     id: 'non_climacteric',
@@ -121,7 +121,7 @@ export const foodMatrix: FoodCategory[] = [
       en: 'Ethylene has no effect on animal tissue. Low humidity dries the surface; temperature spikes cause fast bacterial growth.',
       ar: 'لا يؤثر الإيثيلين في الأنسجة الحيوانية. الرطوبة المنخفضة تجفف السطح، وارتفاع الحرارة يسرّع نمو البكتيريا.',
     },
-    productIds: [],
+    productIds: ['chicken'],
   },
   {
     id: 'seafood',

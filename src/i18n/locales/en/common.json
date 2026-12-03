@@ -7,7 +7,8 @@
     "dashboard": "Dashboard",
     "scan": "Scan",
     "stickers": "Stickers",
-    "impact": "Impact"
+    "impact": "Impact",
+    "foods": "Foods"
   },
   "role": {
     "label": "Viewing as",
@@ -45,5 +46,34 @@
   "close": "Close",
   "notFound": "Page not found",
   "loading": "Loading…",
-  "notFoundBody": "This link does not lead to a Shelfie page. Go back to the start."
+  "notFoundBody": "This link does not lead to a Shelfie page. Go back to the start.",
+  "factor": {
+    "live": "Measured now",
+    "round2": "Round 2 sensor",
+    "applies": "affects this food",
+    "notApplies": "little effect",
+    "cardTitle": "What shortens its life",
+    "cardCategory": "Category: {{category}}",
+    "seeAll": "See all food categories",
+    "temperature": {
+      "name": "Temperature",
+      "body": "The biggest factor. Every few degrees warmer makes food spoil much faster.",
+      "sensor": "Measured every 15 min by the Shelfie sensor."
+    },
+    "humidity": {
+      "name": "Humidity",
+      "body": "Too wet causes mould; too dry makes produce wilt and meat dry out.",
+      "sensor": "Measured every 15 min by the Shelfie sensor."
+    },
+    "vibration": {
+      "name": "Vibration",
+      "body": "Bumpy roads bruise soft food, and bruises make it ripen and rot faster.",
+      "sensor": "Needs an accelerometer: planned for Round 2."
+    },
+    "ethylene": {
+      "name": "Ethylene",
+      "body": "A gas some fruit gives off. It speeds up ripening of nearby sensitive food.",
+      "sensor": "Needs an ethylene gas sensor: planned for Round 2."
+    }
+  }
 }

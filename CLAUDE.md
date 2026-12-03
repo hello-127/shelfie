@@ -69,12 +69,12 @@ burgundy). Always use `<Logo/>` / `<LogoMark/>`; never inline another logo. Swap
 
 ## Simulated data (`src/data/*.json`, from `scripts/generate-data.ts`, seed 20261205)
 Simulated "now" = `meta.json.anchor` (2026-12-04T06:00Z): use it, not `Date.now()`, for days-left maths.
-- 3 products: strawberry (full), lettuce + yogurt (preview; yogurt is use_by). **Numeric model params are placeholders: chat 2 calibrates.**
-- 16 batches (12 strawberry, 2 lettuce, 2 yogurt). Strawberry traces follow Abdella, Brecht & Uysal 2021 (arXiv 2103.12895):
-  field heat → pre-cool to ~1-2 °C → 1-4 °C transit; plus Qatar stress (port delay 20-35 °C for 1-6 h, door-open,
-  reefer failure). Scenarios: excellent/good/average/bad + 1 unsafe (`SHF-STR-012`). Live in-transit: `SHF-STR-001`, `SHF-STR-002`.
-- 8 destinations: Retailer A/B/C (min 5/1.5/1.5 d), Discount Market A/B (min 1), Restaurant A (1), Grocery A (1.5),
-  Food Rescue Partner A (0.5, safe best_before only). Travel 1-8 h. 56 days sales/product, Thu-Sat peak + noise.
+- 4 products: chilled chicken (full, use_by 10 d, square-root growth model) + tomato (full, Q10 + chilling injury <8 °C),
+  lettuce + yogurt (preview). Params in `src/engine/constants.ts`.
+- 17 batches: SHF-CHI-001..008, SHF-TOM-009..015, SHF-LET-016, SHF-YOG-017. Traces: pre-cool, transit, Qatar stress (port/border
+  delay, door-open, reefer failure). Unsafe: CHI-008, TOM-015. Live in-transit: CHI-001, CHI-002, TOM-009.
+- 8 destinations: Retailer A/B/C (min 5/3/2 d), Discount Market A/B (min 1), Restaurant A (1.5), Grocery A (2),
+  Food Rescue Partner A (0.5; use_by only if cold chain intact and >= 1 d to use-by). Travel 1-8 h. 56 days sales/product, Thu-Sat peak + noise.
 - Accessors: `src/data/index.ts` (`products`, `batches`, `destinations`, `getBatch`, `getBatchByGs1`…), GS1 helpers in `src/data/gs1.ts`.
 
 ## State (`src/state/store.ts`, Zustand persisted to localStorage `shelfie-state-v1`, try/catch storage)
@@ -103,3 +103,6 @@ Roles: importer, warehouse, retailer, rescue, public. No real auth.
   `resetDemo` keeps role + language. Dashboard reasons now read `passport:reasons.*` (single source). Arabic: batch = "دفعة",
   lot = "رقم التشغيلة". AA contrast: primary = `bg-coral-dark` (#b8411b), green text = `text-fresh-green-ink`, muted text ≥ `text-ink/70`.
   Lazy routes. README + `docs/video-script.md`. Problem figures: FAO SDG 12.3.1a (13%), UNEP FWI 2024 (19%), Qatar NFSS (~90%, older).
+- chat 6 (products + foods): strawberries replaced by chicken + tomato; `/foods` page from the team food matrix
+  (`src/data/foodMatrix.ts`, 10 categories x 4 factors) + passport "What shortens its life" card. ML: `src/engine/ml/` (GBM JSON
+  inference, `kinetics.model = ml` hook); Python training planned in `ml/`.

@@ -12,6 +12,7 @@ const DashboardPage = lazy(() => import('./features/dashboard/DashboardPage'));
 const ImpactPage = lazy(() => import('./features/dashboard/ImpactPage')); // built by chat 3
 const PassportPage = lazy(() => import('./features/passport/PassportPage'));
 const ScanPage = lazy(() => import('./features/scan/ScanPage'));
+const FoodsPage = lazy(() => import('./features/foods/FoodsPage'));
 const StickersPage = lazy(() => import('./features/stickers/StickersPage'));
 import { applyLanguage } from './i18n';
 import { useStore } from './state/store';
@@ -45,6 +46,7 @@ export default function App() {
             <Route path="/scan" element={<ScanPage />} />
             <Route path="/stickers" element={<StickersPage />} />
             <Route path="/impact" element={<ImpactPage />} />
+            <Route path="/foods" element={<FoodsPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AnimatePresence>

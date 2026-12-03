@@ -140,7 +140,7 @@ export default function ScanPage() {
               list="batch-ids"
               value={manual}
               onChange={(e) => { setManual(e.target.value); setError(null); }}
-              placeholder="SHF-STR-001"
+              placeholder="SHF-CHI-001"
               dir="ltr"
               autoCapitalize="characters"
               className="min-w-0 flex-1 rounded-xl border border-peach bg-white px-3 py-2.5 font-mono text-base"

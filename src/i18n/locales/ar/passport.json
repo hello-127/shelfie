@@ -223,7 +223,7 @@
     "stop": "إيقاف الكاميرا",
     "manualLabel": "أدخل رقم الدفعة أو رقم التشغيلة",
     "open": "فتح",
-    "manualHint": "مثال: SHF-STR-001 أو L2612-STR001",
+    "manualHint": "مثال: SHF-CHI-001 أو L2612-CHI001",
     "unknownCode": "رمز QR هذا ليس دفعة Shelfie.",
     "notFound": "لا توجد دفعة تطابق \"{{id}}\"."
   },

@@ -93,7 +93,7 @@ export default function LandingPage() {
             </motion.div>
           ))}
         </div>
-        <p className="mt-4 max-w-3xl text-ink/80">{t('landing:problem.strawberry')}</p>
+        <p className="mt-4 max-w-3xl text-ink/80">{t('landing:problem.heat')}</p>
       </section>
 
       {/* How it works */}
@@ -126,6 +126,9 @@ export default function LandingPage() {
             </motion.li>
           ))}
         </ol>
+        <Link to="/foods" className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-coral-dark hover:underline">
+          {t('landing:foods.cta')} <ArrowRight size={14} className="rtl:rotate-180" aria-hidden />
+        </Link>
       </section>
 
       {/* Roles */}

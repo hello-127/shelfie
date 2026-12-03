@@ -11,6 +11,7 @@ const nav = [
   { to: '/scan', key: 'scan' },
   { to: '/stickers', key: 'stickers' },
   { to: '/impact', key: 'impact' },
+  { to: '/foods', key: 'foods' },
 ] as const;
 
 export function Header() {

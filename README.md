@@ -18,12 +18,13 @@ their water footprint. The app works in English and Arabic (RTL).
 
 ## Try it in 2 minutes
 1. Landing page: scan the live demo QR with a phone, or click it.
-2. Passport (`/p/SHF-STR-001`), role *Importer*: press **Simulate heat spike**. This adds a 4 h unplugged delay at Hamad Port.
-   The range of days left drops, the label turns from yellow to red, the destination changes from Retailer B to Restaurant A,
-   and a toast explains why. **Reset demo** undoes the spike.
+2. Passport (`/p/SHF-CHI-001`, chilled chicken), role *Importer*: press **Simulate heat spike**. This adds a 4 h unplugged delay
+   at the Abu Samra border. The range of days left drops, the label turns from green to yellow, the plan changes from Retailer A
+   to Retailer B plus a discount shop, and a toast explains why (the cold chain is now broken, so no donation). **Reset demo** undoes the spike.
 3. Click **Get insights** for the full chart, the explanation and a comparison of every destination.
 4. Dashboard: the batches are listed in FEFO order. Approve a recommendation, then open **Impact**.
-5. Use the header buttons to switch to العربية or change the role.
+5. **Foods**: the team's 10-category food matrix (which of temperature, humidity, vibration and ethylene matter).
+6. Use the header buttons to switch to العربية or change the role.
 
 ## Run it
 ```bash
@@ -39,8 +40,9 @@ Vite, React 19, TypeScript (strict), Tailwind CSS v4, React Router 7, Framer Mot
 i18next (English and Arabic RTL), qrcode, html5-qrcode, lucide-react and Vitest. There is no backend. The app is deployed on Vercel as an SPA.
 
 ## The model in 5 lines
-1. **Shelf life:** temperature-time integration with Q10 (`rate = Q10^((T-Tideal)/10)`), plus humidity penalties.
-2. **Uncertainty:** a seeded Monte Carlo run (500 draws of Q10 and base life) gives a p10/p50/p90 for days left and a confidence level. The label uses p10.
+1. **Shelf life:** temperature-time integration. Chicken uses the square-root (Ratkowsky) bacterial growth model,
+   `rate = ((T-Tmin)/(Tref-Tmin))^2`; tomatoes use Q10 (`rate = Q10^((T-Tideal)/10)`) plus a chilling-injury penalty below 8 °C; humidity penalties for both.
+2. **Uncertainty:** a seeded Monte Carlo run (500 draws of the model parameters and base life) gives a p10/p50/p90 for days left and a confidence level. The label uses p10.
 3. **Safety gate:** severe heat exposure, or an expired use-by date, marks a batch unsafe. Unsafe batches are never routed.
 4. **Demand:** Holt-Winters with a 7-day season per shop and product.
 5. **Routing:** hard filters (p10 days on arrival ≥ the shop's minimum, capacity, use-by rules), then a score (sell-through,
@@ -48,15 +50,17 @@ i18next (English and Arabic RTL), qrcode, html5-qrcode, lucide-react and Vitest.
    reason codes, and the UI translates them. Full details are in [`docs/model.md`](docs/model.md).
 
 ## Data sources
-- Strawberry Q10 and base shelf life: UC Davis Postharvest Technology Center and USDA Agriculture Handbook 66.
+- Chicken: square-root growth model (Ratkowsky et al. 1982) with literature Tmin for spoilage bacteria; 10-day use-by.
+- Tomato Q10, ideal 10 °C and chilling injury: UC Davis Postharvest Technology Center and USDA Agriculture Handbook 66.
+- Food categories and factors: Team Sigma research matrix (`src/data/foodMatrix.ts`).
 - Shape of the simulated cold-chain traces: Abdella, Brecht & Uysal (2021), arXiv:2103.12895.
-- Water footprint: Mekonnen & Hoekstra (2011), global fruit average (the strawberry-specific value is marked TODO-VERIFY).
+- Water footprint: Mekonnen & Hoekstra (2011), chicken 4,325 L/kg, tomato 214 L/kg.
 - Landing page figures: FAO SDG 12.3.1a Food Loss Index (13.3 % lost before retail, 2023), UNEP Food Waste Index
   Report 2024 (19 % wasted), and Qatar National Food Security Strategy 2018-2023 (~90 % imported; an older estimate, flagged on the page).
 - Batches, sensors, shops, sales and partners are **simulated** (`scripts/generate-data.ts`, seed 20261205).
 
 ## Round 2 plan
-- **Pilot:** 2-3 importers, one warehouse and one food rescue partner, with real reusable sensors on strawberry and leafy-green pallets.
+- **Pilot:** 2-3 importers, one warehouse and one food rescue partner, with real reusable sensors on chicken and tomato pallets.
 - **ML on top of the science:** gradient boosting learns the error of the Q10 model from inspection and waste logs, and
   quantile objectives give calibrated p10/p50/p90. Demand moves to ML on real POS data (price, promotions, Ramadan, weather).
 - **Integrations:** GS1 EPCIS events from importer and warehouse systems, sensor gateways (LoRaWAN or cellular), and a

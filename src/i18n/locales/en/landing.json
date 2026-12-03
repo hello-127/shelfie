@@ -5,7 +5,11 @@
     "title": "Every batch has a story. Shelfie reads it.",
     "cta": "Open dashboard"
   },
-  "cta": { "dashboard": "Open dashboard", "scan": "Scan a demo QR", "stickers": "Print stickers" },
+  "cta": {
+    "dashboard": "Open dashboard",
+    "scan": "Scan a demo QR",
+    "stickers": "Print stickers"
+  },
   "demo": {
     "kicker": "Live demo batch - scan me",
     "open": "Open its Shelfie Passport",
@@ -20,18 +24,42 @@
     "title": "The problem in 3 numbers",
     "source": "Source",
     "toVerify": "Older estimate - to re-check",
-    "imports": { "text": "of Qatar's food is imported, so most fresh food spends days in trucks, ships and ports.", "source": "Qatar National Food Security Strategy 2018-2023 (FAOLEX)" },
-    "loss": { "text": "of the world's food is lost after harvest and before it reaches a shop.", "source": "FAO, SDG 12.3.1a Food Loss Index (13.3% in 2023)" },
-    "waste": { "text": "of food available to consumers is wasted in shops, restaurants and homes.", "source": "UNEP Food Waste Index Report 2024" },
-    "strawberry": "Heat is the hidden clock: strawberries spoil about 10 times faster at room temperature than at 0 °C (UC Davis Postharvest Center). A short wait on a hot quay can cost days of shelf life, and today nobody sees it until the fruit is on the shelf."
+    "imports": {
+      "text": "of Qatar's food is imported, so most fresh food spends days in trucks, ships and ports.",
+      "source": "Qatar National Food Security Strategy 2018-2023 (FAOLEX)"
+    },
+    "loss": {
+      "text": "of the world's food is lost after harvest and before it reaches a shop.",
+      "source": "FAO, SDG 12.3.1a Food Loss Index (13.3% in 2023)"
+    },
+    "waste": {
+      "text": "of food available to consumers is wasted in shops, restaurants and homes.",
+      "source": "UNEP Food Waste Index Report 2024"
+    },
+    "heat": "Heat is the hidden clock: bacteria on chilled chicken grow more than 10 times faster at 20 °C than at 0 °C (square-root growth model, Ratkowsky et al. 1982). Tomatoes have the opposite risk: below about 10 °C they get chilling damage. A short wait on a hot quay can cost days of shelf life, and today nobody sees it until the food is on the shelf."
   },
   "how": {
     "title": "How it works",
-    "track": { "title": "Track", "body": "Reusable sensors log temperature and humidity on every pallet, every 15 minutes." },
-    "scan": { "title": "Scan", "body": "A QR sticker (GS1 Digital Link) opens the batch's Shelfie Passport on any phone." },
-    "predict": { "title": "Predict", "body": "The model turns the trip into days of shelf life left, with a range and a confidence." },
-    "route": { "title": "Route", "body": "The engine picks a supermarket, a discount shop with a price, or a food rescue partner. A human approves." },
-    "measure": { "title": "Measure", "body": "Every approved decision adds up: kilograms saved and water footprint protected." }
+    "track": {
+      "title": "Track",
+      "body": "Reusable sensors log temperature and humidity on every pallet, every 15 minutes."
+    },
+    "scan": {
+      "title": "Scan",
+      "body": "A QR sticker (GS1 Digital Link) opens the batch's Shelfie Passport on any phone."
+    },
+    "predict": {
+      "title": "Predict",
+      "body": "The model turns the trip into days of shelf life left, with a range and a confidence."
+    },
+    "route": {
+      "title": "Route",
+      "body": "The engine picks a supermarket, a discount shop with a price, or a food rescue partner. A human approves."
+    },
+    "measure": {
+      "title": "Measure",
+      "body": "Every approved decision adds up: kilograms saved and water footprint protected."
+    }
   },
   "roles": {
     "title": "One passport, four views",
@@ -41,5 +69,15 @@
     "warehouse": "Scans pallets, flags damage and picks the batch to ship first.",
     "retailer": "Sets the minimum days it accepts and sees what is coming.",
     "rescue": "Gets donation offers for safe food and accepts or declines."
+  },
+  "foods": {
+    "title": "What Shelfie watches",
+    "intro": "Different foods spoil for different reasons. Team Sigma mapped 10 fresh-food categories against the 4 factors that shorten shelf life. Shelfie measures temperature and humidity today; vibration and ethylene sensors come in Round 2.",
+    "matrixTitle": "Fresh-food shelf-life matrix",
+    "matrixNote": "Team Sigma research. Dark chips = the factor matters for that food; crossed out = little effect.",
+    "ideal": "Ideal storage",
+    "inDemo": "In demo: {{product}}",
+    "source": "Source: Team Sigma food matrix (sources being checked against USDA Handbook 66).",
+    "cta": "See what Shelfie watches"
   }
 }
