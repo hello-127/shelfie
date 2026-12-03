@@ -45,22 +45,22 @@ export function RescueView() {
             return (
               <motion.li key={r.batch.id} variants={itemVariants} className="rounded-2xl bg-white p-5 shadow-soft">
                 <p className="text-lg font-bold text-burgundy">{name(r.product.name)}</p>
-                <p className="text-sm text-ink/60">{r.batch.id}</p>
+                <p className="text-sm text-ink/70">{r.batch.id}</p>
                 <dl className="mt-3 space-y-2 text-sm">
-                  <div className="flex justify-between gap-2"><dt className="text-ink/60">{t('rescue.qty')}</dt><dd className="font-semibold tabular-nums">{kg(option.allocatedKg || r.batch.quantityKg)}</dd></div>
+                  <div className="flex justify-between gap-2"><dt className="text-ink/70">{t('rescue.qty')}</dt><dd className="font-semibold tabular-nums">{kg(option.allocatedKg || r.batch.quantityKg)}</dd></div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-ink/60">{t('rescue.safety')}</dt>
-                    <dd className="inline-flex items-center gap-1 font-semibold text-fresh-green"><ShieldCheck size={15} aria-hidden />{t('rescue.safe')}</dd>
+                    <dt className="text-ink/70">{t('rescue.safety')}</dt>
+                    <dd className="inline-flex items-center gap-1 font-semibold text-fresh-green-ink"><ShieldCheck size={15} aria-hidden />{t('rescue.safe')}</dd>
                   </div>
-                  <div className="flex justify-between gap-2"><dt className="text-ink/60">{t('rescue.daysLeft')}</dt><dd>{days(option.daysLeftOnArrival)}</dd></div>
+                  <div className="flex justify-between gap-2"><dt className="text-ink/70">{t('rescue.daysLeft')}</dt><dd>{days(option.daysLeftOnArrival)}</dd></div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-ink/60">{t('rescue.pickup')}</dt>
+                    <dt className="text-ink/70">{t('rescue.pickup')}</dt>
                     <dd className="inline-flex items-center gap-1"><Clock size={14} aria-hidden />{dateTime(from)} – {time(to)}</dd>
                   </div>
                 </dl>
-                <p className="mt-2 text-xs text-ink/60">{t('rescue.whyNotSellable')}</p>
+                <p className="mt-2 text-xs text-ink/70">{t('rescue.whyNotSellable')}</p>
                 {resp ? (
-                  <p className={`mt-4 inline-flex items-center gap-1.5 text-sm font-semibold ${resp.response === 'accepted' ? 'text-fresh-green' : 'text-ink/60'}`}>
+                  <p className={`mt-4 inline-flex items-center gap-1.5 text-sm font-semibold ${resp.response === 'accepted' ? 'text-fresh-green-ink' : 'text-ink/70'}`}>
                     {resp.response === 'accepted' ? <CheckCircle2 size={16} aria-hidden /> : <XCircle size={16} aria-hidden />}
                     {t(`rescue.${resp.response}`)}
                   </p>

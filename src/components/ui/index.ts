@@ -11,3 +11,4 @@ export * from './EmptyState';
 export * from './SimulatedDataBanner';
 export * from './Page';
 export * from './motion';
+export * from './Toast';

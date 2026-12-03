@@ -12,10 +12,10 @@ import { TempChart } from './TempChart';
 
 type Status = 'recommended' | 'possible' | 'rejected' | 'notEvaluated';
 const statusStyle: Record<Status, { cls: string; Icon: typeof CheckCircle2 }> = {
-  recommended: { cls: 'text-fresh-green', Icon: Sparkles },
+  recommended: { cls: 'text-fresh-green-ink', Icon: Sparkles },
   possible: { cls: 'text-ink/70', Icon: CheckCircle2 },
   rejected: { cls: 'text-fresh-red', Icon: XCircle },
-  notEvaluated: { cls: 'text-ink/40', Icon: CircleDashed },
+  notEvaluated: { cls: 'text-ink/70', Icon: CircleDashed },
 };
 const SPLIT_COLORS = ['#E4572E', '#8E3A5C', '#1F7FA3', '#F29E4C'];
 
@@ -131,7 +131,7 @@ function DrawerBody({ row, destinations, onDone }: { row: BatchRow; destinations
             );
           })}
           {unallocated > 0 && (
-            <li className="flex items-center gap-2 text-ink/60">
+            <li className="flex items-center gap-2 text-ink/70">
               <span className="size-2.5 rounded-sm bg-peach" aria-hidden />
               <span className="flex-1">{t('drawer.unallocated')}</span>
               <span className="tabular-nums">{kg(unallocated)}</span>

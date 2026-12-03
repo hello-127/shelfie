@@ -4,12 +4,14 @@
 @theme {
   --color-burgundy: #5a1f2b;
   --color-coral: #e4572e;
-  --color-coral-dark: #c8461f;
+  --color-coral-dark: #b8411b; /* AA: white text 5.5:1, on cream 5.1:1 */
+  --color-coral-deep: #963514;
   --color-amber: #f29e4c;
   --color-peach: #f7d9c4;
   --color-cream: #fcf5ee;
   --color-ink: #2a1a1f;
   --color-fresh-green: #3e8e5e;
+  --color-fresh-green-ink: #2e7049; /* text on light backgrounds (AA) */
   --color-fresh-yellow: #e3b23c;
   --color-fresh-red: #b23a3a;
 
@@ -25,7 +27,7 @@
   html[lang='ar'], html[lang='ar'] body { font-family: var(--font-arabic); }
   h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--color-burgundy); }
   html[lang='ar'] h1, html[lang='ar'] h2, html[lang='ar'] h3, html[lang='ar'] h4 { font-family: var(--font-arabic); }
-  :focus-visible { outline: 2px solid var(--color-coral); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--color-coral-dark); outline-offset: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

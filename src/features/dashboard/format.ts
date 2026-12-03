@@ -5,7 +5,8 @@ import type { Lang, Localized, ReasonCode, ShelfLifeResult } from '../../types';
 export function useDashT() {
   const { t, i18n } = useTranslation('dashboard');
   const lang: Lang = i18n.language === 'ar' ? 'ar' : 'en';
-  const locale = lang === 'ar' ? 'ar-QA' : 'en-GB';
+  // Latin digits in Arabic too, to match the passport and the charts.
+  const locale = lang === 'ar' ? 'ar-QA-u-nu-latn' : 'en-GB';
 
   const name = (l: Localized | undefined) => (l ? l[lang] : '');
   const num = (n: number, digits = 0) => n.toLocaleString(locale, { maximumFractionDigits: digits });
@@ -25,7 +26,8 @@ export function useDashT() {
     const params: Record<string, string | number> = {};
     for (const [k, v] of Object.entries(r.params ?? {})) params[k] = typeof v === 'number' ? num(v, 1) : String(v);
     const fallback = r.code.replace(/[_.-]+/g, ' ') + (Object.keys(params).length ? ` (${Object.entries(params).map(([k, v]) => `${k}: ${v}`).join(', ')})` : '');
-    return t(`reason.${r.code}`, { ...params, defaultValue: fallback });
+    // Engine reason codes are translated once, in passport.json `reasons.*` (shared with the passport).
+    return t(`passport:reasons.${r.code}`, { ...params, defaultValue: t(`reason.${r.code}`, { ...params, defaultValue: fallback }) });
   };
 
   const dateTime = (iso: string) =>

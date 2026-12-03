@@ -15,7 +15,7 @@ export function StatTile({ label, value, unit, decimals = 0, icon }: { label: st
       <div className="flex items-center gap-2 text-sm text-ink/70">{icon}{label}</div>
       <div className="mt-2 font-heading text-3xl font-bold text-burgundy tabular-nums">
         {shown.toLocaleString(undefined, { maximumFractionDigits: decimals, minimumFractionDigits: decimals })}
-        {unit && <span className="ms-1 text-base font-medium text-ink/60">{unit}</span>}
+        {unit && <span className="ms-1 text-base font-medium text-ink/70">{unit}</span>}
       </div>
     </Card>
   );

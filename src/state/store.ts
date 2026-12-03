@@ -1,6 +1,7 @@
 // Shared app state (Zustand, persisted). Owner: chat 1. Others may ADD fields/actions, not restructure.
 import { create } from 'zustand';
 import { persist, createJSONStorage, type StateStorage } from 'zustand/middleware';
+import type { HeatSpike } from '../data/demo';
 import type { Destination, Lang, Role, RouteDecision, ScanEvent } from '../types';
 
 export interface Approval {
@@ -25,6 +26,8 @@ interface ShelfieState {
   destinationOverrides: Record<string, Partial<Destination>>;
   watchlist: string[];
   donationResponses: DonationResponse[];
+  /** Demo mode (chat 6): simulated heat spikes appended to live batches. */
+  heatSpikes: Record<string, HeatSpike>;
   setRole: (role: Role) => void;
   setLanguage: (lang: Lang) => void;
   approve: (batchId: string, approval: Approval) => void;
@@ -33,6 +36,8 @@ interface ShelfieState {
   setDestinationOverride: (destId: string, patch: Partial<Destination>) => void;
   toggleWatch: (batchId: string) => void;
   addDonationResponse: (r: DonationResponse) => void;
+  addHeatSpike: (batchId: string, spike: HeatSpike) => void;
+  /** Clears every demo change (approvals, scans, edits, spikes...) but keeps role and language. */
   resetDemo: () => void;
 }
 
@@ -57,6 +62,7 @@ const initial = {
   destinationOverrides: {},
   watchlist: [],
   donationResponses: [],
+  heatSpikes: {} as Record<string, HeatSpike>,
 };
 
 export const useStore = create<ShelfieState>()(
@@ -82,7 +88,8 @@ export const useStore = create<ShelfieState>()(
           watchlist: s.watchlist.includes(batchId) ? s.watchlist.filter((b) => b !== batchId) : [...s.watchlist, batchId],
         })),
       addDonationResponse: (r) => set((s) => ({ donationResponses: [...s.donationResponses, r] })),
-      resetDemo: () => set({ ...initial }),
+      addHeatSpike: (batchId, spike) => set((s) => ({ heatSpikes: { ...s.heatSpikes, [batchId]: spike } })),
+      resetDemo: () => set((s) => ({ ...initial, role: s.role, language: s.language })),
     }),
     { name: 'shelfie-state-v1', storage: createJSONStorage(() => safeStorage), version: 1 },
   ),

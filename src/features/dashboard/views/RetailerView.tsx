@@ -51,7 +51,7 @@ export function RetailerView() {
             {shops.map((s) => <option key={s.id} value={s.id}>{name(s.name)}</option>)}
           </select>
         </label>
-        <p className="text-xs text-ink/60">{t(`destType.${shop.type}`)} · {t('retailer.travel', { hours: shop.travelHours })}</p>
+        <p className="text-xs text-ink/70">{t(`destType.${shop.type}`)} · {t('retailer.travel', { hours: shop.travelHours })}</p>
         <div className="space-y-3">
           {FIELDS.map(({ key, step }) => (
             <label key={key} className="block text-sm">
@@ -65,7 +65,7 @@ export function RetailerView() {
             </label>
           ))}
         </div>
-        <p className="text-xs text-ink/60">{t('retailer.liveNote')}</p>
+        <p className="text-xs text-ink/70">{t('retailer.liveNote')}</p>
         {edited && (
           <Button variant="ghost" onClick={reset} className="min-h-11"><RotateCcw size={16} aria-hidden /> {t('retailer.reset')}</Button>
         )}
@@ -92,7 +92,7 @@ export function RetailerView() {
                         {t('retailer.daysOnArrival', { days: days(option?.daysLeftOnArrival ?? r.routing.recommended.daysLeftOnArrival) })}
                       </span>
                       {recommended ? (
-                        <span className="inline-flex items-center gap-1 font-semibold text-fresh-green"><Sparkles size={14} aria-hidden />{t('status.recommended')}</span>
+                        <span className="inline-flex items-center gap-1 font-semibold text-fresh-green-ink"><Sparkles size={14} aria-hidden />{t('status.recommended')}</span>
                       ) : accepted ? (
                         <span className="inline-flex items-center gap-1 text-ink/70"><CheckCircle2 size={14} aria-hidden />{t('status.possible')}</span>
                       ) : (

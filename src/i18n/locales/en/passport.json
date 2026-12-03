@@ -233,5 +233,24 @@
     "open": "Open passport for {{id}}",
     "scanFor": "Scan for passport",
     "demo": "Demo identifier · simulated data"
+  },
+  "demo": {
+    "title": "Demo: simulate a heat spike",
+    "body": "Pretend the container waits {{hours}} h on the quay at Hamad Port with its cooling unplugged, while the air outside is {{lo}}–{{hi}} °C. The sensor sends the new readings live and Shelfie re-runs the prediction.",
+    "before": "Before",
+    "after": "After the port delay",
+    "pending": "Press the button to see what changes.",
+    "sendTo": "Send to:",
+    "simulate": "Simulate heat spike",
+    "done": "Heat spike added",
+    "reset": "Reset demo",
+    "note": "Simulated readings for the demo. Reset demo clears every demo change (approvals, scans, edits) but keeps your role and language.",
+    "toastTitle": "Alert: heat spike at Hamad Port",
+    "alert": {
+      "temp_excursion": "New readings: up to {{max}} °C inside the container for about {{h}} h.",
+      "below_planned_min": "{{dest}} needs {{needed}} days on arrival; this batch would arrive with {{onArrival}}.",
+      "reroute_suggested": "Shelfie now suggests {{dest}} instead. Waiting for your approval.",
+      "batch_unsafe": "The batch is no longer safe. Block it; do not sell or donate."
+    }
   }
 }

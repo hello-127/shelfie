@@ -132,7 +132,7 @@ export default function ScanPage() {
       <Card className="mt-4">
         <form onSubmit={submit}>
           <label htmlFor="manual-id" className="flex items-center gap-2 font-semibold">
-            <Keyboard size={18} className="text-coral" aria-hidden /> {t('scan.manualLabel')}
+            <Keyboard size={18} className="text-coral-dark" aria-hidden /> {t('scan.manualLabel')}
           </label>
           <div className="mt-3 flex gap-2">
             <input
@@ -150,7 +150,7 @@ export default function ScanPage() {
             <Button type="submit" data-testid="manual-submit">{t('scan.open')}</Button>
           </div>
           {error && <p role="alert" className="mt-2 text-sm text-fresh-red">{error}</p>}
-          <p className="mt-2 text-xs text-ink/60">{t('scan.manualHint')}</p>
+          <p className="mt-2 text-xs text-ink/70">{t('scan.manualHint')}</p>
         </form>
       </Card>
     </Page>

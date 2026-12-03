@@ -1,1 +1,45 @@
-{ "hero": { "title": "Every batch has a story. Shelfie reads it.", "cta": "Open the dashboard" } }
+{
+  "hero": {
+    "title1": "Shelfie - don't just track food.",
+    "title2": "Give it the right destination.",
+    "title": "Every batch has a story. Shelfie reads it.",
+    "cta": "Open dashboard"
+  },
+  "cta": { "dashboard": "Open dashboard", "scan": "Scan a demo QR", "stickers": "Print stickers" },
+  "demo": {
+    "kicker": "Live demo batch - scan me",
+    "open": "Open its Shelfie Passport",
+    "shops": "Where can this batch go?",
+    "needs": "needs {{days}} d",
+    "recommended": "Recommended",
+    "possible": "Possible",
+    "rejected": "Rejected",
+    "hint": "Scan with a phone camera, or click the QR."
+  },
+  "problem": {
+    "title": "The problem in 3 numbers",
+    "source": "Source",
+    "toVerify": "Older estimate - to re-check",
+    "imports": { "text": "of Qatar's food is imported, so most fresh food spends days in trucks, ships and ports.", "source": "Qatar National Food Security Strategy 2018-2023 (FAOLEX)" },
+    "loss": { "text": "of the world's food is lost after harvest and before it reaches a shop.", "source": "FAO, SDG 12.3.1a Food Loss Index (13.3% in 2023)" },
+    "waste": { "text": "of food available to consumers is wasted in shops, restaurants and homes.", "source": "UNEP Food Waste Index Report 2024" },
+    "strawberry": "Heat is the hidden clock: strawberries spoil about 10 times faster at room temperature than at 0 °C (UC Davis Postharvest Center). A short wait on a hot quay can cost days of shelf life, and today nobody sees it until the fruit is on the shelf."
+  },
+  "how": {
+    "title": "How it works",
+    "track": { "title": "Track", "body": "Reusable sensors log temperature and humidity on every pallet, every 15 minutes." },
+    "scan": { "title": "Scan", "body": "A QR sticker (GS1 Digital Link) opens the batch's Shelfie Passport on any phone." },
+    "predict": { "title": "Predict", "body": "The model turns the trip into days of shelf life left, with a range and a confidence." },
+    "route": { "title": "Route", "body": "The engine picks a supermarket, a discount shop with a price, or a food rescue partner. A human approves." },
+    "measure": { "title": "Measure", "body": "Every approved decision adds up: kilograms saved and water footprint protected." }
+  },
+  "roles": {
+    "title": "One passport, four views",
+    "subtitle": "Each role sees what it needs. No login in this prototype.",
+    "open": "Open this view",
+    "importer": "Sees every batch in FEFO order and approves where it goes.",
+    "warehouse": "Scans pallets, flags damage and picks the batch to ship first.",
+    "retailer": "Sets the minimum days it accepts and sees what is coming.",
+    "rescue": "Gets donation offers for safe food and accepts or declines."
+  }
+}

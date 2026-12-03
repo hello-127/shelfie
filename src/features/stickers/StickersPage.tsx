@@ -87,10 +87,10 @@ function Sticker({ b }: { b: Batch }) {
       <a href={urlFor(b)} className="mt-2 block w-[70%] max-w-40" aria-label={t('stickers.open', { id: b.id })}>
         {svg ? <span className="block aspect-square [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: svg }} /> : <span className="block aspect-square animate-pulse rounded bg-cream" />}
       </a>
-      <p className="mt-2 text-xs font-bold text-coral">{t('stickers.scanFor')}</p>
+      <p className="mt-2 text-xs font-bold text-coral-dark">{t('stickers.scanFor')}</p>
       <p className="text-sm font-semibold leading-tight text-ink">{name}</p>
       <p className="mt-0.5 font-mono text-[10px] leading-tight text-ink/80" dir="ltr">LOT {b.lot}<br />GTIN {b.gtin}</p>
-      <p className="mt-1 text-[9px] text-ink/50">{t('stickers.demo')}</p>
+      <p className="mt-1 text-[9px] text-ink/70">{t('stickers.demo')}</p>
     </div>
   );
 }
@@ -106,7 +106,7 @@ export default function StickersPage() {
           <div>
             <h1 className="text-3xl font-bold">{t('common:pages.stickers')}</h1>
             <p className="mt-1 text-sm text-ink/70">{t('stickers.intro', { count: batches.length })}</p>
-            <p className="mt-1 break-all font-mono text-xs text-ink/50" dir="ltr">{window.location.origin}/01/…/10/…</p>
+            <p className="mt-1 break-all font-mono text-xs text-ink/70" dir="ltr">{window.location.origin}/01/…/10/…</p>
           </div>
           <Button onClick={() => window.print()} data-testid="print-stickers"><Printer size={16} aria-hidden /> {t('stickers.print')}</Button>
         </div>

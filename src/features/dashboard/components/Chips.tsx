@@ -9,7 +9,7 @@ export function ConnectivityChip({ value }: { value: Connectivity }) {
   const live = value === 'live';
   const Icon = live ? Radio : CloudUpload;
   return (
-    <span className={`inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium ${live ? 'text-fresh-green' : 'text-ink/60'}`}>
+    <span className={`inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium ${live ? 'text-fresh-green-ink' : 'text-ink/70'}`}>
       <Icon size={14} aria-hidden />
       {t(`connectivity.${value}`)}
     </span>
@@ -24,7 +24,7 @@ export function ApprovalNote({ batchId }: { batchId: string }) {
   if (!approval) return null;
   const dest = destinations.find((d) => d.id === approval.destinationId);
   return (
-    <span className="inline-flex items-center gap-1 text-xs font-semibold text-fresh-green">
+    <span className="inline-flex items-center gap-1 text-xs font-semibold text-fresh-green-ink">
       <CheckCircle2 size={14} aria-hidden />
       {t('approval.approvedTo', { dest: dest ? name(dest.name) : t(`decision.${approval.decision}`) })}
     </span>

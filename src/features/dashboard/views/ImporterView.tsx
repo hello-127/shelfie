@@ -69,7 +69,7 @@ export function ImporterView() {
           {/* Desktop table */}
           <Card className="hidden overflow-x-auto p-0 lg:block">
             <table className="w-full text-start text-sm">
-              <thead className="border-b border-peach text-xs uppercase tracking-wide text-ink/60">
+              <thead className="border-b border-peach text-xs uppercase tracking-wide text-ink/70">
                 <tr>
                   {['batch', 'product', 'qty', 'freshness', 'daysLeft', 'stage', 'connectivity', 'destination'].map((c) => (
                     <th key={c} scope="col" className="px-4 py-3 text-start font-semibold">{t(`col.${c}`)}</th>
@@ -99,7 +99,7 @@ export function ImporterView() {
                       <ApprovalNote batchId={r.batch.id} />
                     </td>
                     <td className="px-2 py-3">
-                      <Link to={passportHref(r.batch.id)} onClick={(e) => e.stopPropagation()} className="text-xs font-semibold text-coral hover:underline">
+                      <Link to={passportHref(r.batch.id)} onClick={(e) => e.stopPropagation()} className="text-xs font-semibold text-coral-dark hover:underline">
                         {t('passportShort')}
                       </Link>
                     </td>
@@ -127,7 +127,7 @@ export function ImporterView() {
                     <ConnectivityChip value={r.batch.connectivity} />
                   </div>
                   <div className="mt-3 flex items-center justify-between gap-2 border-t border-peach/60 pt-3 text-sm">
-                    <span><span className="text-ink/60">{t('col.destination')}: </span>{destName(r)}</span>
+                    <span><span className="text-ink/70">{t('col.destination')}: </span>{destName(r)}</span>
                     <ChevronRight size={18} className="text-ink/40 rtl:rotate-180" aria-hidden />
                   </div>
                   <ApprovalNote batchId={r.batch.id} />

@@ -2,6 +2,7 @@
 // Built against engine TYPES only (the engine may still return mock values).
 import { useMemo } from 'react';
 import { batches, destinations as baseDestinations, getProduct } from '../../data';
+import { nowFor, withHeatSpike, type HeatSpike } from '../../data/demo';
 import meta from '../../data/meta.json';
 import { computeImpact, fefoSort, predictShelfLife, routeBatch } from '../../engine';
 import { useStore, type Approval } from '../../state/store';
@@ -25,7 +26,18 @@ interface BaseRow { batch: Batch; product: ProductProfile; shelfLife: ShelfLifeR
 
 // Shelf life does not depend on shop settings, so it is computed once per session.
 let baseRows: BaseRow[] | null = null;
-function getBaseRows(): BaseRow[] {
+function getBaseRows(spikes: Record<string, HeatSpike>): BaseRow[] {
+  const rows = getCachedRows();
+  if (Object.keys(spikes).length === 0) return rows;
+  // Demo mode: re-run the prediction for batches with a simulated heat spike.
+  return rows.map((r) => {
+    const spike = spikes[r.batch.id];
+    if (!spike) return r;
+    const batch = withHeatSpike(r.batch, spike);
+    return { ...r, batch, shelfLife: predictShelfLife(batch.readings, r.product, { at: nowFor(batch) }) };
+  });
+}
+function getCachedRows(): BaseRow[] {
   if (baseRows) return baseRows;
   baseRows = batches.flatMap((batch) => {
     const product = getProduct(batch.productId);
@@ -54,13 +66,14 @@ function uniqueOptions(r: RoutingResult): RouteOption[] {
 /** All batches, routed live against the current destinations, FEFO-ordered. */
 export function useBatchRows(): { rows: BatchRow[]; destinations: Destination[] } {
   const destinations = useDestinations();
+  const spikes = useStore((s) => s.heatSpikes);
   const rows = useMemo(() => {
-    const routed = getBaseRows().map((r) => {
-      const routing = routeBatch(r.batch, { product: r.product, shelfLife: r.shelfLife, destinations, now: NOW });
+    const routed = getBaseRows(spikes).map((r) => {
+      const routing = routeBatch(r.batch, { product: r.product, shelfLife: r.shelfLife, destinations, now: nowFor(r.batch) });
       return { ...r, routing, options: uniqueOptions(routing) };
     });
     return fefoSort(routed);
-  }, [destinations]);
+  }, [destinations, spikes]);
   return { rows, destinations };
 }
 

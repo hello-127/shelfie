@@ -8,21 +8,81 @@
     "rescue": "Safe food offered for donation. Accept or decline each offer.",
     "public": "Scan a Shelfie QR to see a batch's story."
   },
-  "unit": { "kg": "{{n}} kg", "kgShort": "kg", "days": "{{n}} days", "litres": "L" },
+  "unit": {
+    "kg": "{{n}} kg",
+    "kgShort": "kg",
+    "days": "{{n}} days",
+    "litres": "L"
+  },
   "daysRange": "{{min}}-{{max}} days ({{confidence}} confidence)",
-  "confidence": { "high": "high", "medium": "medium", "low": "low" },
-  "connectivity": { "live": "Live", "store_and_forward": "Store-and-forward" },
-  "stage": { "in_transit": "In transit", "at_port": "At port", "warehouse": "Warehouse", "dispatched": "Dispatched" },
-  "decision": { "supermarket": "Full-price shop", "discount": "Discount shop", "rescue": "Food rescue", "blocked": "Blocked - unsafe, do not sell" },
-  "destType": { "supermarket": "Supermarket", "discount": "Discount shop", "restaurant": "Restaurant", "grocery": "Grocery", "rescue": "Food rescue partner" },
-  "status": { "recommended": "Recommended", "possible": "Possible", "rejected": "Rejected", "notEvaluated": "Not evaluated" },
-  "approval": { "approvedTo": "Approved: {{dest}}" },
+  "confidence": {
+    "high": "high",
+    "medium": "medium",
+    "low": "low"
+  },
+  "connectivity": {
+    "live": "Live",
+    "store_and_forward": "Store-and-forward"
+  },
+  "stage": {
+    "in_transit": "In transit",
+    "at_port": "At port",
+    "warehouse": "Warehouse",
+    "dispatched": "Dispatched"
+  },
+  "decision": {
+    "supermarket": "Full-price shop",
+    "discount": "Discount shop",
+    "rescue": "Food rescue",
+    "blocked": "Blocked - unsafe, do not sell"
+  },
+  "destType": {
+    "supermarket": "Supermarket",
+    "discount": "Discount shop",
+    "restaurant": "Restaurant",
+    "grocery": "Grocery",
+    "rescue": "Food rescue partner"
+  },
+  "status": {
+    "recommended": "Recommended",
+    "possible": "Possible",
+    "rejected": "Rejected",
+    "notEvaluated": "Not evaluated"
+  },
+  "approval": {
+    "approvedTo": "Approved: {{dest}}"
+  },
   "openPassport": "Open Shelfie Passport",
   "passportShort": "Passport",
-  "kpi": { "active": "Batches active", "atRisk": "At risk (yellow/red)", "kgSaved": "Food saved", "water": "Water footprint saved" },
-  "fefo": { "title": "First expired, first out", "subtitle": "Sorted by days left. Tap a batch to see why and decide.", "empty": "No batches match these filters" },
-  "filter": { "product": "Product", "label": "Freshness", "stage": "Stage", "allProducts": "All products", "allLabels": "All freshness labels", "allStages": "All stages" },
-  "col": { "batch": "Batch", "product": "Product", "qty": "Quantity", "freshness": "Freshness", "daysLeft": "Days left", "stage": "Stage", "connectivity": "Sensor link", "destination": "Recommended destination" },
+  "kpi": {
+    "active": "Batches active",
+    "atRisk": "At risk (yellow/red)",
+    "kgSaved": "Food saved",
+    "water": "Water footprint saved"
+  },
+  "fefo": {
+    "title": "First expired, first out",
+    "subtitle": "Sorted by days left. Tap a batch to see why and decide.",
+    "empty": "No batches match these filters"
+  },
+  "filter": {
+    "product": "Product",
+    "label": "Freshness",
+    "stage": "Stage",
+    "allProducts": "All products",
+    "allLabels": "All freshness labels",
+    "allStages": "All stages"
+  },
+  "col": {
+    "batch": "Batch",
+    "product": "Product",
+    "qty": "Quantity",
+    "freshness": "Freshness",
+    "daysLeft": "Days left",
+    "stage": "Stage",
+    "connectivity": "Sensor link",
+    "destination": "Recommended destination"
+  },
   "drawer": {
     "tempTitle": "Temperature history",
     "tempX": "Hours since packing",
@@ -51,8 +111,16 @@
     "arrivals": "Arrivals at the warehouse",
     "arrivalsSub": "Newest first. Follow the action on each pallet.",
     "none": "No pallets in the warehouse",
-    "label": { "green": "Green", "yellow": "Yellow", "red": "Red" },
-    "action": { "green": "Normal stock", "yellow": "Dispatch first", "red": "Hold and check" },
+    "label": {
+      "green": "Green",
+      "yellow": "Yellow",
+      "red": "Red"
+    },
+    "action": {
+      "green": "Normal stock",
+      "yellow": "Dispatch first",
+      "red": "Hold and check"
+    },
     "pallets": "{{n}} pallets",
     "arrivedAt": "arrived {{time}}",
     "daysLeft": "about {{days}} left"
@@ -60,7 +128,11 @@
   "retailer": {
     "pick": "Your shop",
     "travel": "{{hours}} h from the warehouse",
-    "field": { "minDaysOnArrival": "Minimum days left on arrival", "capacityKg": "Capacity (kg)", "currentStockKg": "Current stock (kg)" },
+    "field": {
+      "minDaysOnArrival": "Minimum days left on arrival",
+      "capacityKg": "Capacity (kg)",
+      "currentStockKg": "Current stock (kg)"
+    },
     "liveNote": "Changes re-run the routing engine instantly.",
     "reset": "Reset to original",
     "incoming": "Batches for {{shop}}",
@@ -86,13 +158,21 @@
     "accepted": "You accepted this donation",
     "declined": "You declined this donation"
   },
-  "public": { "title": "Public view", "body": "Pick a role above to see the dashboard, or scan a QR sticker.", "cta": "Scan a QR" },
+  "public": {
+    "title": "Public view",
+    "body": "Pick a role above to see the dashboard, or scan a QR sticker.",
+    "cta": "Scan a QR"
+  },
   "impact": {
     "title": "Impact",
     "subtitle": "Food kept out of the bin by approved decisions.",
     "preview": "Include pending recommendations",
     "previewNote": "Preview: shows what happens if every current recommendation is approved.",
-    "route": { "discount": "Sold at discount", "rescue": "Donated (food rescue)", "rerouted": "Rerouted to a shop" },
+    "route": {
+      "discount": "Sold at discount",
+      "rescue": "Donated (food rescue)",
+      "rerouted": "Rerouted to a shop"
+    },
     "waterNote": "Water embedded in the food saved, not water physically recovered.",
     "start": "Start",
     "overTime": "Food saved over time",
@@ -106,19 +186,5 @@
     "empty": "No decisions yet",
     "emptyBody": "Approve a recommendation on the dashboard, or switch on the preview.",
     "goDashboard": "Go to the dashboard"
-  },
-  "reason": {
-    "stub": "Placeholder result (engine still in development)",
-    "below_min_days": "Arrives with {{days}} days left; shop needs {{min}}",
-    "insufficient_capacity": "Not enough space at the shop ({{free}} kg free)",
-    "low_demand": "Expected sales too low to sell in time",
-    "high_demand": "Strong expected demand",
-    "use_by_not_accepted": "Use-by food cannot be donated",
-    "unsafe": "Unsafe: do not sell or donate",
-    "temp_abuse": "Time above safe temperature: {{hours}} h",
-    "travel_time": "{{hours}} h travel",
-    "best_fit": "Best match of freshness, demand and distance",
-    "discount_suggested": "Sell faster at a lower price",
-    "rescue_safe": "Safe to eat but too close to its date to sell"
   }
 }

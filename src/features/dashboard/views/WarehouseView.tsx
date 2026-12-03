@@ -50,7 +50,7 @@ export function WarehouseView() {
                   <div className="flex-1 px-5 py-4">
                     <p className="text-xl font-bold text-burgundy">{t(`warehouse.action.${lbl}`)}</p>
                     <p className="mt-1 text-base">{name(r.product.name)} · {kg(r.batch.quantityKg)} · {t('warehouse.pallets', { n: r.batch.pallets })}</p>
-                    <p className="mt-1 text-sm text-ink/60">
+                    <p className="mt-1 text-sm text-ink/70">
                       {r.batch.id} · {t('warehouse.arrivedAt', { time: time(at) })} · {t('warehouse.daysLeft', { days: days(r.shelfLife.p50) })}
                     </p>
                   </div>

@@ -1,23 +1,29 @@
 // Route map + app shell. Owner: chat 1 (others may ADD routes, not restructure).
 import { AnimatePresence, MotionConfig } from 'framer-motion';
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
-import { StubPage } from './components/layout/StubPage';
-import DashboardPage from './features/dashboard/DashboardPage';
-import ImpactPage from './features/dashboard/ImpactPage'; // built by chat 3
+import { buttonClass, EmptyState, Page, PageLoading, SimulatedDataBanner } from './components/ui';
 import LandingPage from './features/landing/LandingPage';
-import PassportPage from './features/passport/PassportPage';
-import ScanPage from './features/scan/ScanPage';
-import StickersPage from './features/stickers/StickersPage';
+// Lazy routes keep Recharts, the QR scanner and the dashboard out of the landing bundle.
+const DashboardPage = lazy(() => import('./features/dashboard/DashboardPage'));
+const ImpactPage = lazy(() => import('./features/dashboard/ImpactPage')); // built by chat 3
+const PassportPage = lazy(() => import('./features/passport/PassportPage'));
+const ScanPage = lazy(() => import('./features/scan/ScanPage'));
+const StickersPage = lazy(() => import('./features/stickers/StickersPage'));
 import { applyLanguage } from './i18n';
 import { useStore } from './state/store';
 
 function NotFound() {
   const { t } = useTranslation();
-  return <StubPage title={t('notFound')} />;
+  return (
+    <Page className="max-w-xl">
+      <SimulatedDataBanner />
+      <EmptyState title={t('notFound')} body={t('notFoundBody')} action={<Link to="/" className={buttonClass()}>{t('nav.home')}</Link>} />
+    </Page>
+  );
 }
 
 export default function App() {
@@ -29,6 +35,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-screen flex-col">
         <Header />
+        <Suspense fallback={<PageLoading />}>
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<LandingPage />} />
@@ -41,6 +48,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AnimatePresence>
+        </Suspense>
         <Footer />
       </div>
     </MotionConfig>

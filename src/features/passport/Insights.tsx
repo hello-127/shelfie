@@ -27,12 +27,12 @@ export function InsightsSection({ d }: { d: PassportData }) {
         aria-expanded={open}
         aria-controls="insights-panel"
         data-testid="get-insights"
-        className="flex w-full items-center gap-3 rounded-2xl bg-coral px-5 py-4 text-start text-white transition-colors hover:bg-coral-dark"
+        className="flex w-full items-center gap-3 rounded-2xl bg-coral-dark px-5 py-4 text-start text-white transition-colors hover:bg-coral-deep"
       >
         <Sparkles size={20} aria-hidden />
         <span className="flex-1">
           <span className="block font-heading text-lg font-bold">{open ? t('insights.hide') : t('insights.show')}</span>
-          <span className="block text-xs text-white/85">{t('insights.subtitle')}</span>
+          <span className="block text-xs text-white">{t('insights.subtitle')}</span>
         </span>
         <motion.span animate={{ rotate: open ? 180 : 0 }}><ChevronDown aria-hidden /></motion.span>
       </button>
@@ -89,7 +89,7 @@ function Explanation({ d }: { d: PassportData }) {
       )}
       {engine.length > 0 && (
         <div className="mt-3 rounded-xl bg-cream px-4 py-3 text-sm">
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink/60">{t('explain.model')}</p>
+          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink/70">{t('explain.model')}</p>
           <ul className="space-y-1">{engine.map((s, i) => <li key={i}>{s}</li>)}</ul>
         </div>
       )}
@@ -146,8 +146,8 @@ function Routing({ d }: { d: PassportData }) {
   const rows = buildRows(d);
   return (
     <section>
-      <h3 className="mb-1 flex items-center gap-2 text-lg font-semibold"><Route size={18} className="text-coral" aria-hidden />{t('routing.title')}</h3>
-      <p className="mb-3 text-xs text-ink/60">{t('common:motto')}</p>
+      <h3 className="mb-1 flex items-center gap-2 text-lg font-semibold"><Route size={18} className="text-coral-dark" aria-hidden />{t('routing.title')}</h3>
+      <p className="mb-3 text-xs text-ink/70">{t('common:motto')}</p>
       <ul className="space-y-2" data-testid="routing-list">
         {rows.map((r, i) => {
           const o = r.option;
@@ -167,7 +167,7 @@ function Routing({ d }: { d: PassportData }) {
                   {t(`destType.${r.dest.type}`)}
                 </Badge>}
                 {r.estimated && <Badge tone="amber">{t('routing.estimate')}</Badge>}
-                <span className={`ms-auto inline-flex items-center gap-1 text-sm font-semibold ${o.feasible ? 'text-fresh-green' : 'text-fresh-red'}`}>
+                <span className={`ms-auto inline-flex items-center gap-1 text-sm font-semibold ${o.feasible ? 'text-fresh-green-ink' : 'text-fresh-red'}`}>
                   {o.feasible ? <Check size={15} aria-hidden /> : <X size={15} aria-hidden />}
                   {o.feasible ? t('routing.feasible') : t('routing.notFeasible')}
                 </span>
@@ -200,7 +200,7 @@ function WatchButton({ batchId }: { batchId: string }) {
         {watching ? <Check size={16} aria-hidden /> : <Plus size={16} aria-hidden />}
         {watching ? t('insights.added') : t('insights.add')}
       </Button>
-      <span className="text-xs text-ink/60">{t('insights.addHint')}</span>
+      <span className="text-xs text-ink/70">{t('insights.addHint')}</span>
     </div>
   );
 }

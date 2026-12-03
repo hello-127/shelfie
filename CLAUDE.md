@@ -98,3 +98,8 @@ Roles: importer, warehouse, retailer, rescue, public. No real auth.
 - chat 3 (dashboard): role views (importer FEFO + drawer w/ approve/override, warehouse, retailer live-editable profile, rescue
   accept/decline) + Impact page at `src/features/dashboard/ImpactPage.tsx`; EN+AR `dashboard.json` (reason codes under `reason.*`).
   `/impact` in App.tsx now imports the dashboard ImpactPage. Engine reason codes need matching `reason.*` keys.
+- chat 6 (demo polish): landing (hero, live demo QR for `SHF-STR-001`, 3 cited problem numbers, 5 steps, 4 roles); heat-spike
+  demo on the passport (importer, in_transit + live): `src/data/demo.ts` + `store.heatSpikes`, re-run engine, `evaluateAlerts` toast;
+  `resetDemo` keeps role + language. Dashboard reasons now read `passport:reasons.*` (single source). Arabic: batch = "دفعة",
+  lot = "رقم التشغيلة". AA contrast: primary = `bg-coral-dark` (#b8411b), green text = `text-fresh-green-ink`, muted text ≥ `text-ink/70`.
+  Lazy routes. README + `docs/video-script.md`. Problem figures: FAO SDG 12.3.1a (13%), UNEP FWI 2024 (19%), Qatar NFSS (~90%, older).

@@ -6,6 +6,7 @@ import { Link, useParams } from 'react-router-dom';
 import { buttonClass, EmptyState, Page, SimulatedDataBanner } from '../../components/ui';
 import { useStore } from '../../state/store';
 import type { Role } from '../../types';
+import { HeatSpikeDemo } from './HeatSpikeDemo';
 import { InsightsSection } from './Insights';
 import { Hero, StageCard, Timeline, TripSummary } from './QuickView';
 import { RescuePanel, RetailerPanel, WarehousePanel } from './RolePanels';
@@ -51,6 +52,7 @@ export default function PassportPage() {
   if (!d) {
     return (
       <Page className="max-w-xl">
+        <SimulatedDataBanner />
         <EmptyState
           icon={<SearchX size={36} />}
           title={t('notFound.title')}
@@ -67,6 +69,7 @@ export default function PassportPage() {
       <SimulatedDataBanner />
       <div className="space-y-4">
         <Hero d={d} showIds={show.ids} />
+        {role === 'importer' && <HeatSpikeDemo d={d} />}
         {role === 'warehouse' && <WarehousePanel d={d} place={rolePlace.warehouse} />}
         {role === 'retailer' && <RetailerPanel d={d} />}
         {role === 'rescue' && <RescuePanel d={d} />}
@@ -75,7 +78,7 @@ export default function PassportPage() {
         {show.timeline && <Timeline d={d} scans={scans} />}
         {show.insights && <InsightsSection d={d} />}
         {role === 'public' && (
-          <p className="px-2 text-center text-xs text-ink/60">{t('public.note')}</p>
+          <p className="px-2 text-center text-xs text-ink/70">{t('public.note')}</p>
         )}
       </div>
     </Page>

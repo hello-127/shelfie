@@ -74,7 +74,7 @@ export function WarehousePanel({ d, place }: { d: PassportData; place: string })
       </div>
       <AnimatePresence>
         {saved && (
-          <motion.p role="status" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-3 text-sm font-medium text-fresh-green">
+          <motion.p role="status" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-3 text-sm font-medium text-fresh-green-ink">
             {t('warehouse.saved', { problem: t(`flags.${saved}`) })}
           </motion.p>
         )}
@@ -107,7 +107,7 @@ export function RetailerPanel({ d }: { d: PassportData }) {
   return (
     <Card>
       <div className="flex flex-wrap items-center gap-2">
-        <Store size={18} className="text-coral" aria-hidden />
+        <Store size={18} className="text-coral-dark" aria-hidden />
         <label htmlFor="shop-select" className="font-semibold">{t('retailer.myShop')}</label>
         <select id="shop-select" value={shopId} onChange={(e) => setShopId(e.target.value)} className="ms-auto rounded-xl border border-peach bg-white px-3 py-1.5 text-sm">
           {shops.map((s) => <option key={s.id} value={s.id}>{s.name[lang]}</option>)}
@@ -121,7 +121,7 @@ export function RetailerPanel({ d }: { d: PassportData }) {
         <motion.div initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.8 }} className={`h-3 rounded-full ${verdict === 'reject' ? 'bg-fresh-red' : verdict === 'check' ? 'bg-fresh-yellow' : 'bg-fresh-green'}`} />
         <span className="absolute -top-1 h-5 w-0.5 bg-burgundy" style={{ insetInlineStart: `${minPct}%` }} />
       </div>
-      <p className="mt-1 text-xs text-ink/60">{t('retailer.minimum', { days: shop.minDaysOnArrival, h: shop.travelHours })}</p>
+      <p className="mt-1 text-xs text-ink/70">{t('retailer.minimum', { days: shop.minDaysOnArrival, h: shop.travelHours })}</p>
       <div className={`mt-4 flex items-center gap-3 rounded-2xl px-4 py-4 ${style}`} data-testid="retailer-verdict">
         <VIcon size={32} aria-hidden className="shrink-0" />
         <div>
@@ -141,7 +141,7 @@ export function RescuePanel({ d }: { d: PassportData }) {
   const SIcon = { safe: ShieldCheck, useBy: ShieldAlert, unsafe: ShieldAlert }[status];
   return (
     <Card>
-      <h2 className="flex items-center gap-2 text-lg font-semibold"><HeartHandshake size={18} className="text-coral" aria-hidden />{t('rescue.title')}</h2>
+      <h2 className="flex items-center gap-2 text-lg font-semibold"><HeartHandshake size={18} className="text-coral-dark" aria-hidden />{t('rescue.title')}</h2>
       <div className={`mt-3 flex items-center gap-3 rounded-2xl px-4 py-4 ${style}`} data-testid="rescue-status">
         <SIcon size={32} aria-hidden className="shrink-0" />
         <div>
@@ -151,11 +151,11 @@ export function RescuePanel({ d }: { d: PassportData }) {
       </div>
       <dl className="mt-4 grid grid-cols-2 gap-2">
         <div className="rounded-xl bg-cream px-3 py-2.5">
-          <dt className="text-xs text-ink/60">{t('rescue.quantity')}</dt>
+          <dt className="text-xs text-ink/70">{t('rescue.quantity')}</dt>
           <dd className="font-heading text-xl font-bold text-burgundy">{t('units.kg', { n: f.n0(d.batch.quantityKg) })}</dd>
         </div>
         <div className="rounded-xl bg-cream px-3 py-2.5">
-          <dt className="text-xs text-ink/60">{t('rescue.pallets')}</dt>
+          <dt className="text-xs text-ink/70">{t('rescue.pallets')}</dt>
           <dd className="font-heading text-xl font-bold text-burgundy">{f.n0(d.batch.pallets)}</dd>
         </div>
       </dl>

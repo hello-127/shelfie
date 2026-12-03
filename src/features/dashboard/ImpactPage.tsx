@@ -76,7 +76,7 @@ export default function ImpactPage() {
         <div className="flex-1">
           <p className="text-sm text-ink/70">{t('kpi.water')}</p>
           <p className="font-heading text-3xl font-bold text-burgundy tabular-nums">
-            {num(total.waterSavedL)} <span className="text-base font-medium text-ink/60">{t('unit.litres')}</span>
+            {num(total.waterSavedL)} <span className="text-base font-medium text-ink/70">{t('unit.litres')}</span>
           </p>
           <p className="mt-1 flex items-start gap-1.5 text-sm text-ink/80"><Info size={15} className="mt-0.5 shrink-0" aria-hidden />{t('impact.waterNote')}</p>
         </div>
@@ -125,7 +125,7 @@ export default function ImpactPage() {
               </ResponsiveContainer>
             </motion.div>
             <table className="mt-4 w-full text-sm">
-              <thead className="text-xs uppercase tracking-wide text-ink/60">
+              <thead className="text-xs uppercase tracking-wide text-ink/70">
                 <tr>
                   <th className="py-2 text-start font-semibold">{t('col.product')}</th>
                   <th className="py-2 text-end font-semibold">{t('impact.batches')}</th>

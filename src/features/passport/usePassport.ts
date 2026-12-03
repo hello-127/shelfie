@@ -2,6 +2,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { destinations, getBatch, getBatchByGs1, getProduct } from '../../data';
+import { nowFor, withHeatSpike } from '../../data/demo';
 import meta from '../../data/meta.json';
 import { predictShelfLife, routeBatch } from '../../engine';
 import { useStore } from '../../state/store';
@@ -21,18 +22,22 @@ export function useDestinations(): Destination[] {
   return useMemo(() => destinations.map((d) => ({ ...d, ...overrides[d.id] })), [overrides]);
 }
 
-export function usePassport(batch: Batch | undefined) {
+export function usePassport(baseBatch: Batch | undefined) {
   const dests = useDestinations();
+  const spike = useStore((s) => (baseBatch ? s.heatSpikes[baseBatch.id] : undefined));
   return useMemo(() => {
-    if (!batch) return undefined;
-    const product = getProduct(batch.productId);
+    if (!baseBatch) return undefined;
+    const product = getProduct(baseBatch.productId);
     if (!product) return undefined;
-    const shelfLife = predictShelfLife(batch.readings, product, { at: ANCHOR });
-    const routing = routeBatch(batch, { product, shelfLife, destinations: dests, now: ANCHOR });
+    // Demo mode: a simulated heat spike appends readings; "now" moves to the last reading.
+    const batch = withHeatSpike(baseBatch, spike);
+    const now = nowFor(batch);
+    const shelfLife = predictShelfLife(batch.readings, product, { at: now });
+    const routing = routeBatch(batch, { product, shelfLife, destinations: dests, now });
     const stats = computeTripStats(batch.readings, product);
     const points = chartPoints(batch.readings, product);
-    return { batch, product, shelfLife, routing, stats, points, destinations: dests };
-  }, [batch, dests]);
+    return { batch, baseBatch, product, shelfLife, routing, stats, points, destinations: dests, spiked: !!spike };
+  }, [baseBatch, dests, spike]);
 }
 
 export type PassportData = NonNullable<ReturnType<typeof usePassport>>;
