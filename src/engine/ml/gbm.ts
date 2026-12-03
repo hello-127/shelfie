@@ -17,6 +17,8 @@ export interface GbmModel {
   /** Held-out test metrics, filled by the training script. */
   metrics?: Record<string, number>;
   trainedOn?: string;
+  /** Training-data range per category and feature: outside it the model is guessing. */
+  ranges?: Record<string, Record<string, [number, number]>>;
 }
 
 export interface TrainOptions {

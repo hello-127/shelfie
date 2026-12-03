@@ -32,6 +32,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm test           # Vitest: engine + GS1
 npm run build      # type-check + production build
+ml/.venv/Scripts/python.exe ml/train_fruit.py   # retrain the Python ML model
 npm run gen:data   # regenerate simulated data (overwrites the calibrated products.json, see docs/model.md)
 ```
 
@@ -48,6 +49,11 @@ i18next (English and Arabic RTL), qrcode, html5-qrcode, lucide-react and Vitest.
 5. **Routing:** hard filters (p10 days on arrival ≥ the shop's minimum, capacity, use-by rules), then a score (sell-through,
    tier, capacity, travel), a split allocation, a discount price from a markdown table, and leftovers to food rescue. The engine returns
    reason codes, and the UI translates them. Full details are in [`docs/model.md`](docs/model.md).
+
+## AI model (Python)
+A scikit-learn gradient-boosting model, trained in Python on 10,995 **real** sensor readings (Mendeley fruit spoilage dataset,
+CC BY 4.0), predicts the chance that stored tomatoes go bad from temperature and humidity: **94 % accurate on unseen data
+(tomatoes 97 %)**. It runs in the browser as the passport's *AI storage check*. See [`ml/README.md`](ml/README.md).
 
 ## Data sources
 - Chicken: square-root growth model (Ratkowsky et al. 1982) with literature Tmin for spoilage bacteria; 10-day use-by.

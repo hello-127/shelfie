@@ -7,3 +7,7 @@ dist
 .DS_Store
 coverage
 *.log
+
+# Python ML
+ml/.venv/
+__pycache__/

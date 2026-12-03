@@ -7,6 +7,7 @@ import { buttonClass, EmptyState, Page, SimulatedDataBanner } from '../../compon
 import { useStore } from '../../state/store';
 import type { Role } from '../../types';
 import { ProductFactors } from '../foods/FactorChip';
+import { StorageCheck } from './StorageCheck';
 import { HeatSpikeDemo } from './HeatSpikeDemo';
 import { InsightsSection } from './Insights';
 import { Hero, StageCard, Timeline, TripSummary } from './QuickView';
@@ -78,6 +79,7 @@ export default function PassportPage() {
         {show.stage && <StageCard d={d} />}
         {show.timeline && <Timeline d={d} scans={scans} />}
         {show.insights && <InsightsSection d={d} />}
+        {role !== 'public' && <StorageCheck d={d} />}
         <ProductFactors productId={d.product.id} />
         {role === 'public' && (
           <p className="px-2 text-center text-xs text-ink/70">{t('public.note')}</p>

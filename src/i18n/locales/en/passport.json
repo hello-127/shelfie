@@ -254,5 +254,21 @@
       "reroute_suggested": "Shelfie now suggests {{dest}} instead. Waiting for your approval.",
       "batch_unsafe": "The batch is no longer safe. Block it; do not sell or donate."
     }
+  },
+  "ai": {
+    "title": "AI storage check (Python model)",
+    "intro": "A machine-learning model trained in Python on {{n}} real sensor readings from a fruit cold-storage study. Move the sliders to see the chance that tomatoes stored like this go bad.",
+    "temp": "Temperature",
+    "humidity": "Humidity",
+    "result": "Chance of spoilage",
+    "level": {
+      "green": "Low risk",
+      "yellow": "Watch",
+      "red": "High risk"
+    },
+    "batchIn": "This batch now: {{t}} °C, {{rh}} % → {{p}} chance of spoilage.",
+    "batchOut": "This batch now: {{t}} °C, {{rh}} %. That is outside what the model learned ({{min}}-{{max}} °C), so Shelfie uses the shelf-life formula for this batch instead.",
+    "metrics": "Tested on {{n}} readings it never saw: right {{acc}} of the time (tomatoes {{fruitAcc}}); guessing gets {{base}}.",
+    "source": "Data: Marius & Mugisha 2025, Mendeley Data, doi:10.17632/czz68d9fwj.1 (CC BY 4.0). Model: scikit-learn gradient boosting."
   }
 }
