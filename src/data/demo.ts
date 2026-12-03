@@ -1,7 +1,8 @@
 // Demo mode: "Simulate heat spike" on a live in-transit batch. ALL DATA IS SIMULATED.
-// Scenario: the refrigerated truck/container waits 4 h at the border or port with its cooling off while the outside
-// air is 30-35 °C. Walls and the cold load slow the rise, so the air inside climbs to the product's peak
-// (chicken ~20 °C, tomatoes ~32 °C), then the cooling restarts and pulls it down. Readings every 15 min.
+// Scenario: the refrigerated truck/container waits at the border or port with its cooling off while the outside
+// air is 30-35 °C. The air inside climbs to the product's peak (chicken ~31 °C after 3 h at the border, tomatoes
+// ~32 °C after 4 h at the port), then the cooling restarts and pulls it down. Readings every 15 min.
+// Chicken stays under the 4 h above 8 °C safety limit; its hot hours are scored by the meat ML model.
 import type { Batch, BatchEvent, Reading } from '../types';
 import meta from './meta.json';
 
@@ -16,9 +17,9 @@ export interface HeatSpike {
 }
 
 const STEP_MIN = 15;
-/** Air temperature reached inside the load, per product. Chicken stays just under the 4 h above 8 °C safety limit. */
-const PEAK_INSIDE_C: Record<string, number> = { chicken: 20, tomato: 32 };
-const DELAY_STEPS = 16; // 16 x 15 min = 4 h unplugged
+/** Air temperature reached inside the load, and 15-min steps unplugged, per product. */
+const PEAK_INSIDE_C: Record<string, number> = { chicken: 31, tomato: 32 };
+const DELAY_STEPS_BY_PRODUCT: Record<string, number> = { chicken: 12, tomato: 16 }; // 3 h / 4 h
 
 /** Batches that can run the demo: in transit with a live sensor link. */
 export const canSimulateHeatSpike = (b: Batch) => b.stage === 'in_transit' && b.connectivity === 'live';
@@ -28,6 +29,7 @@ export function makeHeatSpike(batch: Batch): HeatSpike {
   const start = batch.readings.at(-1)?.tempC ?? 2;
   const lastRh = batch.readings.at(-1)?.rh ?? 90;
   const peak = PEAK_INSIDE_C[batch.productId] ?? 18;
+  const DELAY_STEPS = DELAY_STEPS_BY_PRODUCT[batch.productId] ?? 16;
   const inside: number[] = [];
   for (let i = 0; i < DELAY_STEPS; i++) inside.push(start + (peak - start) * Math.min(1, (i + 1) / 6));
   inside.push(peak * 0.6, peak * 0.3, start + 1, start + 0.5); // cooling back on: 1 h pull-down

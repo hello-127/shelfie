@@ -106,3 +106,6 @@ Roles: importer, warehouse, retailer, rescue, public. No real auth.
 - chat 6 (products + foods): strawberries replaced by chicken + tomato; `/foods` page from the team food matrix
   (`src/data/foodMatrix.ts`, 10 categories x 4 factors) + passport "What shortens its life" card. ML: `src/engine/ml/` (GBM JSON
   inference, `kinetics.model = ml` hook); Python training planned in `ml/`.
+- chat 6 (ML): Python (`ml/`, scikit-learn) trains 2 models on real CC BY data (Mendeley fruit spoilage; beef e-nose TVC), exported
+  to JSON; `src/engine/ml/adjust.ts` feeds them into `predictShelfLife` only inside their training range (reasons `ml_fruit_risk`,
+  `ml_meat_bacteria`). Chicken heat spike = 3 h at 31 °C. Windows blocks pandas DLLs (Smart App Control): scripts use csv + numpy.

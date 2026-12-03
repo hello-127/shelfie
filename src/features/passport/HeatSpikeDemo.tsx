@@ -2,7 +2,7 @@
 // Appends a simulated Hamad Port delay, re-runs the engine (via the store -> usePassport), and explains the change
 // with the engine's evaluateAlerts() codes, translated in the UI.
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, FlaskConical, RotateCcw, ThermometerSun } from 'lucide-react';
+import { ArrowRight, BrainCircuit, FlaskConical, RotateCcw, ThermometerSun } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Card, FreshnessBadge, Toast } from '../../components/ui';
@@ -73,7 +73,7 @@ export function HeatSpikeDemo({ d }: { d: PassportData }) {
         <FlaskConical size={20} className="mt-0.5 shrink-0 text-amber" aria-hidden />
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-semibold">{t('demo.title')}</h2>
-          <p className="mt-1 text-sm text-ink/70">{t('demo.body', { hours: 4, lo: 30, hi: 35, place: t(`places.${d.baseBatch.origin === 'SA' ? 'abu_samra_border' : 'hamad_port'}`) })}</p>
+          <p className="mt-1 text-sm text-ink/70">{t('demo.body', { hours: makeHeatSpike(d.baseBatch).hours, lo: 30, hi: 35, place: t(`places.${d.baseBatch.origin === 'SA' ? 'abu_samra_border' : 'hamad_port'}`) })}</p>
         </div>
       </div>
 
@@ -92,6 +92,13 @@ export function HeatSpikeDemo({ d }: { d: PassportData }) {
           )}
         </AnimatePresence>
       </div>
+
+      {after?.shelfLife.reasons.filter((r) => r.code.startsWith('ml_')).map((r) => (
+        <p key={r.code} className="mt-3 flex items-start gap-2 rounded-xl bg-peach/50 px-3 py-2 text-sm text-ink" data-testid="ai-line">
+          <BrainCircuit size={16} className="mt-0.5 shrink-0 text-burgundy" aria-hidden />
+          <span>{t(`reasons.${r.code}`, r.params ?? {})}</span>
+        </p>
+      ))}
 
       <div className="mt-4 flex flex-wrap gap-2">
         <Button onClick={simulate} disabled={d.spiked} data-testid="simulate-heat-spike">

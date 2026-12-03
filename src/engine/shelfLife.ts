@@ -1,7 +1,9 @@
-// Shelf-life model: temperature-time integration (Q10) + humidity modifier + Monte Carlo uncertainty.
+// Shelf-life model: temperature-time integration (Q10 / square-root) + humidity modifier + Monte Carlo uncertainty,
+// corrected by the Python-trained ML models where their training data applies (src/engine/ml/adjust.ts).
 // See docs/model.md for the full description, sources and limits.
 import type { Confidence, FreshnessLabel, ProductProfile, Reading, ReasonCode, ShelfLifeResult } from '../types';
 import { mlGrowthRate } from './ml';
+import { fruitRiskCounts, fruitRiskMultiplier, meatEpisodes } from './ml/adjust';
 import {
   CONFIDENCE, DEFAULT_SEVERE_EXCURSION, FRESHNESS, HUMIDITY, PRODUCT_CALIBRATION, SHELF_LIFE,
 } from './constants';
@@ -26,6 +28,8 @@ interface Segment {
   dtDays: number;
   x: number;
   hum: number;
+  /** Hours covered by the meat model: the formula is replaced by the model's bacteria growth. */
+  ai?: boolean;
 }
 
 /** Humidity multiplier for one reading (condensation handled separately as it needs run length). */
@@ -86,6 +90,7 @@ export function predictShelfLife(readingsIn: Reading[], product: ProductProfile,
   // --- build integration segments ---
   const unknownX = SHELF_LIFE.unknownTempOffsetC / 10; // (T_unknown - Tref) / 10
   const segs: Segment[] = [];
+  let aiMeatFrac = 0; // share of shelf life used in hot spells, from the meat model
   let gapHours = 0;
   if (!first) {
     reasons.push({ code: 'no_readings' });
@@ -101,6 +106,15 @@ export function predictShelfLife(readingsIn: Reading[], product: ProductProfile,
     }
     // condensation: readings inside a run (rh > 98 and above optimal max) lasting >= minHours
     const condMask = condensationMask(readings, product.humidityOptimal, atMs);
+    // ML: hot spells for meat (model replaces formula), fruit risk per reading (model speeds up the clock).
+    const episodes = meatEpisodes(product.id, readings, atMs);
+    const inEpisode = new Array<boolean>(readings.length).fill(false);
+    for (const e of episodes) {
+      for (let k = e.from; k <= e.to; k++) inEpisode[k] = true;
+      aiMeatFrac += e.fracUsed;
+    }
+    let fruitHours = 0;
+    let fruitMaxP = 0;
     let lowHours = 0;
     let condHours = 0;
     let warmHours = 0;
@@ -123,10 +137,25 @@ export function predictShelfLife(readingsIn: Reading[], product: ProductProfile,
         hum *= HUMIDITY.condensationFactor;
         condHours += dtH;
       }
+      const fr = fruitRiskMultiplier(product.id, r.tempC, r.rh);
+      if (fr) {
+        hum *= fr.m;
+        if (fruitRiskCounts(fr.pBad)) { fruitHours += dtH; fruitMaxP = Math.max(fruitMaxP, fr.pBad); }
+      }
       if (r.tempC > tRef + SHELF_LIFE.excursionAboveIdealC) warmHours += dtH;
       maxTemp = Math.max(maxTemp, r.tempC);
-      segs.push({ dtDays: dtH / 24, x: (r.tempC - tRef) / 10, hum });
+      segs.push({ dtDays: dtH / 24, x: (r.tempC - tRef) / 10, hum, ai: inEpisode[i] });
     });
+    if (fruitHours > 0) reasons.push({ code: 'ml_fruit_risk', params: { hours: round1(fruitHours), pct: Math.round(fruitMaxP * 100) } });
+    if (episodes.length) {
+      const mid = rateFunction(product, 0.5);
+      const formulaDays = segs.filter((g) => g.ai).reduce((a, g) => a + g.dtDays * mid(g.x) * g.hum, 0);
+      const e0 = episodes.reduce((a, e) => (e.hours > a.hours ? e : a));
+      reasons.push({ code: 'ml_meat_bacteria', params: {
+        hours: round1(episodes.reduce((a, e) => a + e.hours, 0)), from: round1(e0.tvcStart), to: round1(e0.tvcEnd),
+        pct: Math.round(aiMeatFrac * 100), formulaPct: Math.round((formulaDays / product.baseShelfLifeDaysAt0C.mode) * 100),
+      } });
+    }
     if (warmHours > 0) reasons.push({ code: 'temp_excursion', params: { hours: round1(warmHours), maxTempC: round1(maxTemp) } });
     if (lowHours >= 1) reasons.push({ code: 'humidity_low', params: { hours: round1(lowHours) } });
     if (condHours > 0) reasons.push({ code: 'condensation_risk', params: { hours: round1(condHours) } });
@@ -151,7 +180,8 @@ export function predictShelfLife(readingsIn: Reading[], product: ProductProfile,
     const rate = rateFunction(product, rand());
     const base = triangular(product.baseShelfLifeDaysAt0C, rand());
     let usedDays = 0; // equivalent days at Tref
-    for (const g of segs) usedDays += g.dtDays * rate(g.x) * g.hum;
+    for (const g of segs) if (!g.ai) usedDays += g.dtDays * rate(g.x) * g.hum;
+    usedDays += aiMeatFrac * base;
     const frac = usedDays / base;
     let days = ((1 - frac) * base) / Math.max(rate(storeX), 1e-6);
     if (daysToUseBy !== undefined) days = Math.min(days, daysToUseBy);

@@ -18,9 +18,9 @@ their water footprint. The app works in English and Arabic (RTL).
 
 ## Try it in 2 minutes
 1. Landing page: scan the live demo QR with a phone, or click it.
-2. Passport (`/p/SHF-CHI-001`, chilled chicken), role *Importer*: press **Simulate heat spike**. This adds a 4 h unplugged delay
-   at the Abu Samra border. The range of days left drops, the label turns from green to yellow, the plan changes from Retailer A
-   to Retailer B plus a discount shop, and a toast explains why (the cold chain is now broken, so no donation). **Reset demo** undoes the spike.
+2. Passport (`/p/SHF-CHI-001`, chilled chicken), role *Importer*: press **Simulate heat spike**. This adds a 3 h unplugged delay
+   at the Abu Samra border (up to 31 °C inside). The AI bacteria check scores the hot hours, the days left drop, the plan changes
+   from Retailer A to Retailer B, and a toast explains why (the cold chain is now broken, so no donation). **Reset demo** undoes the spike.
 3. Click **Get insights** for the full chart, the explanation and a comparison of every destination.
 4. Dashboard: the batches are listed in FEFO order. Approve a recommendation, then open **Impact**.
 5. **Foods**: the team's 10-category food matrix (which of temperature, humidity, vibration and ethylene matter).
@@ -32,7 +32,8 @@ npm install
 npm run dev        # http://localhost:5173
 npm test           # Vitest: engine + GS1
 npm run build      # type-check + production build
-ml/.venv/Scripts/python.exe ml/train_fruit.py   # retrain the Python ML model
+ml/.venv/Scripts/python.exe ml/train_fruit.py   # retrain the Python ML models
+ml/.venv/Scripts/python.exe ml/train_meat.py
 npm run gen:data   # regenerate simulated data (overwrites the calibrated products.json, see docs/model.md)
 ```
 
@@ -50,10 +51,14 @@ i18next (English and Arabic RTL), qrcode, html5-qrcode, lucide-react and Vitest.
    tier, capacity, travel), a split allocation, a discount price from a markdown table, and leftovers to food rescue. The engine returns
    reason codes, and the UI translates them. Full details are in [`docs/model.md`](docs/model.md).
 
-## AI model (Python)
-A scikit-learn gradient-boosting model, trained in Python on 10,995 **real** sensor readings (Mendeley fruit spoilage dataset,
-CC BY 4.0), predicts the chance that stored tomatoes go bad from temperature and humidity: **94 % accurate on unseen data
-(tomatoes 97 %)**. It runs in the browser as the passport's *AI storage check*. See [`ml/README.md`](ml/README.md).
+## AI models (Python)
+Two scikit-learn gradient-boosting models, trained in Python on **real open data** and run in the browser, feed the shelf-life prediction:
+- **Fruit spoilage** (10,995 real cold-storage readings, Mendeley, CC BY 4.0): chance that stored tomatoes go bad from temperature and humidity.
+  94 % accurate on unseen data (tomatoes 97 %). Speeds up the shelf-life clock in risky storage; also the passport's *AI storage check*.
+- **Meat bacteria** (5 real beef samples at 29–40 °C, hourly lab counts, Mendeley, CC BY 4.0): bacteria growth when the cold chain breaks.
+  Error 0.07 log CFU/g on unseen samples (0.86 without a model). Replaces the formula for hot spells, so the days left and the route change.
+
+Outside the data each model learned, the science formula decides. See [`ml/README.md`](ml/README.md) and [`docs/model.md`](docs/model.md).
 
 ## Data sources
 - Chicken: square-root growth model (Ratkowsky et al. 1982) with literature Tmin for spoilage bacteria; 10-day use-by.
