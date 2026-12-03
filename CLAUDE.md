@@ -73,7 +73,7 @@ Simulated "now" = `meta.json.anchor` (2026-12-04T06:00Z): use it, not `Date.now(
 - 16 batches (12 strawberry, 2 lettuce, 2 yogurt). Strawberry traces follow Abdella, Brecht & Uysal 2021 (arXiv 2103.12895):
   field heat → pre-cool to ~1-2 °C → 1-4 °C transit; plus Qatar stress (port delay 20-35 °C for 1-6 h, door-open,
   reefer failure). Scenarios: excellent/good/average/bad + 1 unsafe (`SHF-STR-012`). Live in-transit: `SHF-STR-001`, `SHF-STR-002`.
-- 8 destinations: Retailer A/B/C (min 5/4/3 d), Discount Market A/B (min 2), Restaurant A (1), Grocery A (2),
+- 8 destinations: Retailer A/B/C (min 5/1.5/1.5 d), Discount Market A/B (min 1), Restaurant A (1), Grocery A (1.5),
   Food Rescue Partner A (0.5, safe best_before only). Travel 1-8 h. 56 days sales/product, Thu-Sat peak + noise.
 - Accessors: `src/data/index.ts` (`products`, `batches`, `destinations`, `getBatch`, `getBatchByGs1`…), GS1 helpers in `src/data/gs1.ts`.
 
@@ -89,3 +89,12 @@ Roles: importer, warehouse, retailer, rescue, public. No real auth.
 ## PROGRESS (each chat: 1-3 lines, newest last)
 - chat 1 (foundation): scaffold, tokens, UI kit, placeholder logo, i18n split, store, types, engine stubs, seeded data,
   stub routes. Build + tests green. Bundle >500 kB (data JSON): consider lazy routes later.
+- chat 4 (passport/scan/stickers): mobile-first passport (quick view, mini + full charts, Get insights with explanation,
+  all-destination routing, watchlist), role views, scan-event logging + warehouse flags. `/scan` lazy html5-qrcode + manual
+  fallback. `/stickers` A4 print (12/page) + PNG per sticker. EN+AR in `passport.json`, incl. all chat 2 reason codes.
+- chat 2 (engine): stubs replaced. Q10 + humidity + seeded Monte Carlo shelf life (strawberry calibrated from UC Davis/HB66; products.json
+  synced from `engine/constants.ts`), Holt-Winters demand, split routing with status + reason codes, FEFO, impact, alerts (uncalled).
+  Only optional fields/params added to types/API. Docs: `docs/model.md`. Note: `npm run gen:data` would overwrite calibrated products.json.
+- chat 3 (dashboard): role views (importer FEFO + drawer w/ approve/override, warehouse, retailer live-editable profile, rescue
+  accept/decline) + Impact page at `src/features/dashboard/ImpactPage.tsx`; EN+AR `dashboard.json` (reason codes under `reason.*`).
+  `/impact` in App.tsx now imports the dashboard ImpactPage. Engine reason codes need matching `reason.*` keys.

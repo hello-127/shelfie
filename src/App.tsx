@@ -7,7 +7,7 @@ import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { StubPage } from './components/layout/StubPage';
 import DashboardPage from './features/dashboard/DashboardPage';
-import ImpactPage from './features/impact/ImpactPage';
+import ImpactPage from './features/dashboard/ImpactPage'; // built by chat 3
 import LandingPage from './features/landing/LandingPage';
 import PassportPage from './features/passport/PassportPage';
 import ScanPage from './features/scan/ScanPage';

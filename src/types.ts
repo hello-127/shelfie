@@ -122,6 +122,12 @@ export interface ShelfLifeResult {
   label: FreshnessLabel;
   safe: boolean;
   reasons: ReasonCode[];
+  /** Added by chat 2: fraction of base shelf life consumed (median draw), 0..1+. */
+  consumedFraction?: number;
+  /** Added by chat 2: time the prediction refers to (ISO). */
+  asOf?: string;
+  /** Added by chat 2: use-by date (ISO) for use_by products. */
+  useBy?: string;
 }
 
 export interface DemandForecast {
@@ -130,9 +136,17 @@ export interface DemandForecast {
   /** Forecast kg per day for the next N days */
   dailyKg: number[];
   totalKg: number;
+  /** Added by chat 2: ~80% prediction interval per day. */
+  lowerKg?: number[];
+  upperKg?: number[];
+  /** Added by chat 2: first forecast date (YYYY-MM-DD). */
+  startDate?: string;
+  method?: 'holt_winters' | 'mean' | 'none';
 }
 
 export type RouteDecision = 'supermarket' | 'discount' | 'rescue' | 'blocked';
+/** Added by chat 2. */
+export type RouteStatus = 'recommended' | 'possible' | 'rejected';
 
 export interface RouteOption {
   destinationId: string | null;
@@ -144,6 +158,14 @@ export interface RouteOption {
   priceFactor?: number;
   feasible: boolean;
   reasons: ReasonCode[];
+  /** Added by chat 2: recommended (gets kg) / possible (feasible, no kg) / rejected (hard filter). */
+  status?: RouteStatus;
+  /** Added by chat 2: discount markdown, percent off full price. */
+  markdownPct?: number;
+  /** Added by chat 2: expected sell-through 0..1 used in the score. */
+  expectedSellThrough?: number;
+  /** Added by chat 2: p10 days left on arrival (the value used for the hard filter). */
+  daysLeftOnArrivalP10?: number;
 }
 
 export interface RoutingResult {
@@ -152,6 +174,10 @@ export interface RoutingResult {
   alternatives: RouteOption[];
   reasons: ReasonCode[];
   generatedAt: string;
+  /** Added by chat 2: every option that receives kg (split allocation), highest score first. */
+  allocations?: RouteOption[];
+  /** Added by chat 2: kg no destination could take. */
+  unallocatedKg?: number;
 }
 
 export interface ImpactSummary {
@@ -160,6 +186,19 @@ export interface ImpactSummary {
   kgDiscounted: number;
   waterSavedL: number;
   batchesRouted: number;
+  /** Added by chat 2: kg moved away from a planned destination that would reject it. */
+  kgRerouted?: number;
+  /** Added by chat 2: per productId breakdown. */
+  perProduct?: Record<string, ProductImpact>;
+}
+
+/** Added by chat 2. */
+export interface ProductImpact {
+  kgSaved: number;
+  kgRescued: number;
+  kgDiscounted: number;
+  kgRerouted: number;
+  waterSavedL: number;
 }
 
 export interface Alert {

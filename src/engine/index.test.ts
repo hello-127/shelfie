@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { fefoSort, forecastDemand, predictShelfLife, routeBatch } from './index';
 import { batches, destinations, products } from '../data';
 
-describe('engine stubs', () => {
+describe('engine public API', () => {
   it('return well-formed shapes', () => {
     const b = batches[0]!;
     const p = products.find((x) => x.id === b.productId)!;

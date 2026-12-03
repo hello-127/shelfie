@@ -213,12 +213,12 @@ function dest(id: string, en: string, ar: string, type: Destination['type'], min
 }
 const destinations: Destination[] = [
   dest('dest-sup-a', 'Retailer A', 'متجر التجزئة أ', 'supermarket', 5, 2400, 0.55, 1.5, [180, 120, 260], true, 1),
-  dest('dest-sup-b', 'Retailer B', 'متجر التجزئة ب', 'supermarket', 4, 1800, 0.4, 3, [130, 90, 200], true, 1),
-  dest('dest-sup-c', 'Retailer C', 'متجر التجزئة ج', 'supermarket', 3, 1400, 0.7, 5, [95, 70, 150], true, 1),
-  dest('dest-dis-a', 'Discount Market A', 'سوق التخفيضات أ', 'discount', 2, 1200, 0.35, 2, [70, 45, 110], true, 0.6),
-  dest('dest-dis-b', 'Discount Market B', 'سوق التخفيضات ب', 'discount', 2, 900, 0.5, 8, [55, 35, 80], true, 0.5),
+  dest('dest-sup-b', 'Retailer B', 'متجر التجزئة ب', 'supermarket', 1.5, 1800, 0.4, 3, [130, 90, 200], true, 1),
+  dest('dest-sup-c', 'Retailer C', 'متجر التجزئة ج', 'supermarket', 1.5, 1400, 0.7, 5, [95, 70, 150], true, 1),
+  dest('dest-dis-a', 'Discount Market A', 'سوق التخفيضات أ', 'discount', 1, 1200, 0.35, 2, [70, 45, 110], true, 0.6),
+  dest('dest-dis-b', 'Discount Market B', 'سوق التخفيضات ب', 'discount', 1, 900, 0.5, 8, [55, 35, 80], true, 0.5),
   dest('dest-res-a', 'Restaurant A', 'مطعم أ', 'restaurant', 1, 300, 0.3, 1, [25, 18, 15], true),
-  dest('dest-gro-a', 'Grocery A', 'بقالة أ', 'grocery', 2, 400, 0.45, 4, [30, 22, 40], true, 0.9),
+  dest('dest-gro-a', 'Grocery A', 'بقالة أ', 'grocery', 1.5, 400, 0.45, 4, [30, 22, 40], true, 0.9),
   dest('dest-rescue-a', 'Food Rescue Partner A', 'شريك إنقاذ الغذاء أ', 'rescue', 0.5, 800, 0.2, 2.5, [40, 30, 0], false, 0),
 ];
 

@@ -1,1 +1,237 @@
-{ "_owner": "chat 4" }
+{
+  "_owner": "chat 4",
+  "hero": {
+    "origin": "Grown in {{country}}",
+    "daysLeft": "Shelf life left",
+    "range": "{{min}}–{{max}} days",
+    "likely": "Most likely {{days}} days",
+    "confidence": "{{level}} confidence",
+    "unsafe": "Not safe to sell or donate",
+    "asOf": "Last sensor reading {{time}} (Qatar time)",
+    "lot": "Lot",
+    "gtin": "GTIN (demo)",
+    "usedUp": "Used up",
+    "single": "About {{n}} days"
+  },
+  "confidence": {
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "summary": {
+    "title": "Trip summary",
+    "duration": "Trip so far",
+    "outside": "Outside ideal range",
+    "maxTemp": "Highest temp",
+    "chartHint": "Whole trip. Green band = ideal {{lo}} to {{hi}} °C. Red = too warm."
+  },
+  "units": {
+    "hours": "{{n}} h",
+    "kg": "{{n}} kg"
+  },
+  "stage": {
+    "in_transit": "In transit",
+    "at_port": "At the port",
+    "warehouse": "In warehouse",
+    "dispatched": "Dispatched"
+  },
+  "connectivity": {
+    "live": "Live sensor",
+    "store_and_forward": "Store and forward",
+    "liveHint": "Readings arrive in real time.",
+    "sfHint": "Readings uploaded when the pallet is scanned."
+  },
+  "timeline": {
+    "title": "Journey",
+    "scans": "Scan log",
+    "flagged": "Problem flagged: {{problem}}",
+    "scannedBy": "Scanned by {{role}}"
+  },
+  "events": {
+    "packed": "Packed at farm",
+    "precooled": "Pre-cooled",
+    "departed": "Shipped",
+    "arrived_port": "Arrived at port of entry",
+    "customs_cleared": "Customs cleared",
+    "arrived_warehouse": "Warehouse scan-in",
+    "dispatched": "Dispatched to shop",
+    "door_open": "Doors opened",
+    "reefer_failure": "Refrigeration failure",
+    "port_delay": "Delayed at port"
+  },
+  "places": {
+    "origin": "Origin",
+    "in_transit": "In transit",
+    "hamad_airport": "Hamad International Airport",
+    "hamad_port": "Hamad Port",
+    "abu_samra_border": "Abu Samra border",
+    "warehouse_a": "Warehouse A",
+    "importer_office": "Importer office",
+    "shop": "Shop",
+    "rescue_partner": "Food rescue partner",
+    "consumer": "Public scan"
+  },
+  "flags": {
+    "crushed": "Crushed",
+    "mould": "Mould",
+    "wet": "Wet",
+    "other": "Other"
+  },
+  "chart": {
+    "miniLabel": "Temperature over the whole trip",
+    "fullLabel": "Temperature and humidity over the whole trip",
+    "temperature": "Temperature",
+    "humidity": "Humidity",
+    "idealBand": "Ideal range",
+    "tooWarm": "Too warm"
+  },
+  "insights": {
+    "show": "Get insights",
+    "hide": "Hide insights",
+    "subtitle": "Full chart, why the shelf life changed, where to send it",
+    "chartTitle": "Temperature and humidity",
+    "add": "Add to analysis",
+    "added": "Added to analysis",
+    "addHint": "Shows this batch on the dashboard."
+  },
+  "explain": {
+    "title": "What reduced shelf life",
+    "tooWarm": "It spent {{h}} hours above {{hi}} °C, reaching {{max}} °C at its warmest.",
+    "event_door_open": "Doors were opened during handling ({{time}}), letting warm air in.",
+    "event_reefer_failure": "The refrigeration unit failed in transit ({{time}}).",
+    "event_port_delay": "It waited in the heat at {{place}} ({{time}}).",
+    "humidity": "Humidity was outside the ideal {{lo}}–{{hi}}% for about {{h}} hours.",
+    "allGood": "It stayed in the ideal {{lo}} to {{hi}} °C range the whole trip, so temperature did not cut its shelf life.",
+    "model": "Model notes"
+  },
+  "reasons": {
+    "unknown": "Model factor: {{code}}",
+    "stub": "Prediction model is still being calibrated (placeholder numbers).",
+    "ui_unsafe": "Batch is flagged unsafe.",
+    "ui_no_use_by": "Does not accept use-by products.",
+    "ui_below_min": "Arrives with less than its {{min}}-day minimum.",
+    "ui_meets_min": "Arrives above its {{min}}-day minimum.",
+    "batch_unsafe": "Unsafe: the cold chain broke beyond the safety limit.",
+    "below_min_days": "Would arrive with {{onArrival}} days left; needs {{needed}}.",
+    "below_planned_min": "Below the planned shop's {{needed}}-day minimum on arrival.",
+    "condensation_risk": "Condensation risk for {{hours}} h (wet fruit spoils faster).",
+    "data_gap": "Sensor data gap of {{hours}} h, so confidence is lower.",
+    "demand_saturated": "Shop already has enough stock for its demand.",
+    "expired": "Shelf life is used up.",
+    "fallback": "No better option was available.",
+    "high_demand": "Strong demand: about {{sellThroughPct}}% expected to sell.",
+    "humidity_low": "Air was too dry for {{hours}} h (produce loses water).",
+    "low_demand": "Weak demand: only about {{sellThroughPct}}% expected to sell.",
+    "lower_score": "Possible, but scored lower than the recommended option.",
+    "markdown": "Sell at {{pct}}% off to clear it in time.",
+    "no_capacity": "Not enough space: {{capacityLeftKg}} kg free.",
+    "no_feasible_destination": "No shop can take it in time.",
+    "no_readings": "No sensor readings yet.",
+    "no_retail_fit": "Too little shelf life left for any shop.",
+    "reroute_suggested": "Send it somewhere other than planned.",
+    "rescue_fallback": "Best use: donate to a food rescue partner.",
+    "rescue_leftover": "{{kg}} kg left over goes to food rescue.",
+    "severe_excursion": "{{hours}} h above {{aboveC}} °C (peak {{maxTempC}} °C), over the {{limitHours}} h safety limit.",
+    "split": "Split across {{count}} destinations.",
+    "temp_excursion": "Too warm for a while (peak {{maxTempC}} °C).",
+    "unallocated": "{{kg}} kg could not be placed.",
+    "use_by_before_arrival": "Use-by date passes before it arrives.",
+    "use_by_not_accepted": "This destination does not accept use-by products.",
+    "use_by_passed": "Use-by date has passed."
+  },
+  "routing": {
+    "title": "Where to send it",
+    "recommended": "Recommended",
+    "estimate": "Estimate",
+    "feasible": "Possible",
+    "notFeasible": "Not possible",
+    "arrival": "{{days}} days left on arrival",
+    "min": "needs {{days}} d",
+    "travel": "{{h}} h away",
+    "kg": "{{kg}} kg",
+    "price": "price {{pct}}% of full"
+  },
+  "decision": {
+    "supermarket": "Supermarket",
+    "discount": "Discount shop",
+    "rescue": "Food rescue",
+    "blocked": "Blocked (unsafe)"
+  },
+  "destType": {
+    "supermarket": "Supermarket",
+    "discount": "Discount shop",
+    "restaurant": "Restaurant",
+    "grocery": "Grocery",
+    "rescue": "Food rescue"
+  },
+  "warehouse": {
+    "actionLabel": "What to do",
+    "normal": "Normal stock",
+    "normalHint": "Store in the cold room as usual.",
+    "first": "Dispatch first",
+    "firstHint": "Put at the front. Send out before other lots.",
+    "hold": "Hold and check",
+    "holdHint": "Do not dispatch. Inspect and call the supervisor.",
+    "flagTitle": "Flag a problem",
+    "saved": "Saved: {{problem}}. Added to the scan log."
+  },
+  "retailer": {
+    "myShop": "My shop",
+    "onArrival": "Days left when it reaches your shop",
+    "minimum": "Your minimum: {{days}} days. Travel time: {{h}} h. Line = your minimum.",
+    "accept": "Accept",
+    "acceptHint": "Comfortably above your minimum.",
+    "check": "Accept, sell soon",
+    "checkHint": "Close to your minimum. Shelve it at the front.",
+    "reject": "Reject",
+    "rejectHint": "It would arrive below your minimum.",
+    "useByBlocked": "Your shop does not accept use-by products."
+  },
+  "rescue": {
+    "title": "Donation check",
+    "safe": "Safe to collect",
+    "safeHint": "Best-before product, cold chain acceptable.",
+    "useBy": "Not eligible",
+    "useByHint": "Use-by product: only best-before food can be redistributed.",
+    "unsafe": "Not safe",
+    "unsafeHint": "Do not collect. The cold chain was broken.",
+    "quantity": "Quantity",
+    "pallets": "Pallets"
+  },
+  "public": {
+    "note": "Shelfie reads the temperature log of this batch to estimate how long it stays fresh."
+  },
+  "notFound": {
+    "title": "Batch not found",
+    "body": "We could not find a passport for \"{{id}}\". Check the code or scan again.",
+    "scan": "Scan a code"
+  },
+  "scan": {
+    "intro": "Point your phone at a Shelfie sticker to open the batch passport.",
+    "start": "Start camera",
+    "permissionHint": "Your browser will ask for camera access. It is only used to read the QR code.",
+    "starting": "Starting camera",
+    "denied": "Camera access was blocked.",
+    "unavailable": "No camera available on this device.",
+    "insecure": "The camera needs a secure (https) connection.",
+    "useManual": "You can type the batch ID below instead.",
+    "retry": "Try again",
+    "aim": "Hold the QR code inside the square",
+    "found": "Batch found",
+    "stop": "Stop camera",
+    "manualLabel": "Enter batch ID or lot",
+    "open": "Open",
+    "manualHint": "Example: SHF-STR-001 or L2612-STR001",
+    "unknownCode": "This QR code is not a Shelfie batch.",
+    "notFound": "No batch matches \"{{id}}\"."
+  },
+  "stickers": {
+    "intro": "{{count}} batch stickers on A4. Each QR opens the batch passport on this site.",
+    "print": "Print A4 sheet",
+    "download": "Download PNG sticker for {{id}}",
+    "downloadShort": "Download PNG",
+    "open": "Open passport for {{id}}",
+    "scanFor": "Scan for passport",
+    "demo": "Demo identifier · simulated data"
+  }
+}
