@@ -1,0 +1,29 @@
+{
+  "brand": "Shelfie",
+  "tagline": "Every batch has a story. Shelfie reads it.",
+  "motto": "AI predicts, the engine decides, a human approves.",
+  "nav": { "home": "Home", "dashboard": "Dashboard", "scan": "Scan", "stickers": "Stickers", "impact": "Impact" },
+  "role": {
+    "label": "Viewing as",
+    "importer": "Importer / Distributor",
+    "warehouse": "Warehouse worker",
+    "retailer": "Shop / Retailer",
+    "rescue": "Food rescue partner",
+    "public": "Public (no login)"
+  },
+  "language": { "toggle": "العربية", "label": "Language" },
+  "footer": "Shelfie prototype - simulated data - Team Sigma",
+  "simulated": { "title": "Simulated data", "body": "All batches, sensors, shops and partners on this page are simulated for demonstration." },
+  "freshness": { "green": "Fresh", "yellow": "Sell soon", "red": "At risk" },
+  "pages": {
+    "dashboard": "Dashboard",
+    "passport": "Shelfie Passport",
+    "scan": "Scan a batch",
+    "stickers": "QR stickers",
+    "impact": "Impact"
+  },
+  "stub": "Coming soon - this page is being built.",
+  "empty": { "title": "Nothing here yet" },
+  "close": "Close",
+  "notFound": "Page not found"
+}

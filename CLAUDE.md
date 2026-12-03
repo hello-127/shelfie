@@ -1,0 +1,91 @@
+# Shelfie - single source of truth (read first)
+
+**Shelfie** by **Team Sigma**. Qatar food-security hackathon, Track 1 (Food Security & Supply Resilience).
+Round 1 PoC deadline: **5 Dec, 23:59**. Judging: Impact 25 · Technical execution 25 (must WORK) · Innovation 20 · Feasibility 20 · Pitch 10.
+Tagline: **"Every batch has a story. Shelfie reads it."** Motto: **"AI predicts, the engine decides, a human approves."**
+
+## Product
+Reusable sensors log temperature/humidity of food pallets. A QR passport (GS1 Digital Link) shows the batch history.
+A shelf-life model predicts days left (p10/p50/p90 + confidence). A routing engine recommends supermarket / discount shop
+(with price) / food rescue partner / blocked-unsafe using days left **on arrival**, each shop's minimum accepted days,
+demand forecast, capacity and travel time. FEFO ordering. Impact tracker (kg saved + water footprint). Arabic + English.
+Name the product "Shelfie" everywhere. "Thermal passport" is only the batch page: **"Shelfie Passport"**.
+
+## Hard rules
+- Simulated data is **always labelled as simulated** (`<SimulatedDataBanner/>` on data pages; footer says it too).
+- No real store/charity names: use "Retailer A", "Discount Market B", "Food Rescue Partner A", etc.
+- Demo GTINs use the GS1 restricted-circulation prefix `020…` with valid check digits: **demo identifiers, not registered**.
+- Engine returns **reason codes + params**, never sentences; the UI translates them.
+- Freshness colour is always paired with an icon + word (`<FreshnessBadge/>`).
+- Use logical Tailwind props (`ms- me- ps- pe- start- end-`), never `ml-/mr-/left-/right-`. Arabic = `dir="rtl"`.
+- Flat design: **no gradients**, generous whitespace, `rounded-2xl` cards, `shadow-soft`.
+- No backend, no real auth. TypeScript strict (`noUncheckedIndexedAccess` on).
+
+## Tech stack
+Vite 8 + React 19 + TypeScript (strict) + Tailwind v4 (`@tailwindcss/vite`, tokens in `src/styles/index.css` `@theme`)
++ React Router 7 + Framer Motion + Recharts + Zustand (persisted) + i18next/react-i18next + Vitest + qrcode + html5-qrcode
++ lucide-react icons. Deployed on Vercel (`vercel.json` SPA rewrite).
+Scripts: `npm run dev` · `npm run build` · `npm test` · `npm run gen:data`.
+
+## Folder ownership (parallel chats - stay in your lane)
+| Path | Owner |
+|---|---|
+| `src/engine/**` (pure TS logic + tests, no React) | chat 2 |
+| `src/features/dashboard/**` | chat 3 |
+| `src/features/passport/**`, `src/features/scan/**`, `src/features/stickers/**` | chat 4 |
+| `src/features/landing/**`, `src/features/impact/**`, `src/i18n/` (setup) | chat 5 |
+| **Shared**: `src/types.ts`, `src/state/store.ts`, `src/components/ui/`, `src/components/layout/`, `src/data/`, `src/App.tsx` routes, `src/styles/`, `scripts/` | chat 1 (others may ADD, not restructure) |
+
+Translations: `src/i18n/locales/{en,ar}/{common,dashboard,passport,landing}.json`. Each chat edits only its namespace
+(common = chat 1/5). Always add **both** en and ar keys.
+
+## Design tokens (Tailwind classes)
+Brand: `burgundy #5A1F2B` (headings, nav) · `coral #E4572E` (primary actions; `coral-dark` hover) · `amber #F29E4C`
+(accents) · `peach #F7D9C4` (soft surfaces) · `cream #FCF5EE` (page bg) · `ink #2A1A1F` (text).
+Freshness (separate from brand): `fresh-green #3E8E5E` · `fresh-yellow #E3B23C` · `fresh-red #B23A3A`.
+Fonts: `font-heading` Outfit · `font-body` Inter · Arabic IBM Plex Sans Arabic (auto when `lang=ar`).
+UI kit (`src/components/ui`, import from `../components/ui`): Logo, Card, Button, Badge, FreshnessBadge, StatTile
+(count-up), SectionHeader, Tabs, Drawer, EmptyState, SimulatedDataBanner, Page (page transition + stagger), motion variants.
+Motion respects `prefers-reduced-motion` (`<MotionConfig reducedMotion="user">` in App + CSS fallback).
+
+## Logo rule
+`src/components/ui/Logo.tsx` is a **PLACEHOLDER** (coral rounded square + white "S" + "Shelfie" wordmark in Outfit,
+burgundy). Always use `<Logo/>` / `<LogoMark/>`; never inline another logo. Swapping the logo = edit **only**
+`Logo.tsx` and `public/favicon.svg`.
+
+## Data model (`src/types.ts`)
+- `ProductProfile` {id, name{en,ar}, gtin, idealTempC, baseShelfLifeDaysAt0C{min,mode,max}, q10{min,mode,max},
+  humidityOptimal[min,max], dateType 'best_before'|'use_by', waterFootprintLPerKg, status 'full'|'preview', sources[]}
+- `Reading` {t ISO, tempC, rh} every 15 min · `BatchEvent` {t, type, place?} (place is a code, translate it)
+- `Batch` {id, gtin, lot, productId, origin (ISO country), packedAt, quantityKg, pallets, importerId, plannedDestinationId?,
+  connectivity 'live'|'store_and_forward', stage 'in_transit'|'at_port'|'warehouse'|'dispatched', readings[], events[], scenario?}
+- `Destination` {id, name{en,ar}, type 'supermarket'|'discount'|'restaurant'|'grocery'|'rescue', minDaysOnArrival,
+  capacityKg, currentStockKg, travelHours, salesHistory{productId: [{date, kg}]}, acceptsUseBy, priceFactor?}
+- Engine results: `ShelfLifeResult`, `DemandForecast`, `RouteOption`, `RoutingResult`, `ImpactSummary`, `Alert`, `ReasonCode{code, params}`.
+
+## Engine API (`src/engine/index.ts`, currently STUBS returning mock values)
+`predictShelfLife(readings, product, opts)` · `forecastDemand(dest, productId, horizon)` · `routeBatch(batch, ctx)` ·
+`fefoSort(items)` · `computeImpact(approved)` · `evaluateAlerts(batch, product)` (warning hook, unused yet).
+
+## Simulated data (`src/data/*.json`, from `scripts/generate-data.ts`, seed 20261205)
+Simulated "now" = `meta.json.anchor` (2026-12-04T06:00Z): use it, not `Date.now()`, for days-left maths.
+- 3 products: strawberry (full), lettuce + yogurt (preview; yogurt is use_by). **Numeric model params are placeholders: chat 2 calibrates.**
+- 16 batches (12 strawberry, 2 lettuce, 2 yogurt). Strawberry traces follow Abdella, Brecht & Uysal 2021 (arXiv 2103.12895):
+  field heat → pre-cool to ~1-2 °C → 1-4 °C transit; plus Qatar stress (port delay 20-35 °C for 1-6 h, door-open,
+  reefer failure). Scenarios: excellent/good/average/bad + 1 unsafe (`SHF-STR-012`). Live in-transit: `SHF-STR-001`, `SHF-STR-002`.
+- 8 destinations: Retailer A/B/C (min 5/4/3 d), Discount Market A/B (min 2), Restaurant A (1), Grocery A (2),
+  Food Rescue Partner A (0.5, safe best_before only). Travel 1-8 h. 56 days sales/product, Thu-Sat peak + noise.
+- Accessors: `src/data/index.ts` (`products`, `batches`, `destinations`, `getBatch`, `getBatchByGs1`…), GS1 helpers in `src/data/gs1.ts`.
+
+## State (`src/state/store.ts`, Zustand persisted to localStorage `shelfie-state-v1`, try/catch storage)
+role, language, approvals{batchId → {destinationId, decision, approvedAt, role}}, scanEvents[], destinationOverrides{destId → Partial<Destination>},
+watchlist[], donationResponses[]; actions setRole, setLanguage, approve, clearApproval, addScanEvent, setDestinationOverride, toggleWatch, addDonationResponse, resetDemo.
+Roles: importer, warehouse, retailer, rescue, public. No real auth.
+
+## Routes (`src/App.tsx`)
+`/` landing · `/dashboard` · `/01/:gtin/10/:batch` passport (GS1 Digital Link) · `/p/:batchId` short alias · `/scan` ·
+`/stickers` · `/impact` · `*` not found. Browser title "Shelfie". Footer "Shelfie prototype - simulated data - Team Sigma".
+
+## PROGRESS (each chat: 1-3 lines, newest last)
+- chat 1 (foundation): scaffold, tokens, UI kit, placeholder logo, i18n split, store, types, engine stubs, seeded data,
+  stub routes. Build + tests green. Bundle >500 kB (data JSON): consider lazy routes later.

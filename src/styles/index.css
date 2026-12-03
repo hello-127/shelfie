@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+/* Shelfie design tokens. Flat, no gradients. Use logical props (ms-/me-/ps-/pe-) for RTL. */
+@theme {
+  --color-burgundy: #5a1f2b;
+  --color-coral: #e4572e;
+  --color-coral-dark: #c8461f;
+  --color-amber: #f29e4c;
+  --color-peach: #f7d9c4;
+  --color-cream: #fcf5ee;
+  --color-ink: #2a1a1f;
+  --color-fresh-green: #3e8e5e;
+  --color-fresh-yellow: #e3b23c;
+  --color-fresh-red: #b23a3a;
+
+  --font-heading: 'Outfit', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-body: 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(42 26 31 / 0.04), 0 4px 16px rgb(42 26 31 / 0.06);
+}
+
+@layer base {
+  html { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-body); }
+  html[lang='ar'], html[lang='ar'] body { font-family: var(--font-arabic); }
+  h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--color-burgundy); }
+  html[lang='ar'] h1, html[lang='ar'] h2, html[lang='ar'] h3, html[lang='ar'] h4 { font-family: var(--font-arabic); }
+  :focus-visible { outline: 2px solid var(--color-coral); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
