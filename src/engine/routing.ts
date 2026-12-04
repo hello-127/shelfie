@@ -151,6 +151,19 @@ export function routeBatch(batch: Batch, ctx: RouteContext): RoutingResult {
       remaining = 0;
     }
   }
+  // Still kg left after expected sales are covered: use the spare room of outlets that accept the batch (discount
+  // shops first, as a lower price sells faster), so no food is left without a place. Flagged: may not all sell in time.
+  if (remaining > 0.5) {
+    const spare = [...feasibleMarket].sort((x, y) => Number(y.dest.type === 'discount') - Number(x.dest.type === 'discount') || byScore(x, y));
+    for (const w of [...spare, ...feasibleRescue]) {
+      const give = Math.min(remaining, w.capLeft - w.option.allocatedKg);
+      if (give < 0.5) continue;
+      w.option.allocatedKg = round1(w.option.allocatedKg + give);
+      w.option.reasons.push({ code: 'above_forecast', params: { kg: round1(give) } });
+      remaining -= give;
+      if (remaining <= 0.5) break;
+    }
+  }
   for (const w of work) if (w.option.allocatedKg > 0) w.option.status = 'recommended';
 
   const allocations = work.filter((w) => w.option.allocatedKg > 0).map((w) => w.option)

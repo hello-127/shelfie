@@ -13,6 +13,26 @@ describe('split plans', () => {
     expect(Math.round(total)).toBe(b.quantityKg);
   });
 
+  it('every batch: all kg get a place when there is room, and no outlet gets more than its room', () => {
+    for (const b of batches) {
+      const p = getProduct(b.productId)!;
+      const sl = predictShelfLife(b.readings, p, { packedAt: b.packedAt });
+      const r = routeBatch(b, { product: p, shelfLife: sl, destinations });
+      if (!sl.safe) continue;
+      const feasible = [r.recommended, ...r.alternatives].filter((o) => o.feasible && o.destinationId);
+      const room = new Set(feasible.map((o) => o.destinationId)).size ? feasible.reduce((a, o) => {
+        const d = destinations.find((x) => x.id === o.destinationId)!;
+        return a + Math.max(0, d.capacityKg - d.currentStockKg);
+      }, 0) / 2 : 0;
+      for (const o of r.allocations ?? []) {
+        const d = destinations.find((x) => x.id === o.destinationId)!;
+        expect(o.allocatedKg, `${b.id} -> ${d.id}`).toBeLessThanOrEqual(d.capacityKg - d.currentStockKg + 0.5);
+      }
+      const total = (r.allocations ?? []).reduce((a, o) => a + o.allocatedKg, 0);
+      if (room >= b.quantityKg && (r.allocations ?? []).length) expect(Math.round(total), b.id).toBe(b.quantityKg);
+    }
+  });
+
   it('kg promised to a shop by one batch is counted (declined requests are not)', () => {
     const base = { destinationId: 'dest-sup-a', decision: 'supermarket' as const, approvedAt: '', role: 'importer' as const };
     const c = committedKg({

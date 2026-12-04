@@ -36,9 +36,12 @@ export function SplitEditor({ row, destinations, approval, onDone }: { row: Batc
     // Rounding to whole kg can leave 1-2 kg over or under: give the difference to the biggest part.
     const ids = Object.keys(init);
     const sum = ids.reduce((a, id) => a + init[id]!, 0);
-    const big = ids.sort((a, b) => init[b]! - init[a]!)[0];
+    ids.sort((a, b) => init[b]! - init[a]!);
     const planned = Math.round((plan?.allocations ?? []).reduce((a, x) => a + (x.feasible ? x.allocatedKg : 0), 0));
-    if (big && Math.abs(planned - sum) <= ids.length) init[big] = init[big]! + (planned - sum);
+    const roomOf = (id: string) => { const d = destinations.find((x) => x.id === id); return d ? Math.floor(d.capacityKg - d.currentStockKg) : Infinity; };
+    const diff = planned - sum;
+    const fix = ids.find((id) => init[id]! + diff >= 0 && init[id]! + diff <= roomOf(id));
+    if (fix && Math.abs(diff) <= ids.length) init[fix] = init[fix]! + diff;
     return init;
   });
 
@@ -48,7 +51,8 @@ export function SplitEditor({ row, destinations, approval, onDone }: { row: Batc
 
   const assigned = Object.values(kgBy).reduce((a, v) => a + v, 0);
   const left = remaining - assigned;
-  const room = (d: Destination) => Math.max(0, Math.round(d.capacityKg - d.currentStockKg));
+  const room = (d: Destination) => Math.max(0, Math.floor(d.capacityKg - d.currentStockKg));
+  const overRoom = pool.filter((d) => (kgBy[d.id] ?? 0) > room(d));
   const toggle = (d: Destination, on: boolean) =>
     setKgBy((s) => {
       const next = { ...s };
@@ -131,7 +135,10 @@ export function SplitEditor({ row, destinations, approval, onDone }: { row: Batc
           <p className="mt-1 inline-flex items-center gap-1.5 font-semibold text-fresh-red"><AlertTriangle size={15} aria-hidden />{t('plan.over', { kg: kg(-left) })}</p>
         )}
       </div>
-      <Button onClick={send} disabled={sendable === 0 || left < 0} className="min-h-11">
+      {overRoom.map((d) => (
+        <p key={d.id} className="inline-flex items-center gap-1.5 text-sm font-semibold text-fresh-red"><AlertTriangle size={15} aria-hidden />{t('plan.overRoom', { shop: name(d.name), kg: kg(room(d)) })}</p>
+      ))}
+      <Button onClick={send} disabled={sendable === 0 || left < 0 || overRoom.length > 0} className="min-h-11">
         <Send size={16} aria-hidden /> {t('plan.send', { count: sendable })}
       </Button>
     </div>

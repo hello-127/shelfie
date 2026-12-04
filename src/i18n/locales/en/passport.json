@@ -141,7 +141,8 @@
     "rescue_cold_chain_broken": "Use-by food can only be donated if the cold chain was never broken.",
     "rescue_use_by_too_close": "Use-by food needs {{needed}} day(s) left on arrival to be donated; it would have {{onArrival}}.",
     "ml_meat_bacteria": "AI bacteria check (Python model, real beef data): during {{hours}} h above 29 °C, bacteria went from {{from}} to {{to}} log CFU/g. That used {{pct}}% of the shelf life; the textbook formula alone would say {{formulaPct}}%. Real meat needs a few hours before bacteria start growing fast.",
-    "ml_fruit_risk": "AI storage check (Python model, real fruit data): {{hours}} h of warm storage with up to {{pct}}% spoilage risk, so those hours counted extra."
+    "ml_fruit_risk": "AI storage check (Python model, real fruit data): {{hours}} h of warm storage with up to {{pct}}% spoilage risk, so those hours counted extra.",
+    "above_forecast": "{{kg}} kg more than this outlet is expected to sell in time; sent here so it is not left without a place."
   },
   "routing": {
     "title": "Where to send it",

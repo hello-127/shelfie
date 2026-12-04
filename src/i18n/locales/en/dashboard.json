@@ -213,7 +213,8 @@
     "send_one": "Send request to 1 shop",
     "send_other": "Send requests to {{count}} shops",
     "allDone": "Every kg has a shop.",
-    "replanNote": "A shop declined, so Shelfie re-ran the plan without it. Choose where the rest goes."
+    "replanNote": "A shop declined, so Shelfie re-ran the plan without it. Choose where the rest goes.",
+    "overRoom": "{{shop}} only has room for {{kg}}"
   },
   "part": {
     "pending": "Waiting for {{dest}} · {{kg}}",
