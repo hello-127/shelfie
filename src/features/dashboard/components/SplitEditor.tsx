@@ -6,7 +6,7 @@ import { nowFor } from '../../../data/demo';
 import { routeBatch } from '../../../engine';
 import { useStore, type Approval, type ApprovalPart } from '../../../state/store';
 import type { Destination, RouteOption } from '../../../types';
-import { declinedIds, decisionForType, partsOf, remainingKg, type BatchRow } from '../data';
+import { declinedIds, decisionForType, isActive, partsOf, remainingKg, type BatchRow } from '../data';
 import { useDashT } from '../format';
 import { Button } from '../../../components/ui';
 
@@ -18,7 +18,7 @@ export function SplitEditor({ row, destinations, approval, onDone }: { row: Batc
   const remaining = remainingKg(approval, row);
 
   // Shops still available: not declined, not already holding a request for this batch.
-  const taken = useMemo(() => new Set(partsOf(approval, row).filter((p) => p.status !== 'declined').map((p) => p.destinationId)), [approval, row]);
+  const taken = useMemo(() => new Set(partsOf(approval, row).filter(isActive).map((p) => p.destinationId)), [approval, row]);
   const declined = useMemo(() => declinedIds(approval), [approval]);
   const pool = useMemo(() => destinations.filter((d) => !declined.has(d.id) && !taken.has(d.id)), [destinations, declined, taken]);
 

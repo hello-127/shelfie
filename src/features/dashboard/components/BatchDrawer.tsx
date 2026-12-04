@@ -160,7 +160,7 @@ function DrawerBody({ row, destinations, onDone }: { row: BatchRow; destinations
       <motion.section variants={itemVariants} className="space-y-3 rounded-2xl bg-white p-4 shadow-soft">
         <p className="text-sm font-semibold text-burgundy">{t('drawer.youDecide')}</p>
         <ApprovalNote batchId={row.batch.id} detailed />
-        {approval?.parts?.some((p) => p.status === 'declined') && <p className="text-xs text-ink/70">{t('plan.replanNote')}</p>}
+        {approval?.parts?.some((p) => p.status === 'declined' || p.status === 'cancelled') && <p className="text-xs text-ink/70">{t('plan.replanNote')}</p>}
         {blocked ? (
           <div className="flex flex-wrap gap-2">
             {!approval && (
@@ -168,9 +168,12 @@ function DrawerBody({ row, destinations, onDone }: { row: BatchRow; destinations
             )}
           </div>
         ) : (
-          <SplitEditor row={row} destinations={row.destinations} approval={approval} onDone={onDone} />
+          <SplitEditor key={approval?.parts?.map((p) => p.status).join() ?? "new"} row={row} destinations={row.destinations} approval={approval} onDone={onDone} />
         )}
-        {approval && <Button variant="ghost" onClick={() => clearApproval(row.batch.id)} className="min-h-11">{t('drawer.undo')}</Button>}
+        {/* Undo only while no shop has accepted: an accepted request is a deal with the shop. */}
+        {approval && !approval.parts?.some((p) => p.status === 'accepted') && (
+          <Button variant="ghost" onClick={() => clearApproval(row.batch.id)} className="min-h-11">{t('drawer.undo')}</Button>
+        )}
       </motion.section>
 
       <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-2 pb-4">

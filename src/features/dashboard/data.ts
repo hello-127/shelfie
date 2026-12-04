@@ -65,6 +65,9 @@ function uniqueOptions(r: RoutingResult): RouteOption[] {
   });
 }
 
+/** Request still counts (waiting or accepted). */
+export const isActive = (p: ApprovalPart) => p.status === 'pending' || p.status === 'accepted';
+
 /** Shops that declined a request for this batch: the engine re-plans without them. */
 export const declinedIds = (a: Approval | undefined) => new Set((a?.parts ?? []).filter((p) => p.status === 'declined').map((p) => p.destinationId));
 
@@ -79,14 +82,14 @@ export function partsOf(a: Approval | undefined, row: BatchRow): ApprovalPart[] 
 /** kg still without a shop: batch minus pending and accepted requests. */
 export function remainingKg(a: Approval | undefined, row: BatchRow): number {
   if (a && !a.parts && a.decision === 'blocked') return 0;
-  const used = partsOf(a, row).filter((p) => p.status !== 'declined').reduce((x, p) => x + p.kg, 0);
+  const used = partsOf(a, row).filter(isActive).reduce((x, p) => x + p.kg, 0);
   return Math.max(0, Math.round(row.batch.quantityKg - used));
 }
 
 /** kg promised to each shop (waiting or accepted requests), over the given approvals. */
 export function committedKg(approvals: Record<string, Approval | undefined>): Record<string, number> {
   const out: Record<string, number> = {};
-  for (const a of Object.values(approvals)) for (const p of a?.parts ?? []) if (p.status !== 'declined') out[p.destinationId] = (out[p.destinationId] ?? 0) + p.kg;
+  for (const a of Object.values(approvals)) for (const p of a?.parts ?? []) if (isActive(p)) out[p.destinationId] = (out[p.destinationId] ?? 0) + p.kg;
   return out;
 }
 
@@ -160,7 +163,7 @@ export function useImpactItems(includePending = false): { items: ImpactItem[]; t
       const rec = row.routing.recommended;
       if (a) {
         for (const p of partsOf(a, row)) {
-          if (p.status === 'declined' || (p.status === 'pending' && !includePending)) continue;
+          if (!isActive(p) || (p.status === 'pending' && !includePending)) continue;
           const base = optionFor(row, p.destinationId) ?? rec;
           const option: RouteOption = { ...base, destinationId: p.destinationId, decision: p.decision, allocatedKg: p.kg };
           push(row, option, p.respondedAt ?? p.sentAt, p.status === 'pending');

@@ -33,11 +33,11 @@ describe('split plans', () => {
     }
   });
 
-  it('kg promised to a shop by one batch is counted (declined requests are not)', () => {
+  it('kg promised to a shop by one batch is counted (declined and cancelled requests are not)', () => {
     const base = { destinationId: 'dest-sup-a', decision: 'supermarket' as const, approvedAt: '', role: 'importer' as const };
     const c = committedKg({
       A: { ...base, parts: [{ destinationId: 'dest-sup-a', decision: 'supermarket', kg: 10, status: 'accepted', sentAt: '' }] },
-      B: { ...base, parts: [{ destinationId: 'dest-sup-a', decision: 'supermarket', kg: 5, status: 'pending', sentAt: '' }, { destinationId: 'dest-sup-b', decision: 'supermarket', kg: 7, status: 'declined', sentAt: '' }] },
+      B: { ...base, parts: [{ destinationId: 'dest-sup-a', decision: 'supermarket', kg: 5, status: 'pending', sentAt: '' }, { destinationId: 'dest-sup-b', decision: 'supermarket', kg: 7, status: 'declined', sentAt: '' }, { destinationId: 'dest-sup-c', decision: 'supermarket', kg: 9, status: 'cancelled', sentAt: '' }] },
     });
     expect(c).toEqual({ 'dest-sup-a': 15 });
   });

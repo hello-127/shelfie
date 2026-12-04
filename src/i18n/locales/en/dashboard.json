@@ -107,7 +107,7 @@
     "overrideWarn": "The engine rejected this destination. You can still choose it, but check the reasons above.",
     "saveChoice": "Save my choice",
     "cancel": "Cancel",
-    "undo": "Undo decision"
+    "undo": "Withdraw all requests"
   },
   "warehouse": {
     "scan": "Scan pallet",
@@ -213,13 +213,16 @@
     "send_one": "Send request to 1 shop",
     "send_other": "Send requests to {{count}} shops",
     "allDone": "Every kg has a shop.",
-    "replanNote": "A shop declined, so Shelfie re-ran the plan without it. Choose where the rest goes.",
+    "replanNote": "A request was declined or cancelled, so those kg need a new place. Shelfie re-planned them (without any shop that declined).",
     "overRoom": "{{shop}} only has room for {{kg}}"
   },
   "part": {
     "pending": "Waiting for {{dest}} · {{kg}}",
     "accepted": "{{dest}} accepted · {{kg}}",
-    "declined": "{{dest}} declined · {{kg}}"
+    "declined": "{{dest}} declined · {{kg}}",
+    "cancelled": "Cancelled: {{dest}} · {{kg}}",
+    "cancel": "Cancel request",
+    "lockedNote": "Accepted requests are a deal with the shop. To change one, contact the shop."
   },
   "requests": {
     "none": "No requests right now",
@@ -229,6 +232,7 @@
     "decline": "Decline",
     "accepted": "You accepted. It counts on the Impact page.",
     "declined": "You declined. Shelfie re-plans it for the distributor.",
-    "note": "Prototype: requests stay in this browser; in the real product the shop gets a notification."
+    "note": "Prototype: requests stay in this browser; in the real product the shop gets a notification.",
+    "cancelled": "The distributor cancelled this request."
   }
 }

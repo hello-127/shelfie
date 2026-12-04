@@ -9,7 +9,8 @@ export interface ApprovalPart {
   destinationId: string;
   decision: RouteDecision;
   kg: number;
-  status: 'pending' | 'accepted' | 'declined';
+  /** cancelled = the distributor withdrew a request the shop had not answered yet. */
+  status: 'pending' | 'accepted' | 'declined' | 'cancelled';
   sentAt: string;
   respondedAt?: string;
 }
@@ -48,6 +49,8 @@ interface ShelfieState {
   addParts: (batchId: string, parts: ApprovalPart[]) => void;
   /** A shop or rescue partner answers a request. */
   respondToPart: (batchId: string, destinationId: string, status: 'accepted' | 'declined') => void;
+  /** The distributor withdraws a request that is still waiting (accepted ones are a deal and stay). */
+  cancelPart: (batchId: string, destinationId: string) => void;
   addScanEvent: (e: ScanEvent) => void;
   setDestinationOverride: (destId: string, patch: Partial<Destination>) => void;
   toggleWatch: (batchId: string) => void;
@@ -106,6 +109,14 @@ export const useStore = create<ShelfieState>()(
           if (!a?.parts) return {};
           const respondedAt = new Date().toISOString();
           const parts = a.parts.map((p) => (p.destinationId === destinationId && p.status === 'pending' ? { ...p, status, respondedAt } : p));
+          return { approvals: { ...s.approvals, [batchId]: { ...a, parts } } };
+        }),
+      cancelPart: (batchId, destinationId) =>
+        set((s) => {
+          const a = s.approvals[batchId];
+          if (!a?.parts) return {};
+          const respondedAt = new Date().toISOString();
+          const parts = a.parts.map((p) => (p.destinationId === destinationId && p.status === 'pending' ? { ...p, status: 'cancelled' as const, respondedAt } : p));
           return { approvals: { ...s.approvals, [batchId]: { ...a, parts } } };
         }),
       addScanEvent: (e) => set((s) => ({ scanEvents: [...s.scanEvents, e] })),
