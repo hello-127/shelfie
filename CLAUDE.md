@@ -51,7 +51,6 @@ Motion respects `prefers-reduced-motion` (`<MotionConfig reducedMotion="user">` 
 ## Logo rule
 `src/components/ui/Logo.tsx` = final brand mark (`public/brand/shelfie-mark-*.webp`) + "Shelfie" wordmark (Manrope, burgundy).
 Always use `<Logo/>` / `<LogoMark/>`; never inline another logo. Favicons: `public/favicon-32.png`, `apple-touch-icon.png`.
-`Logo.tsx` and `public/favicon.svg`.
 
 ## Data model (`src/types.ts`)
 - `ProductProfile` {id, name{en,ar}, gtin, idealTempC, baseShelfLifeDaysAt0C{min,mode,max}, q10{min,mode,max},
