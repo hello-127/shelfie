@@ -1,4 +1,4 @@
-// Trained ML models used by the engine (chat 6). Models are trained offline in Python (ml/train_*.py, scikit-learn) on REAL open data
+// Trained ML models used by the engine. Models are trained offline in Python (ml/train_*.py, scikit-learn) on REAL open data
 // and exported to JSON here; the engine only runs inference (pure TS, no dependencies).
 import { predictGbm, type GbmModel } from './gbm';
 import fruitModel from './models/fruit_spoilage.json';

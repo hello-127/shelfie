@@ -1,4 +1,4 @@
-// /stickers: printable A4 sheet of GS1 Digital Link QR stickers + PNG download. Owner: chat 4.
+// /stickers: printable A4 sheet of GS1 Digital Link QR stickers + PNG download.
 import { Download, Printer } from 'lucide-react';
 import QRCode from 'qrcode';
 import { useEffect, useState } from 'react';

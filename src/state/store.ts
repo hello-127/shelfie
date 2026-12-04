@@ -1,4 +1,4 @@
-// Shared app state (Zustand, persisted). Owner: chat 1. Others may ADD fields/actions, not restructure.
+// Shared app state (Zustand, persisted).
 import { create } from 'zustand';
 import { persist, createJSONStorage, type StateStorage } from 'zustand/middleware';
 import type { HeatSpike } from '../data/demo';
@@ -20,7 +20,7 @@ export interface Approval {
   decision: RouteDecision;
   approvedAt: string;
   role: Role;
-  /** Split plan sent to shops (chat 6). Missing on old approvals = whole batch, already accepted. */
+  /** Split plan sent to shops. Missing on old approvals = whole batch, already accepted. */
   parts?: ApprovalPart[];
 }
 
@@ -39,7 +39,7 @@ interface ShelfieState {
   destinationOverrides: Record<string, Partial<Destination>>;
   watchlist: string[];
   donationResponses: DonationResponse[];
-  /** Demo mode (chat 6): simulated heat spikes appended to live batches. */
+  /** Demo mode: simulated heat spikes appended to live batches. */
   heatSpikes: Record<string, HeatSpike>;
   setRole: (role: Role) => void;
   setLanguage: (lang: Lang) => void;

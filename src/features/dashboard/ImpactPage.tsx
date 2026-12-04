@@ -1,4 +1,4 @@
-// /impact page (built by chat 3 at the user's request; lives in the dashboard folder). Owner: chat 3.
+// /impact page (lives in the dashboard folder).
 import { motion } from 'framer-motion';
 import { Droplets, HeartHandshake, Info, Scale, Tag, Truck } from 'lucide-react';
 import { useMemo, useState } from 'react';

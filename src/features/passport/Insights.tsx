@@ -1,4 +1,4 @@
-// "Get insights" expandable panel: full chart, explanation, routing comparison, watchlist. Owner: chat 4.
+// "Get insights" expandable panel: full chart, explanation, routing comparison, watchlist.
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronDown, Lightbulb, Plus, Route, Sparkles, X } from 'lucide-react';
 import { useState } from 'react';

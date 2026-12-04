@@ -16,7 +16,7 @@ export interface ApprovedItem {
   batch: Batch;
   option: RouteOption;
   product: ProductProfile;
-  /** Added by chat 2: the routing result the option came from (lets us check the planned destination was rejected). */
+  /** The routing result the option came from (lets us check the planned destination was rejected). */
   routing?: RoutingResult;
 }
 

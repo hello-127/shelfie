@@ -1,4 +1,4 @@
-// Landing page (/). Owner: chat 5/6. Short and visual: hero + live demo QR, problem, 5 steps, 4 roles.
+// Landing page (/). Short and visual: hero + live demo QR, problem, 5 steps, 4 roles.
 import { motion } from 'framer-motion';
 import {
   ArrowRight, BarChart3, Brain, CheckCircle2, HandHeart, LayoutDashboard, Printer, Radio, Route, ScanLine, Store,

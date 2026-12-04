@@ -1,4 +1,4 @@
-// Shelfie Passport: /01/:gtin/10/:batch (GS1 Digital Link) and /p/:batchId. Owner: chat 4.
+// Shelfie Passport: /01/:gtin/10/:batch (GS1 Digital Link) and /p/:batchId.
 import { ScanLine, SearchX } from 'lucide-react';
 import { useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';

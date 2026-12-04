@@ -1,4 +1,4 @@
-// Dashboard data layer: runs the engine over the simulated data. Owner: chat 3.
+// Dashboard data layer: runs the engine over the simulated data.
 // Built against engine TYPES only (the engine may still return mock values).
 import { useMemo } from 'react';
 import { batches, destinations as baseDestinations, getProduct } from '../../data';

@@ -1,4 +1,4 @@
-// Turns scanned QR text or typed input into a passport path. Owner: chat 4.
+// Turns scanned QR text or typed input into a passport path.
 import { batches } from '../../data';
 import { digitalLinkPath } from '../../data/gs1';
 

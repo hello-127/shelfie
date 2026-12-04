@@ -1,4 +1,4 @@
-// Role-specific panels on the passport. Owner: chat 4.
+// Role-specific panels on the passport.
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertOctagon, CheckCircle2, Clock, Droplets, Flag, HeartHandshake, PackageX, ShieldAlert, ShieldCheck, Store, Bug, HelpCircle } from 'lucide-react';
 import { useState } from 'react';

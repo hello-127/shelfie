@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Card, Page, SimulatedDataBanner } from '../ui';
 
-/** Temporary page used until the owning chat builds the real one. */
+/** Temporary page used until the real page is built. */
 export function StubPage({ title, children }: { title: string; children?: React.ReactNode }) {
   const { t } = useTranslation();
   return (

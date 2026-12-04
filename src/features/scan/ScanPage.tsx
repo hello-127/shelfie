@@ -1,4 +1,4 @@
-// /scan: rear-camera QR scanner (html5-qrcode, lazy-loaded) with manual fallback. Owner: chat 4.
+// /scan: rear-camera QR scanner (html5-qrcode, lazy-loaded) with manual fallback.
 import { AnimatePresence, motion } from 'framer-motion';
 import { Camera, CameraOff, CheckCircle2, Keyboard, Loader2, ScanLine } from 'lucide-react';
 import { type FormEvent, useCallback, useEffect, useRef, useState } from 'react';

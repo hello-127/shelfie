@@ -1,4 +1,4 @@
-// Role-based dashboard. Owner: chat 3.
+// Role-based dashboard.
 import { motion } from 'framer-motion';
 import { ScanLine } from 'lucide-react';
 import { Link } from 'react-router-dom';

@@ -1,6 +1,6 @@
-# Shelfie - single source of truth (read first)
+# Shelfie - developer guide (read first)
 
-**Shelfie** by **Team Sigma**. Qatar food-security hackathon, Track 1 (Food Security & Supply Resilience).
+**Shelfie**. Qatar food-security hackathon, Track 1 (Food Security & Supply Resilience).
 Round 1 PoC deadline: **5 Dec, 23:59**. Judging: Impact 25 · Technical execution 25 (must WORK) · Innovation 20 · Feasibility 20 · Pitch 10.
 Tagline: **"Every batch has a story. Shelfie reads it."** Motto: **"AI predicts, the engine decides, a human approves."**
 
@@ -27,17 +27,17 @@ Vite 8 + React 19 + TypeScript (strict) + Tailwind v4 (`@tailwindcss/vite`, toke
 + lucide-react icons. Deployed on Vercel (`vercel.json` SPA rewrite).
 Scripts: `npm run dev` · `npm run build` · `npm test` · `npm run gen:data`.
 
-## Folder ownership (parallel chats - stay in your lane)
-| Path | Owner |
+## Code areas (one area per change; shared files: add, don't restructure)
+| Path | Area |
 |---|---|
-| `src/engine/**` (pure TS logic + tests, no React) | chat 2 |
-| `src/features/dashboard/**` | chat 3 |
-| `src/features/passport/**`, `src/features/scan/**`, `src/features/stickers/**` | chat 4 |
-| `src/features/landing/**`, `src/features/impact/**`, `src/i18n/` (setup) | chat 5 |
-| **Shared**: `src/types.ts`, `src/state/store.ts`, `src/components/ui/`, `src/components/layout/`, `src/data/`, `src/App.tsx` routes, `src/styles/`, `scripts/` | chat 1 (others may ADD, not restructure) |
+| `src/engine/**` (pure TS logic + tests, no React) | engine |
+| `src/features/dashboard/**` | dashboard |
+| `src/features/passport/**`, `src/features/scan/**`, `src/features/stickers/**` | passport |
+| `src/features/landing/**`, `src/features/impact/**`, `src/i18n/` (setup) | landing + i18n |
+| **Shared**: `src/types.ts`, `src/state/store.ts`, `src/components/ui/`, `src/components/layout/`, `src/data/`, `src/App.tsx` routes, `src/styles/`, `scripts/` | core (others may ADD, not restructure) |
 
-Translations: `src/i18n/locales/{en,ar}/{common,dashboard,passport,landing}.json`. Each chat edits only its namespace
-(common = chat 1/5). Always add **both** en and ar keys.
+Translations: `src/i18n/locales/{en,ar}/{common,dashboard,passport,landing}.json`. Each area edits only its namespace
+(common = core). Always add **both** en and ar keys.
 
 ## Design tokens (Tailwind classes)
 Brand: `burgundy #6B1F2A` (headings, nav) · `coral #F5663A` Orange (accents/charts) · `coral-dark #C0382B` Crimson (primary buttons, links) · `amber #E24A2C` Vermilion
@@ -83,33 +83,33 @@ Roles: importer, warehouse, retailer, rescue, public. No real auth.
 
 ## Routes (`src/App.tsx`)
 `/` landing · `/dashboard` · `/01/:gtin/10/:batch` passport (GS1 Digital Link) · `/p/:batchId` short alias · `/scan` ·
-`/stickers` · `/impact` · `*` not found. Browser title "Shelfie". Footer "Shelfie prototype - simulated data". No "Team Sigma" in the product or docs.
+`/stickers` · `/impact` · `*` not found. Browser title "Shelfie". Footer "Shelfie prototype - simulated data". No team name in the product or docs.
 
-## PROGRESS (each chat: 1-3 lines, newest last)
-- chat 1 (foundation): scaffold, tokens, UI kit, placeholder logo, i18n split, store, types, engine stubs, seeded data,
+## Changelog (1-3 lines per change, newest last)
+- foundation: scaffold, tokens, UI kit, placeholder logo, i18n split, store, types, engine stubs, seeded data,
   stub routes. Build + tests green. Bundle >500 kB (data JSON): consider lazy routes later.
-- chat 4 (passport/scan/stickers): mobile-first passport (quick view, mini + full charts, Get insights with explanation,
+- passport/scan/stickers: mobile-first passport (quick view, mini + full charts, Get insights with explanation,
   all-destination routing, watchlist), role views, scan-event logging + warehouse flags. `/scan` lazy html5-qrcode + manual
-  fallback. `/stickers` A4 print (12/page) + PNG per sticker. EN+AR in `passport.json`, incl. all chat 2 reason codes.
-- chat 2 (engine): stubs replaced. Q10 + humidity + seeded Monte Carlo shelf life (strawberry calibrated from UC Davis/HB66; products.json
+  fallback. `/stickers` A4 print (12/page) + PNG per sticker. EN+AR in `passport.json`, incl. all engine reason codes.
+- engine: stubs replaced. Q10 + humidity + seeded Monte Carlo shelf life (strawberry calibrated from UC Davis/HB66; products.json
   synced from `engine/constants.ts`), Holt-Winters demand, split routing with status + reason codes, FEFO, impact, alerts (uncalled).
   Only optional fields/params added to types/API. Docs: `docs/model.md`. Note: `npm run gen:data` would overwrite calibrated products.json.
-- chat 3 (dashboard): role views (importer FEFO + drawer w/ approve/override, warehouse, retailer live-editable profile, rescue
+- dashboard: role views (importer FEFO + drawer w/ approve/override, warehouse, retailer live-editable profile, rescue
   accept/decline) + Impact page at `src/features/dashboard/ImpactPage.tsx`; EN+AR `dashboard.json` (reason codes under `reason.*`).
   `/impact` in App.tsx now imports the dashboard ImpactPage. Engine reason codes need matching `reason.*` keys.
-- chat 6 (demo polish): landing (hero, live demo QR for `SHF-STR-001`, 3 cited problem numbers, 5 steps, 4 roles); heat-spike
+- demo polish: landing (hero, live demo QR for `SHF-STR-001`, 3 cited problem numbers, 5 steps, 4 roles); heat-spike
   demo on the passport (importer, in_transit + live): `src/data/demo.ts` + `store.heatSpikes`, re-run engine, `evaluateAlerts` toast;
   `resetDemo` keeps role + language. Dashboard reasons now read `passport:reasons.*` (single source). Arabic: batch = "دفعة",
   lot = "رقم التشغيلة". AA contrast: primary = `bg-coral-dark` (#b8411b), green text = `text-fresh-green-ink`, muted text ≥ `text-ink/70`.
   Lazy routes. README + `docs/video-script.md`. Problem figures: FAO SDG 12.3.1a (13%), UNEP FWI 2024 (19%), Qatar NFSS (~90%, older).
-- chat 6 (products + foods): strawberries replaced by chicken + tomato; `/foods` page from the team food matrix
+- products + foods: strawberries replaced by chicken + tomato; `/foods` page from the team food matrix
   (`src/data/foodMatrix.ts`, 10 categories x 4 factors) + passport "What shortens its life" card. ML: `src/engine/ml/` (GBM JSON
   inference, `kinetics.model = ml` hook); Python training planned in `ml/`.
-- chat 6 (ML): Python (`ml/`, scikit-learn) trains 2 models on real CC BY data (Mendeley fruit spoilage; beef e-nose TVC), exported
+- ML: Python (`ml/`, scikit-learn) trains 2 models on real CC BY data (Mendeley fruit spoilage; beef e-nose TVC), exported
   to JSON; `src/engine/ml/adjust.ts` feeds them into `predictShelfLife` only inside their training range (reasons `ml_fruit_risk`,
   `ml_meat_bacteria`). Chicken heat spike = 3 h at 31 °C. Windows blocks pandas DLLs (Smart App Control): scripts use csv + numpy.
-- chat 6 (approvals): `Approval.parts[]` = per-shop requests (pending/accepted/declined). Drawer `SplitEditor` (pre-filled engine
+- approvals: `Approval.parts[]` = per-shop requests (pending/accepted/declined). Drawer `SplitEditor` (pre-filled engine
   split, multi-shop, kg edit, unassigned-kg warning); `ShopRequests` inbox in Retailer + Rescue views; declined shops are excluded
-  from that batch's routing (re-plan); Impact counts accepted parts only. "Team Sigma" removed from product and docs.
-- chat 6 (brand): final logo (S-ribbon mark) in header, hero, favicons, sticker PNG; Manrope font; palette from brand board
+  from that batch's routing (re-plan); Impact counts accepted parts only.
+- brand: final logo (S-ribbon mark) in header, hero, favicons, sticker PNG; Manrope font; palette from brand board
   (Orange/Vermilion/Crimson/Burgundy/Ivory), primary buttons Crimson for AA contrast.

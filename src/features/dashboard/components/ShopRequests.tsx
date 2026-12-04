@@ -1,4 +1,4 @@
-// Requests a distributor sent to one shop or rescue partner (chat 6). The shop accepts or declines each one;
+// Requests a distributor sent to one shop or rescue partner. The shop accepts or declines each one;
 // a decline makes the engine re-plan that batch without this shop, and the distributor sees it in the drawer.
 import { motion } from 'framer-motion';
 import { CheckCircle2, Clock, Inbox, XCircle } from 'lucide-react';

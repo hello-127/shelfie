@@ -1,4 +1,4 @@
-// Formatting helpers for the dashboard (all text goes through i18n). Owner: chat 3.
+// Formatting helpers for the dashboard (all text goes through i18n).
 import { useTranslation } from 'react-i18next';
 import type { Lang, Localized, ReasonCode, ShelfLifeResult } from '../../types';
 
@@ -37,5 +37,5 @@ export function useDashT() {
   return { t, lang, locale, name, num, kg, days, daysRange, reason, dateTime, time };
 }
 
-/** Passport short link for a batch (route owned by chat 4). */
+/** Passport short link for a batch. */
 export const passportHref = (batchId: string) => `/p/${encodeURIComponent(batchId)}`;

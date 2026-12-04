@@ -15,11 +15,11 @@ export interface PredictOptions {
   /** Monte Carlo samples. Default 500. */
   samples?: number;
   seed?: number;
-  /** Added by chat 2: packing time (ISO). Time before the first reading is integrated at the "unknown" temperature. */
+  /** Packing time (ISO). Time before the first reading is integrated at the "unknown" temperature. */
   packedAt?: string;
-  /** Added by chat 2: explicit use-by date (ISO). Default for use_by products: packedAt (or first reading) + mode base life. */
+  /** Explicit use-by date (ISO). Default for use_by products: packedAt (or first reading) + mode base life. */
   useBy?: string;
-  /** Added by chat 2: assumed storage temperature from now on. Default: product ideal temperature. */
+  /** Assumed storage temperature from now on. Default: product ideal temperature. */
   storageTempC?: number;
 }
 

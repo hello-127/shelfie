@@ -30,7 +30,7 @@ export function fefoSort<T extends { batch: Batch; shelfLife?: ShelfLifeResult }
   });
 }
 
-/** Added by chat 2: fefoSort plus a flag per item. */
+/** FefoSort plus a flag per item. */
 export function fefoSortFlagged<T extends { batch: Batch; shelfLife?: ShelfLifeResult }>(items: T[]): (T & { fefoFlag: FefoFlag })[] {
   return fefoSort(items).map((it) => ({ ...it, fefoFlag: fefoFlag(it.shelfLife) }));
 }

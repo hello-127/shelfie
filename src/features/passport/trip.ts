@@ -1,4 +1,4 @@
-// Pure trip analytics for the passport UI (no React). Owner: chat 4.
+// Pure trip analytics for the passport UI (no React).
 // Not the shelf-life model: only descriptive stats of the logged trace.
 import type { Batch, ProductProfile, Reading } from '../../types';
 

@@ -1,4 +1,4 @@
-// Live warning hook (implemented, not yet wired into the UI; optional chat 6 wires it up).
+// Live warning hook (implemented, not yet wired into the UI).
 // Re-runs the prediction with the new readings; alerts if p10 days on arrival at the planned destination drops below
 // that destination's minimum, and suggests the new best route.
 import type { Alert, Batch, Destination, ProductProfile, Reading } from '../types';

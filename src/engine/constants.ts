@@ -1,4 +1,4 @@
-// Every engine constant lives here, each with its source or rationale. Owner: chat 2.
+// Every engine constant lives here, each with its source or rationale.
 // Values marked "estimate" are engineering judgement for the prototype, not literature.
 import type { DestinationType, Kinetics, Range3 } from '../types';
 
@@ -187,7 +187,7 @@ export const ROUTING = {
   highDemandSellThrough: 0.8,
   lowDemandSellThrough: 0.4,
   /**
-   * Added by chat 6 (team decision): a food rescue partner may take a USE-BY product (e.g. chicken) only if the
+   * Team decision: a food rescue partner may take a USE-BY product (e.g. chicken) only if the
    * cold chain was never broken (no temperature excursion) and at least this many days remain before use-by on arrival.
    * Shelfie's sensor record is the proof that makes this donation safe.
    */

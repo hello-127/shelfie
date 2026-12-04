@@ -1,4 +1,4 @@
-// Resolves a batch from the route and runs the engine for it. Owner: chat 4.
+// Resolves a batch from the route and runs the engine for it.
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { destinations, getBatch, getBatchByGs1, getProduct } from '../../data';

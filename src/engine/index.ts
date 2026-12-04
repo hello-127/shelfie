@@ -1,6 +1,6 @@
-// Shelfie engine - pure TypeScript, no React. Owner: chat 2.
+// Shelfie engine - pure TypeScript, no React.
 // "AI predicts, the engine decides, a human approves."
-// Public API (signatures are a contract with the UI chats; only ADD, never change):
+// Public API (signatures are a contract with the UI; only ADD, never change):
 //   predictShelfLife(readings, product, opts) · forecastDemand(dest, productId, horizon) · routeBatch(batch, ctx)
 //   fefoSort(items) · computeImpact(approved) · evaluateAlerts(batch, product, opts?)
 // Model description, sources and limits: docs/model.md. Constants: ./constants.ts.

@@ -1,4 +1,4 @@
-// Demo mode (chat 6): "Simulate heat spike" on a live in-transit batch, importer role only.
+// Demo mode: "Simulate heat spike" on a live in-transit batch, importer role only.
 // Appends a simulated Hamad Port delay, re-runs the engine (via the store -> usePassport), and explains the change
 // with the engine's evaluateAlerts() codes, translated in the UI.
 import { AnimatePresence, motion } from 'framer-motion';

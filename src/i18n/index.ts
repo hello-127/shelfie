@@ -1,4 +1,4 @@
-// i18n setup. Owner: chat 5. Namespaces are split per feature so chats don't edit the same file.
+// i18n setup. Namespaces are split per feature so features don't edit the same file.
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import enCommon from './locales/en/common.json';

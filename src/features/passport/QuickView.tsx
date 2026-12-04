@@ -1,4 +1,4 @@
-// Passport quick view: hero, trip summary, stage, timeline. Owner: chat 4.
+// Passport quick view: hero, trip summary, stage, timeline.
 import { motion } from 'framer-motion';
 import {
   AlertOctagon, Anchor, Box, CloudOff, DoorOpen, Flag, MapPin, PackageCheck, Radio, ScanLine, Ship, Snowflake,

@@ -1,4 +1,4 @@
-// Distributor's plan (chat 6): Shelfie pre-fills the best split; the distributor ticks shops, edits kg, then sends a
+// Distributor's plan: Shelfie pre-fills the best split; the distributor ticks shops, edits kg, then sends a
 // request to each shop. Shops answer in their own view; a decline makes the engine re-plan without that shop.
 import { AlertTriangle, CheckCircle2, Send } from 'lucide-react';
 import { useMemo, useState } from 'react';

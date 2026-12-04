@@ -84,4 +84,4 @@ Outside the data each model learned, the science formula decides. See [`ml/READM
 
 ## Repository map
 `src/engine` (pure TS model + tests) · `src/features/{landing,dashboard,passport,scan,stickers}` · `src/data` (simulated
-JSON, GS1 helpers, heat-spike demo) · `src/i18n/locales/{en,ar}` · `docs/` (model, video script). Conventions: `CLAUDE.md`.
+JSON, GS1 helpers, heat-spike demo) · `src/i18n/locales/{en,ar}` · `docs/` (model, video script). Conventions: `CONTRIBUTING.md`.

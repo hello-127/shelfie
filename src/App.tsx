@@ -1,4 +1,4 @@
-// Route map + app shell. Owner: chat 1 (others may ADD routes, not restructure).
+// Route map + app shell.
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { lazy, Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +9,7 @@ import { buttonClass, EmptyState, Page, PageLoading, SimulatedDataBanner } from 
 import LandingPage from './features/landing/LandingPage';
 // Lazy routes keep Recharts, the QR scanner and the dashboard out of the landing bundle.
 const DashboardPage = lazy(() => import('./features/dashboard/DashboardPage'));
-const ImpactPage = lazy(() => import('./features/dashboard/ImpactPage')); // built by chat 3
+const ImpactPage = lazy(() => import('./features/dashboard/ImpactPage'));
 const PassportPage = lazy(() => import('./features/passport/PassportPage'));
 const ScanPage = lazy(() => import('./features/scan/ScanPage'));
 const FoodsPage = lazy(() => import('./features/foods/FoodsPage'));

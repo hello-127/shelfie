@@ -1,4 +1,4 @@
-// Shared domain types for Shelfie. Owner: chat 1. Other chats may ADD types, not restructure.
+// Shared domain types for Shelfie.
 
 export type Lang = 'en' | 'ar';
 export interface Localized {
@@ -29,18 +29,18 @@ export interface ProductProfile {
   waterFootprintLPerKg: number;
   status: 'full' | 'preview';
   sources: string[];
-  /** Added by chat 6: how spoilage speed depends on temperature. Default q10. */
+  /** How spoilage speed depends on temperature. Default q10. */
   kinetics?: Kinetics;
-  /** Added by chat 6: labelled use-by, days after packing (use_by products). Default baseShelfLifeDaysAt0C.mode. */
+  /** Labelled use-by, days after packing (use_by products). Default baseShelfLifeDaysAt0C.mode. */
   useByDays?: number;
-  /** Added by chat 6: chilling injury (e.g. tomato): below `belowC` the spoilage rate is multiplied by `factor`. */
+  /** Chilling injury (e.g. tomato): below `belowC` the spoilage rate is multiplied by `factor`. */
   chilling?: { belowC: number; factor: number };
-  /** Added by chat 6: food category in the team's shelf-life matrix (src/data/foodMatrix.ts). */
+  /** Food category in the team's shelf-life matrix (src/data/foodMatrix.ts). */
   categoryId?: string;
 }
 
 /**
- * Added by chat 6. Temperature dependence of the spoilage rate, relative to the ideal temperature:
+ * Temperature dependence of the spoilage rate, relative to the ideal temperature:
  * - q10: rate = Q10^((T - Tideal) / 10)  (produce respiration).
  * - sqrt: Ratkowsky square-root model for bacterial growth, rate = ((T - Tmin) / (Tideal - Tmin))^2, 0 below Tmin.
  * - ml: a trained model (src/engine/ml) predicts the growth rate at T; rate = mu(T) / mu(Tideal).
@@ -141,11 +141,11 @@ export interface ShelfLifeResult {
   label: FreshnessLabel;
   safe: boolean;
   reasons: ReasonCode[];
-  /** Added by chat 2: fraction of base shelf life consumed (median draw), 0..1+. */
+  /** Fraction of base shelf life consumed (median draw), 0..1+. */
   consumedFraction?: number;
-  /** Added by chat 2: time the prediction refers to (ISO). */
+  /** Time the prediction refers to (ISO). */
   asOf?: string;
-  /** Added by chat 2: use-by date (ISO) for use_by products. */
+  /** Use-by date (ISO) for use_by products. */
   useBy?: string;
 }
 
@@ -155,16 +155,15 @@ export interface DemandForecast {
   /** Forecast kg per day for the next N days */
   dailyKg: number[];
   totalKg: number;
-  /** Added by chat 2: ~80% prediction interval per day. */
+  /** ~80% prediction interval per day. */
   lowerKg?: number[];
   upperKg?: number[];
-  /** Added by chat 2: first forecast date (YYYY-MM-DD). */
+  /** First forecast date (YYYY-MM-DD). */
   startDate?: string;
   method?: 'holt_winters' | 'mean' | 'none';
 }
 
 export type RouteDecision = 'supermarket' | 'discount' | 'rescue' | 'blocked';
-/** Added by chat 2. */
 export type RouteStatus = 'recommended' | 'possible' | 'rejected';
 
 export interface RouteOption {
@@ -177,13 +176,13 @@ export interface RouteOption {
   priceFactor?: number;
   feasible: boolean;
   reasons: ReasonCode[];
-  /** Added by chat 2: recommended (gets kg) / possible (feasible, no kg) / rejected (hard filter). */
+  /** Recommended (gets kg) / possible (feasible, no kg) / rejected (hard filter). */
   status?: RouteStatus;
-  /** Added by chat 2: discount markdown, percent off full price. */
+  /** Discount markdown, percent off full price. */
   markdownPct?: number;
-  /** Added by chat 2: expected sell-through 0..1 used in the score. */
+  /** Expected sell-through 0..1 used in the score. */
   expectedSellThrough?: number;
-  /** Added by chat 2: p10 days left on arrival (the value used for the hard filter). */
+  /** P10 days left on arrival (the value used for the hard filter). */
   daysLeftOnArrivalP10?: number;
 }
 
@@ -193,9 +192,9 @@ export interface RoutingResult {
   alternatives: RouteOption[];
   reasons: ReasonCode[];
   generatedAt: string;
-  /** Added by chat 2: every option that receives kg (split allocation), highest score first. */
+  /** Every option that receives kg (split allocation), highest score first. */
   allocations?: RouteOption[];
-  /** Added by chat 2: kg no destination could take. */
+  /** Kg no destination could take. */
   unallocatedKg?: number;
 }
 
@@ -205,13 +204,11 @@ export interface ImpactSummary {
   kgDiscounted: number;
   waterSavedL: number;
   batchesRouted: number;
-  /** Added by chat 2: kg moved away from a planned destination that would reject it. */
+  /** Kg moved away from a planned destination that would reject it. */
   kgRerouted?: number;
-  /** Added by chat 2: per productId breakdown. */
+  /** Per productId breakdown. */
   perProduct?: Record<string, ProductImpact>;
 }
-
-/** Added by chat 2. */
 export interface ProductImpact {
   kgSaved: number;
   kgRescued: number;

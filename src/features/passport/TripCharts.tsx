@@ -1,4 +1,4 @@
-// Mini + full trip charts (Recharts). Owner: chat 4.
+// Mini + full trip charts (Recharts).
 import { useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import {

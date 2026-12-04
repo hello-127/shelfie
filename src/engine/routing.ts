@@ -13,9 +13,9 @@ export interface RouteContext {
   shelfLife: ShelfLifeResult;
   destinations: Destination[];
   now?: string;
-  /** Added by chat 2: per-destination patches (e.g. the store's destinationOverrides). */
+  /** Per-destination patches (e.g. the store's destinationOverrides). */
   overrides?: Record<string, Partial<Destination>>;
-  /** Added by chat 2: override any routing constant (weights, lastMileTempC, ...). */
+  /** Override any routing constant (weights, lastMileTempC, ...). */
   config?: Partial<RoutingConfig>;
 }
 

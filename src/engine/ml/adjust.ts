@@ -1,4 +1,4 @@
-// How the Python-trained models feed the shelf-life prediction (chat 6).
+// How the Python-trained models feed the shelf-life prediction.
 // The science formula is the baseline everywhere. A model only takes over for readings INSIDE the range it was
 // trained on (trees cannot extrapolate), so outside that range the formula decides alone.
 //  - Fruit model (Mendeley fruit spoilage data): its "chance of going bad" speeds up the clock for warm storage hours.
