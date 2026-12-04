@@ -84,7 +84,7 @@ Roles: importer, warehouse, retailer, rescue, public. No real auth.
 
 ## Routes (`src/App.tsx`)
 `/` landing · `/dashboard` · `/01/:gtin/10/:batch` passport (GS1 Digital Link) · `/p/:batchId` short alias · `/scan` ·
-`/stickers` · `/impact` · `*` not found. Browser title "Shelfie". Footer "Shelfie prototype - simulated data - Team Sigma".
+`/stickers` · `/impact` · `*` not found. Browser title "Shelfie". Footer "Shelfie prototype - simulated data". No "Team Sigma" in the product or docs.
 
 ## PROGRESS (each chat: 1-3 lines, newest last)
 - chat 1 (foundation): scaffold, tokens, UI kit, placeholder logo, i18n split, store, types, engine stubs, seeded data,
@@ -109,3 +109,6 @@ Roles: importer, warehouse, retailer, rescue, public. No real auth.
 - chat 6 (ML): Python (`ml/`, scikit-learn) trains 2 models on real CC BY data (Mendeley fruit spoilage; beef e-nose TVC), exported
   to JSON; `src/engine/ml/adjust.ts` feeds them into `predictShelfLife` only inside their training range (reasons `ml_fruit_risk`,
   `ml_meat_bacteria`). Chicken heat spike = 3 h at 31 °C. Windows blocks pandas DLLs (Smart App Control): scripts use csv + numpy.
+- chat 6 (approvals): `Approval.parts[]` = per-shop requests (pending/accepted/declined). Drawer `SplitEditor` (pre-filled engine
+  split, multi-shop, kg edit, unassigned-kg warning); `ShopRequests` inbox in Retailer + Rescue views; declined shops are excluded
+  from that batch's routing (re-plan); Impact counts accepted parts only. "Team Sigma" removed from product and docs.

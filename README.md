@@ -1,6 +1,6 @@
 # Shelfie
 
-**Every batch has a story. Shelfie reads it.** - by Team Sigma
+**Every batch has a story. Shelfie reads it.**
 *AI predicts, the engine decides, a human approves.*
 
 Shelfie tells importers where each batch of fresh food should go, using its temperature history. Qatar imports most of
@@ -22,9 +22,12 @@ their water footprint. The app works in English and Arabic (RTL).
    at the Abu Samra border (up to 31 °C inside). The AI bacteria check scores the hot hours, the days left drop, the plan changes
    from Retailer A to Retailer B, and a toast explains why (the cold chain is now broken, so no donation). **Reset demo** undoes the spike.
 3. Click **Get insights** for the full chart, the explanation and a comparison of every destination.
-4. Dashboard: the batches are listed in FEFO order. Approve a recommendation, then open **Impact**.
-5. **Foods**: the team's 10-category food matrix (which of temperature, humidity, vibration and ethylene matter).
-6. Use the header buttons to switch to العربية or change the role.
+4. Dashboard (Importer): batches in FEFO order. Open one: Shelfie pre-fills the best split across shops; tick more shops or
+   change the kg (it warns about kg with no shop), then **send requests**.
+5. Switch "Viewing as" to *Shop / Retailer* (or *Food rescue partner*): **Accept** or **Decline** each request. A decline makes
+   Shelfie re-plan the rest without that shop. **Impact** counts only accepted food.
+6. **Foods**: the team's 10-category food matrix (which of temperature, humidity, vibration and ethylene matter).
+7. Use the header buttons to switch to العربية or change the role.
 
 ## Run it
 ```bash
@@ -63,7 +66,7 @@ Outside the data each model learned, the science formula decides. See [`ml/READM
 ## Data sources
 - Chicken: square-root growth model (Ratkowsky et al. 1982) with literature Tmin for spoilage bacteria; 10-day use-by.
 - Tomato Q10, ideal 10 °C and chilling injury: UC Davis Postharvest Technology Center and USDA Agriculture Handbook 66.
-- Food categories and factors: Team Sigma research matrix (`src/data/foodMatrix.ts`).
+- Food categories and factors: fresh-food research matrix (`src/data/foodMatrix.ts`).
 - Shape of the simulated cold-chain traces: Abdella, Brecht & Uysal (2021), arXiv:2103.12895.
 - Water footprint: Mekonnen & Hoekstra (2011), chicken 4,325 L/kg, tomato 214 L/kg.
 - Landing page figures: FAO SDG 12.3.1a Food Loss Index (13.3 % lost before retail, 2023), UNEP Food Waste Index

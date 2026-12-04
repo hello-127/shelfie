@@ -4,11 +4,23 @@ import { persist, createJSONStorage, type StateStorage } from 'zustand/middlewar
 import type { HeatSpike } from '../data/demo';
 import type { Destination, Lang, Role, RouteDecision, ScanEvent } from '../types';
 
+/** One shop in an approved plan: the distributor sends a request, the shop accepts or declines it. */
+export interface ApprovalPart {
+  destinationId: string;
+  decision: RouteDecision;
+  kg: number;
+  status: 'pending' | 'accepted' | 'declined';
+  sentAt: string;
+  respondedAt?: string;
+}
+
 export interface Approval {
   destinationId: string | null;
   decision: RouteDecision;
   approvedAt: string;
   role: Role;
+  /** Split plan sent to shops (chat 6). Missing on old approvals = whole batch, already accepted. */
+  parts?: ApprovalPart[];
 }
 
 export interface DonationResponse {
@@ -32,6 +44,10 @@ interface ShelfieState {
   setLanguage: (lang: Lang) => void;
   approve: (batchId: string, approval: Approval) => void;
   clearApproval: (batchId: string) => void;
+  /** Add more shop requests to an existing approval (re-plan after a decline). */
+  addParts: (batchId: string, parts: ApprovalPart[]) => void;
+  /** A shop or rescue partner answers a request. */
+  respondToPart: (batchId: string, destinationId: string, status: 'accepted' | 'declined') => void;
   addScanEvent: (e: ScanEvent) => void;
   setDestinationOverride: (destId: string, patch: Partial<Destination>) => void;
   toggleWatch: (batchId: string) => void;
@@ -77,6 +93,20 @@ export const useStore = create<ShelfieState>()(
           const { [batchId]: _removed, ...rest } = s.approvals;
           void _removed;
           return { approvals: rest };
+        }),
+      addParts: (batchId, parts) =>
+        set((s) => {
+          const a = s.approvals[batchId];
+          if (!a) return {};
+          return { approvals: { ...s.approvals, [batchId]: { ...a, parts: [...(a.parts ?? []), ...parts] } } };
+        }),
+      respondToPart: (batchId, destinationId, status) =>
+        set((s) => {
+          const a = s.approvals[batchId];
+          if (!a?.parts) return {};
+          const respondedAt = new Date().toISOString();
+          const parts = a.parts.map((p) => (p.destinationId === destinationId && p.status === 'pending' ? { ...p, status, respondedAt } : p));
+          return { approvals: { ...s.approvals, [batchId]: { ...a, parts } } };
         }),
       addScanEvent: (e) => set((s) => ({ scanEvents: [...s.scanEvents, e] })),
       setDestinationOverride: (destId, patch) =>

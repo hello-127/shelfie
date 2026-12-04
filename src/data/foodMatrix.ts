@@ -1,4 +1,4 @@
-// Qatar fresh food shelf-life matrix (Team Sigma research, "Qatar_Fresh_Food_Shelf_Life_Matrix-v2.xlsx").
+// Qatar fresh food shelf-life matrix (team research, "Qatar_Fresh_Food_Shelf_Life_Matrix-v2.xlsx").
 // Qualitative: which factors shorten the life of each food category, and its ideal storage temperature.
 // Values are the team's research as given; sources are still being added (to check against USDA Handbook 66).
 import type { Localized } from '../types';

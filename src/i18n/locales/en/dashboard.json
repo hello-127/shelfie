@@ -50,7 +50,10 @@
     "notEvaluated": "Not evaluated"
   },
   "approval": {
-    "approvedTo": "Approved: {{dest}}"
+    "approvedTo": "Approved: {{dest}}",
+    "waiting": "Waiting for shops",
+    "needsReplan": "A shop declined: re-plan",
+    "allAccepted": "All shops accepted"
   },
   "openPassport": "Open Shelfie Passport",
   "passportShort": "Passport",
@@ -139,12 +142,14 @@
     "incomingSub": "Days left when the batch reaches your shop.",
     "daysOnArrival": "{{days}} left on arrival",
     "none": "No batches evaluated for this shop",
-    "noShops": "No shops available"
+    "noShops": "No shops available",
+    "requests": "Requests waiting for your answer",
+    "requestsSub": "A distributor wants to send you these batches."
   },
   "rescue": {
     "partner": "Partner",
-    "title": "Offered for donation",
-    "subtitle": "Safe to eat, but too close to its date to sell.",
+    "title": "Could be donated",
+    "subtitle": "Safe to eat, but too close to its date to sell. The distributor decides whether to send it.",
     "none": "No donations offered right now",
     "noneBody": "When a safe batch cannot be sold in time, it appears here.",
     "qty": "Quantity",
@@ -156,7 +161,10 @@
     "accept": "Accept",
     "decline": "Decline",
     "accepted": "You accepted this donation",
-    "declined": "You declined this donation"
+    "declined": "You declined this donation",
+    "requests": "Donation requests",
+    "requestsSub": "A distributor wants to donate these batches to you.",
+    "notRequested": "Not requested yet."
   },
   "public": {
     "title": "Public view",
@@ -165,7 +173,7 @@
   },
   "impact": {
     "title": "Impact",
-    "subtitle": "Food kept out of the bin by approved decisions.",
+    "subtitle": "Food kept out of the bin by plans the shops accepted.",
     "preview": "Include pending recommendations",
     "previewNote": "Preview: shows what happens if every current recommendation is approved.",
     "route": {
@@ -191,5 +199,35 @@
     "title": "Your analysis list",
     "subtitle": "Batches you added from their passport with \"Add to analysis\".",
     "remove": "Remove {{id}} from the analysis list"
+  },
+  "plan": {
+    "title": "Choose where it goes",
+    "replanTitle": "Re-plan the {{kg}} still without a shop",
+    "subtitle": "Shelfie pre-filled the best split. Tick more shops or change the kg, then send a request to each shop.",
+    "room": "room for {{kg}}",
+    "wouldReject": "Will not accept this batch (too few days left, no room, or use-by rules)",
+    "kgFor": "kg for {{shop}}",
+    "assigned": "Assigned {{kg}} of {{total}}",
+    "left": "{{kg}} has no shop: it would be wasted",
+    "over": "{{kg}} more than the batch",
+    "send_one": "Send request to 1 shop",
+    "send_other": "Send requests to {{count}} shops",
+    "allDone": "Every kg has a shop.",
+    "replanNote": "A shop declined, so Shelfie re-ran the plan without it. Choose where the rest goes."
+  },
+  "part": {
+    "pending": "Waiting for {{dest}} · {{kg}}",
+    "accepted": "{{dest}} accepted · {{kg}}",
+    "declined": "{{dest}} declined · {{kg}}"
+  },
+  "requests": {
+    "none": "No requests right now",
+    "noneBody": "They appear here when a distributor approves a plan that includes you.",
+    "sent": "Sent {{time}}",
+    "accept": "Accept",
+    "decline": "Decline",
+    "accepted": "You accepted. It counts on the Impact page.",
+    "declined": "You declined. Shelfie re-plans it for the distributor.",
+    "note": "Prototype: requests stay in this browser; in the real product the shop gets a notification."
   }
 }

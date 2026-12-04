@@ -1,13 +1,13 @@
 import { motion } from 'framer-motion';
 import { Ban, BadgePercent, CheckCircle2, CircleDashed, ExternalLink, Sparkles, XCircle } from 'lucide-react';
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Badge, Button, Drawer, FreshnessBadge, buttonClass, listVariants, itemVariants } from '../../../components/ui';
 import { useStore } from '../../../state/store';
 import type { Destination, RouteOption } from '../../../types';
-import { decisionForType, optionFor, type BatchRow } from '../data';
+import { optionFor, type BatchRow } from '../data';
 import { passportHref, useDashT } from '../format';
 import { ApprovalNote, ConnectivityChip } from './Chips';
+import { SplitEditor } from './SplitEditor';
 import { TempChart } from './TempChart';
 
 type Status = 'recommended' | 'possible' | 'rejected' | 'notEvaluated';
@@ -34,8 +34,6 @@ function DrawerBody({ row, destinations, onDone }: { row: BatchRow; destinations
   const approve = useStore((s) => s.approve);
   const clearApproval = useStore((s) => s.clearApproval);
   const approval = useStore((s) => s.approvals[row.batch.id]);
-  const [choosing, setChoosing] = useState(false);
-  const [choice, setChoice] = useState<string>('');
 
   const rec = row.routing.recommended;
   const recDest = destinations.find((d) => d.id === rec.destinationId);
@@ -52,18 +50,10 @@ function DrawerBody({ row, destinations, onDone }: { row: BatchRow; destinations
     return { status: option.feasible ? 'possible' : 'rejected', option };
   };
 
-  const save = (destId: string | null) => {
-    const option = destId === rec.destinationId ? rec : optionFor(row, destId);
-    const dest = destinations.find((d) => d.id === destId);
-    approve(row.batch.id, {
-      destinationId: destId,
-      decision: option?.decision ?? decisionForType(dest?.type),
-      approvedAt: new Date().toISOString(),
-      role,
-    });
+  const hold = () => {
+    approve(row.batch.id, { destinationId: null, decision: 'blocked', approvedAt: new Date().toISOString(), role });
     onDone();
   };
-  const chosenOption = choice ? optionFor(row, choice) : undefined;
 
   return (
     <motion.div variants={listVariants} initial="initial" animate="animate" className="space-y-5">
@@ -166,36 +156,21 @@ function DrawerBody({ row, destinations, onDone }: { row: BatchRow; destinations
         </ul>
       </motion.section>
 
-      {/* Human decision */}
+      {/* Human decision: send requests to shops (each shop accepts or declines in its own view) */}
       <motion.section variants={itemVariants} className="space-y-3 rounded-2xl bg-white p-4 shadow-soft">
         <p className="text-sm font-semibold text-burgundy">{t('drawer.youDecide')}</p>
-        <ApprovalNote batchId={row.batch.id} />
-        {!choosing ? (
+        <ApprovalNote batchId={row.batch.id} detailed />
+        {approval?.parts?.some((p) => p.status === 'declined') && <p className="text-xs text-ink/70">{t('plan.replanNote')}</p>}
+        {blocked ? (
           <div className="flex flex-wrap gap-2">
-            <Button onClick={() => save(blocked ? null : rec.destinationId)} className="min-h-11">
-              <CheckCircle2 size={16} aria-hidden /> {blocked ? t('drawer.confirmHold') : t('drawer.approve')}
-            </Button>
-            <Button variant="secondary" onClick={() => setChoosing(true)} className="min-h-11">{t('drawer.chooseAnother')}</Button>
-            {approval && <Button variant="ghost" onClick={() => clearApproval(row.batch.id)} className="min-h-11">{t('drawer.undo')}</Button>}
+            {!approval && (
+              <Button onClick={hold} className="min-h-11"><CheckCircle2 size={16} aria-hidden /> {t('drawer.confirmHold')}</Button>
+            )}
           </div>
         ) : (
-          <div className="space-y-2">
-            <label className="block text-sm">
-              <span className="mb-1 block text-ink/70">{t('drawer.pickDestination')}</span>
-              <select value={choice} onChange={(e) => setChoice(e.target.value)} className="w-full rounded-xl border border-peach bg-white px-3 py-2">
-                <option value="">—</option>
-                {destinations.map((d) => (
-                  <option key={d.id} value={d.id}>{name(d.name)} · {t(`status.${statusOf(d).status}`)}</option>
-                ))}
-              </select>
-            </label>
-            {chosenOption && !chosenOption.feasible && <p className="text-xs text-fresh-red">{t('drawer.overrideWarn')}</p>}
-            <div className="flex gap-2">
-              <Button disabled={!choice} onClick={() => save(choice)} className="min-h-11">{t('drawer.saveChoice')}</Button>
-              <Button variant="ghost" onClick={() => setChoosing(false)} className="min-h-11">{t('drawer.cancel')}</Button>
-            </div>
-          </div>
+          <SplitEditor row={row} destinations={destinations} approval={approval} onDone={onDone} />
         )}
+        {approval && <Button variant="ghost" onClick={() => clearApproval(row.batch.id)} className="min-h-11">{t('drawer.undo')}</Button>}
       </motion.section>
 
       <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-2 pb-4">

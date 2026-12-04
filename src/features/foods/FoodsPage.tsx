@@ -1,8 +1,7 @@
-// /foods: "What Shelfie watches" - Team Sigma's fresh-food shelf-life matrix (10 categories x 4 factors).
+// /foods: "What Shelfie watches" - the fresh-food shelf-life matrix (10 categories x 4 factors).
 import { motion } from 'framer-motion';
 import { Thermometer } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { Badge, Card, Page, SimulatedDataBanner } from '../../components/ui';
 import { getProduct } from '../../data';
 import { FACTOR_STATUS, FACTORS, foodMatrix } from '../../data/foodMatrix';
@@ -67,7 +66,7 @@ export default function FoodsPage() {
         ))}
       </div>
       <p className="mt-6 text-sm text-ink/70">
-        {t('landing:foods.source')} <Link to="/dashboard" className="font-semibold text-coral-dark hover:underline">{t('landing:cta.dashboard')}</Link>
+        {t('landing:foods.source')}
       </p>
     </Page>
   );

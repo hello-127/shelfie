@@ -1,6 +1,6 @@
 # Shelfie - 2-minute pitch video
 
-**Every batch has a story. Shelfie reads it.** - Team Sigma
+**Every batch has a story. Shelfie reads it.**
 Record the screens in Chrome at 1280×800 and on a phone (portrait). Before each take, press **Reset demo** on the passport so the state is clean.
 All figures on screen are simulated except the three problem numbers (each source is shown on the landing page).
 
@@ -15,7 +15,7 @@ All figures on screen are simulated except the three problem numbers (each sourc
 | 5 | 1:10-1:35 | "Now the truck waits three hours at the Abu Samra border with its cooling off. The live sensor reports it, and our AI, trained in Python on real lab data, checks how much bacteria grew. The days left drop, Retailer A is out, Shelfie reroutes to Retailer B, and because the cold chain broke, it will not be donated. AI predicts, the engine decides, a human approves." | Desktop: role *Importer*, **Simulate heat spike**. Hold on the before/after card, the AI bacteria line, the new destination and the toast. Then dashboard: approve in the drawer. |
 | 6 | 1:35-1:48 | "Every approval adds up on the impact page: kilograms of food saved, sold at a discount or donated, and the water it took to grow them." | `/impact`: the count-up tiles and the cumulative chart. |
 | 7 | 1:48-1:56 | "In Round 2 we pilot with real sensors, one importer and one food rescue partner, and add machine learning that learns from real inspections, on top of the science." | README "Round 2 plan", or a simple title card. |
-| 8 | 1:56-2:00 | "Shelfie. Every batch has a story. We are Team Sigma." | Landing hero with the logo (placeholder) and the tagline. |
+| 8 | 1:56-2:00 | "Shelfie. Every batch has a story." | Landing hero with the logo (placeholder) and the tagline. |
 
 ## 30-second fallback
 
@@ -24,7 +24,7 @@ All figures on screen are simulated except the three problem numbers (each sourc
 | 0:00-0:08 | "Qatar imports about ninety percent of its food, and heat silently eats its shelf life." | Landing: problem numbers. |
 | 0:08-0:18 | "Shelfie: scan the QR, see days left, and see where the batch should go." | Phone scan, then the passport quick view. |
 | 0:18-0:26 | "A port delay? The batch turns red and Shelfie reroutes it before it is wasted. A human approves." | Simulate heat spike: before/after card and toast. |
-| 0:26-0:30 | "Every batch has a story. Shelfie reads it. Team Sigma." | Landing hero. |
+| 0:26-0:30 | "Every batch has a story. Shelfie reads it." | Landing hero. |
 
 ## Checklist before recording
 - [ ] `npm run build` passes, and the Vercel URL is open on the laptop and the phone (camera access needs https).

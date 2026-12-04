@@ -8,6 +8,7 @@ import { useStore } from '../../../state/store';
 import type { Destination } from '../../../types';
 import { optionFor, useBatchRows } from '../data';
 import { passportHref, useDashT } from '../format';
+import { ShopRequests } from '../components/ShopRequests';
 
 type Field = 'minDaysOnArrival' | 'capacityKg' | 'currentStockKg';
 const FIELDS: { key: Field; step: number }[] = [
@@ -72,6 +73,7 @@ export function RetailerView() {
       </Card>
 
       <section>
+        <ShopRequests shopId={shop.id} ns="retailer" />
         <SectionHeader title={t('retailer.incoming', { shop: name(shop.name) })} subtitle={t('retailer.incomingSub')} />
         {incoming.length === 0 ? (
           <EmptyState title={t('retailer.none')} />

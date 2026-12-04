@@ -5,7 +5,7 @@ import { batches, destinations as baseDestinations, getProduct } from '../../dat
 import { nowFor, withHeatSpike, type HeatSpike } from '../../data/demo';
 import meta from '../../data/meta.json';
 import { computeImpact, fefoSort, predictShelfLife, routeBatch } from '../../engine';
-import { useStore, type Approval } from '../../state/store';
+import { useStore, type Approval, type ApprovalPart } from '../../state/store';
 import type {
   Batch, Destination, DestinationType, ImpactSummary, ProductProfile, RouteDecision, RouteOption, RoutingResult, ShelfLifeResult,
 } from '../../types';
@@ -63,17 +63,38 @@ function uniqueOptions(r: RoutingResult): RouteOption[] {
   });
 }
 
+/** Shops that declined a request for this batch: the engine re-plans without them. */
+export const declinedIds = (a: Approval | undefined) => new Set((a?.parts ?? []).filter((p) => p.status === 'declined').map((p) => p.destinationId));
+
+/** The approved plan as shop parts. Old approvals (no parts) = the whole batch to one place, already accepted. */
+export function partsOf(a: Approval | undefined, row: BatchRow): ApprovalPart[] {
+  if (!a) return [];
+  if (a.parts) return a.parts;
+  if (!a.destinationId) return [];
+  return [{ destinationId: a.destinationId, decision: a.decision, kg: row.batch.quantityKg, status: 'accepted', sentAt: a.approvedAt, respondedAt: a.approvedAt }];
+}
+
+/** kg still without a shop: batch minus pending and accepted requests. */
+export function remainingKg(a: Approval | undefined, row: BatchRow): number {
+  if (a && !a.parts && a.decision === 'blocked') return 0;
+  const used = partsOf(a, row).filter((p) => p.status !== 'declined').reduce((x, p) => x + p.kg, 0);
+  return Math.max(0, Math.round(row.batch.quantityKg - used));
+}
+
 /** All batches, routed live against the current destinations, FEFO-ordered. */
 export function useBatchRows(): { rows: BatchRow[]; destinations: Destination[] } {
   const destinations = useDestinations();
   const spikes = useStore((s) => s.heatSpikes);
+  const approvals = useStore((s) => s.approvals);
   const rows = useMemo(() => {
     const routed = getBaseRows(spikes).map((r) => {
-      const routing = routeBatch(r.batch, { product: r.product, shelfLife: r.shelfLife, destinations, now: nowFor(r.batch) });
+      const declined = declinedIds(approvals[r.batch.id]);
+      const dests = declined.size ? destinations.filter((d) => !declined.has(d.id)) : destinations;
+      const routing = routeBatch(r.batch, { product: r.product, shelfLife: r.shelfLife, destinations: dests, now: nowFor(r.batch) });
       return { ...r, routing, options: uniqueOptions(routing) };
     });
     return fefoSort(routed);
-  }, [destinations, spikes]);
+  }, [destinations, spikes, approvals]);
   return { rows, destinations };
 }
 
@@ -109,25 +130,29 @@ export interface ImpactItem {
   summary: ImpactSummary;
 }
 
-/** Impact per approved batch (and optionally pending recommendations, as a preview). */
+/** Impact per batch. Only shop-ACCEPTED parts count; waiting requests (and, as a preview, plain recommendations) are pending. */
 export function useImpactItems(includePending = false): { items: ImpactItem[]; total: ImpactSummary; rows: BatchRow[] } {
   const { rows } = useBatchRows();
   const approvals = useStore((s) => s.approvals);
   return useMemo(() => {
     const items: ImpactItem[] = [];
+    const push = (row: BatchRow, part: RouteOption, t: string, pending: boolean) => {
+      const summary = computeImpact([{ batch: row.batch, option: part, product: row.product, routing: row.routing }]);
+      items.push({ row, option: part, route: routeOf(part.decision), t, pending, summary });
+    };
     for (const row of rows) {
       const a = approvals[row.batch.id];
       const rec = row.routing.recommended;
-      const option = a ? optionForApproval(row, a) : includePending ? rec : null;
-      if (!option) continue;
-      // Approving the recommendation approves the engine's whole split plan (e.g. shop + discount + rescue leftover),
-      // so every allocated part counts. Choosing another destination sends the whole batch there.
-      const followsPlan = option.destinationId === rec.destinationId && option.decision === rec.decision;
-      const split = (row.routing.allocations ?? []).filter((o) => o.feasible && o.allocatedKg > 0);
-      const parts = followsPlan && split.length > 0 ? split : [option];
-      for (const part of parts) {
-        const summary = computeImpact([{ batch: row.batch, option: part, product: row.product, routing: row.routing }]);
-        items.push({ row, option: part, route: routeOf(part.decision), t: a?.approvedAt ?? NOW, pending: !a, summary });
+      if (a) {
+        for (const p of partsOf(a, row)) {
+          if (p.status === 'declined' || (p.status === 'pending' && !includePending)) continue;
+          const base = optionFor(row, p.destinationId) ?? rec;
+          const option: RouteOption = { ...base, destinationId: p.destinationId, decision: p.decision, allocatedKg: p.kg };
+          push(row, option, p.respondedAt ?? p.sentAt, p.status === 'pending');
+        }
+      } else if (includePending) {
+        const split = (row.routing.allocations ?? []).filter((o) => o.feasible && o.allocatedKg > 0);
+        for (const part of split.length > 0 ? split : [rec]) push(row, part, NOW, true);
       }
     }
     items.sort((x, y) => x.t.localeCompare(y.t));

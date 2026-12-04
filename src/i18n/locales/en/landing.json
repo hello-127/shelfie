@@ -72,12 +72,12 @@
   },
   "foods": {
     "title": "What Shelfie watches",
-    "intro": "Different foods spoil for different reasons. Team Sigma mapped 10 fresh-food categories against the 4 factors that shorten shelf life. Shelfie measures temperature and humidity today; vibration and ethylene sensors come in Round 2.",
+    "intro": "Different foods spoil for different reasons. We mapped 10 fresh-food categories against the 4 factors that shorten shelf life. Shelfie measures temperature and humidity today; vibration and ethylene sensors come in Round 2.",
     "matrixTitle": "Fresh-food shelf-life matrix",
-    "matrixNote": "Team Sigma research. Dark chips = the factor matters for that food; crossed out = little effect.",
+    "matrixNote": "Dark chips = the factor matters for that food; crossed out = little effect.",
     "ideal": "Ideal storage",
     "inDemo": "In demo: {{product}}",
-    "source": "Source: Team Sigma food matrix (sources being checked against USDA Handbook 66).",
+    "source": "Source: fresh-food shelf-life research.",
     "cta": "See what Shelfie watches"
   }
 }
