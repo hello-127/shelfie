@@ -45,8 +45,8 @@ export function Hero({ d, showIds }: { d: PassportData; showIds: boolean }) {
         <p className="text-sm text-ink/70">{t('hero.daysLeft')}</p>
         <motion.p
           key={range(sl.p10, sl.p90)}
-          initial={{ opacity: 0, y: -8, color: '#E4572E' }}
-          animate={{ opacity: 1, y: 0, color: '#5A1F2B' }}
+          initial={{ opacity: 0, y: -8, color: '#F5663A' }}
+          animate={{ opacity: 1, y: 0, color: '#6B1F2A' }}
           transition={{ duration: 0.9, ease: 'easeOut' }}
           className="font-heading text-4xl font-bold text-burgundy"
           data-testid="days-range"

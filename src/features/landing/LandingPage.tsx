@@ -8,7 +8,7 @@ import QRCode from 'qrcode';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
-import { Badge, buttonClass, Card, FreshnessBadge, Logo, Page, SimulatedDataBanner } from '../../components/ui';
+import { Badge, buttonClass, Card, FreshnessBadge, LogoMark, Page, SimulatedDataBanner } from '../../components/ui';
 import { getBatch } from '../../data';
 import { digitalLinkPath } from '../../data/gs1';
 import { useStore } from '../../state/store';
@@ -48,8 +48,18 @@ export default function LandingPage() {
 
       {/* Hero */}
       <section className="grid items-center gap-8 lg:grid-cols-[1.25fr_1fr]">
-        <Card className="flex flex-col items-start gap-5 p-6 sm:p-10">
-          <Logo size={48} />
+        <Card className="relative flex flex-col items-start gap-5 overflow-hidden p-6 sm:p-10">
+          <div className="flex w-full items-center gap-4">
+            <motion.span
+              initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              transition={{ type: 'spring', stiffness: 160, damping: 16, delay: 0.1 }}
+              className="flex size-24 items-center justify-center rounded-full bg-peach/60 sm:size-28"
+              aria-hidden
+            >
+              <LogoMark size={80} className="sm:size-24" />
+            </motion.span>
+          </div>
           <h1 className="text-3xl font-bold leading-tight sm:text-5xl">
             <span className="block">{t('landing:hero.title1')}</span>
             <span className="block text-coral-dark">{t('landing:hero.title2')}</span>

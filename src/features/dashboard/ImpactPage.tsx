@@ -10,7 +10,7 @@ import { useDashT } from './format';
 
 // Validated categorical palette (dataviz validator: CVD + contrast pass on white). Fixed order, never cycled.
 const ROUTES: ImpactRoute[] = ['discount', 'rescue', 'rerouted'];
-const COLOR: Record<ImpactRoute, string> = { discount: '#E4572E', rescue: '#8E3A5C', rerouted: '#1F7FA3' };
+const COLOR: Record<ImpactRoute, string> = { discount: '#F5663A', rescue: '#8E3A5C', rerouted: '#1F7FA3' };
 const axisTick = { fontSize: 11, fill: '#2A1A1F99' };
 const tooltipStyle = { borderRadius: 12, border: 'none', boxShadow: '0 4px 16px rgb(42 26 31 / 0.12)', fontSize: 12 };
 
@@ -121,7 +121,7 @@ export default function ImpactPage() {
                     label={{ value: t('impact.axisKg'), position: 'insideBottom', offset: -10, fontSize: 11, fill: '#2A1A1Fb3' }} />
                   <YAxis type="category" dataKey="product" tick={axisTick} tickLine={false} axisLine={false} width={120} />
                   <Tooltip contentStyle={tooltipStyle} formatter={(v) => [kg(Number(v)), t('kpi.kgSaved')]} cursor={{ fill: '#F7D9C4', fillOpacity: 0.4 }} />
-                  <Bar dataKey="kg" fill="#E4572E" radius={[0, 4, 4, 0]} barSize={22} animationDuration={900} />
+                  <Bar dataKey="kg" fill="#F5663A" radius={[0, 4, 4, 0]} barSize={22} animationDuration={900} />
                 </BarChart>
               </ResponsiveContainer>
             </motion.div>

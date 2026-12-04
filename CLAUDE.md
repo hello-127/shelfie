@@ -40,17 +40,17 @@ Translations: `src/i18n/locales/{en,ar}/{common,dashboard,passport,landing}.json
 (common = chat 1/5). Always add **both** en and ar keys.
 
 ## Design tokens (Tailwind classes)
-Brand: `burgundy #5A1F2B` (headings, nav) · `coral #E4572E` (primary actions; `coral-dark` hover) · `amber #F29E4C`
-(accents) · `peach #F7D9C4` (soft surfaces) · `cream #FCF5EE` (page bg) · `ink #2A1A1F` (text).
+Brand: `burgundy #6B1F2A` (headings, nav) · `coral #F5663A` Orange (accents/charts) · `coral-dark #C0382B` Crimson (primary buttons, links) · `amber #E24A2C` Vermilion
+(accents) · `peach #F7D9C4` (soft surfaces) · `cream #FDF6EF` (page bg) · `ink #2A1A1F` (text).
 Freshness (separate from brand): `fresh-green #3E8E5E` · `fresh-yellow #E3B23C` · `fresh-red #B23A3A`.
-Fonts: `font-heading` Outfit · `font-body` Inter · Arabic IBM Plex Sans Arabic (auto when `lang=ar`).
+Fonts: Manrope (`font-heading` + `font-body`) · Arabic IBM Plex Sans Arabic (auto when `lang=ar`).
 UI kit (`src/components/ui`, import from `../components/ui`): Logo, Card, Button, Badge, FreshnessBadge, StatTile
 (count-up), SectionHeader, Tabs, Drawer, EmptyState, SimulatedDataBanner, Page (page transition + stagger), motion variants.
 Motion respects `prefers-reduced-motion` (`<MotionConfig reducedMotion="user">` in App + CSS fallback).
 
 ## Logo rule
-`src/components/ui/Logo.tsx` is a **PLACEHOLDER** (coral rounded square + white "S" + "Shelfie" wordmark in Outfit,
-burgundy). Always use `<Logo/>` / `<LogoMark/>`; never inline another logo. Swapping the logo = edit **only**
+`src/components/ui/Logo.tsx` = final brand mark (`public/brand/shelfie-mark-*.webp`) + "Shelfie" wordmark (Manrope, burgundy).
+Always use `<Logo/>` / `<LogoMark/>`; never inline another logo. Favicons: `public/favicon-32.png`, `apple-touch-icon.png`.
 `Logo.tsx` and `public/favicon.svg`.
 
 ## Data model (`src/types.ts`)
@@ -112,3 +112,5 @@ Roles: importer, warehouse, retailer, rescue, public. No real auth.
 - chat 6 (approvals): `Approval.parts[]` = per-shop requests (pending/accepted/declined). Drawer `SplitEditor` (pre-filled engine
   split, multi-shop, kg edit, unassigned-kg warning); `ShopRequests` inbox in Retailer + Rescue views; declined shops are excluded
   from that batch's routing (re-plan); Impact counts accepted parts only. "Team Sigma" removed from product and docs.
+- chat 6 (brand): final logo (S-ribbon mark) in header, hero, favicons, sticker PNG; Manrope font; palette from brand board
+  (Orange/Vermilion/Crimson/Burgundy/Ivory), primary buttons Crimson for AA contrast.

@@ -32,7 +32,7 @@ export function TempChart({ batch, product }: { batch: Batch; product: ProductPr
               labelFormatter={(_, p) => (p?.[0]?.payload?.at ? dateTime(String(p[0].payload.at)) : '')}
               contentStyle={{ borderRadius: 12, border: 'none', boxShadow: '0 4px 16px rgb(42 26 31 / 0.12)', fontSize: 12 }}
             />
-            <Line type="monotone" dataKey="temp" stroke="#E4572E" strokeWidth={2} dot={false} activeDot={{ r: 4 }} animationDuration={900} />
+            <Line type="monotone" dataKey="temp" stroke="#F5663A" strokeWidth={2} dot={false} activeDot={{ r: 4 }} animationDuration={900} />
           </LineChart>
         </ResponsiveContainer>
       </div>

@@ -1,13 +1,10 @@
-// PLACEHOLDER - replace with final logo. Swap only this file and public/favicon.svg.
+// Shelfie logo: the brand mark (S-ribbon, box on a shelf, scan brackets) + "Shelfie" wordmark in Manrope, burgundy.
+// Swap the logo = edit only this file, public/brand/*, and the favicons.
 interface LogoProps { size?: number; showWordmark?: boolean; className?: string }
 
-export function LogoMark({ size = 32 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label="Shelfie">
-      <rect width="64" height="64" rx="16" fill="#E4572E" />
-      <text x="32" y="45" textAnchor="middle" fontFamily="Outfit, Arial, sans-serif" fontSize="38" fontWeight="800" fill="#FFFFFF">S</text>
-    </svg>
-  );
+export function LogoMark({ size = 32, className = '' }: { size?: number; className?: string }) {
+  const src = size > 96 ? '/brand/shelfie-mark-512.webp' : size > 48 ? '/brand/shelfie-mark-192.webp' : '/brand/shelfie-mark-96.webp';
+  return <img src={src} width={size} height={size} alt="Shelfie" className={`shrink-0 select-none ${className}`} draggable={false} decoding="async" />;
 }
 
 export function Logo({ size = 32, showWordmark = true, className = '' }: LogoProps) {
@@ -15,7 +12,7 @@ export function Logo({ size = 32, showWordmark = true, className = '' }: LogoPro
     <span className={`inline-flex items-center gap-2 ${className}`} dir="ltr">
       <LogoMark size={size} />
       {showWordmark && (
-        <span style={{ fontFamily: 'Outfit, sans-serif', fontSize: size * 0.72 }} className="font-bold tracking-tight text-burgundy">
+        <span style={{ fontFamily: 'Manrope, sans-serif', fontSize: size * 0.72 }} className="font-extrabold tracking-tight text-burgundy">
           Shelfie
         </span>
       )}

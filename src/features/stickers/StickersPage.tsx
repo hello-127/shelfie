@@ -43,18 +43,19 @@ async function downloadPng(b: Batch, labels: { product: string; scan: string; de
   await document.fonts?.ready;
   g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H);
   // logo mark + wordmark
-  g.fillStyle = '#E4572E'; g.beginPath(); g.roundRect(40, 36, 56, 56, 14); g.fill();
-  g.fillStyle = '#FFFFFF'; g.font = '800 36px Outfit, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('S', 68, 77);
-  g.fillStyle = '#5A1F2B'; g.textAlign = 'left'; g.font = '700 34px Outfit, Arial, sans-serif'; g.fillText('Shelfie', 110, 76);
+  const mark = new Image(); mark.src = '/brand/shelfie-mark-192.webp';
+  await mark.decode().catch(() => undefined);
+  if (mark.complete && mark.naturalWidth) g.drawImage(mark, 36, 30, 66, 66);
+  g.fillStyle = '#6B1F2A'; g.textAlign = 'left'; g.font = '800 36px Manrope, Arial, sans-serif'; g.fillText('Shelfie', 110, 76);
   // QR
   const qr = document.createElement('canvas');
   await QRCode.toCanvas(qr, urlFor(b), { margin: 0, width: 380, errorCorrectionLevel: 'M', color: { dark: '#2A1A1F', light: '#FFFFFF' } });
   g.drawImage(qr, (W - 380) / 2, 120);
   g.textAlign = 'center';
-  g.fillStyle = '#E4572E'; g.font = '700 26px Inter, Arial, sans-serif'; g.fillText(labels.scan, W / 2, 545);
-  g.fillStyle = '#2A1A1F'; g.font = '700 30px Outfit, Arial, sans-serif'; g.fillText(labels.product, W / 2, 595);
+  g.fillStyle = '#C0382B'; g.font = '700 26px Manrope, Arial, sans-serif'; g.fillText(labels.scan, W / 2, 545);
+  g.fillStyle = '#2A1A1F'; g.font = '700 30px Manrope, Arial, sans-serif'; g.fillText(labels.product, W / 2, 595);
   g.font = '500 22px monospace'; g.fillText(`LOT ${b.lot}`, W / 2, 637); g.fillText(`GTIN ${b.gtin}`, W / 2, 669);
-  g.fillStyle = '#2A1A1F99'; g.font = '400 18px Inter, Arial, sans-serif'; g.fillText(labels.demo, W / 2, 720);
+  g.fillStyle = '#2A1A1F99'; g.font = '400 18px Manrope, Arial, sans-serif'; g.fillText(labels.demo, W / 2, 720);
   const a = document.createElement('a');
   a.download = `shelfie-${b.id}.png`;
   a.href = c.toDataURL('image/png');

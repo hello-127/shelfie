@@ -17,7 +17,7 @@ const statusStyle: Record<Status, { cls: string; Icon: typeof CheckCircle2 }> = 
   rejected: { cls: 'text-fresh-red', Icon: XCircle },
   notEvaluated: { cls: 'text-ink/70', Icon: CircleDashed },
 };
-const SPLIT_COLORS = ['#E4572E', '#8E3A5C', '#1F7FA3', '#F29E4C'];
+const SPLIT_COLORS = ['#F5663A', '#8E3A5C', '#1F7FA3', '#F29E4C'];
 
 export function BatchDrawer({ row, destinations, onClose }: { row: BatchRow | null; destinations: Destination[]; onClose: () => void }) {
   const { name } = useDashT();
