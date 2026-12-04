@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { batches, destinations, getProduct } from '../../data';
 import { predictShelfLife, routeBatch } from '../../engine';
-import { committedKg } from './data';
+import { committedKg, decisionStage } from './data';
 
 describe('split plans', () => {
   it('a small leftover is added to a shop already getting the batch, so no kg is left without a shop', () => {
@@ -40,5 +40,19 @@ describe('split plans', () => {
       B: { ...base, parts: [{ destinationId: 'dest-sup-a', decision: 'supermarket', kg: 5, status: 'pending', sentAt: '' }, { destinationId: 'dest-sup-b', decision: 'supermarket', kg: 7, status: 'declined', sentAt: '' }, { destinationId: 'dest-sup-c', decision: 'supermarket', kg: 9, status: 'cancelled', sentAt: '' }] },
     });
     expect(c).toEqual({ 'dest-sup-a': 15 });
+  });
+});
+
+describe('decision tabs', () => {
+  const b = batches.find((x) => x.id === 'SHF-CHI-004')!;
+  const row = { batch: b } as unknown as Parameters<typeof decisionStage>[1];
+  const base = { destinationId: 'dest-sup-b', decision: 'supermarket' as const, approvedAt: '', role: 'importer' as const };
+  const part = (status: 'pending' | 'accepted' | 'declined' | 'cancelled', kg = b.quantityKg) => ({ destinationId: 'dest-sup-b', decision: 'supermarket' as const, kg, status, sentAt: '' });
+  it('moves between To decide, Waiting and Done, never disappears', () => {
+    expect(decisionStage(undefined, row)).toBe('todo');
+    expect(decisionStage({ ...base, parts: [part('pending')] }, row)).toBe('waiting');
+    expect(decisionStage({ ...base, parts: [part('accepted')] }, row)).toBe('done');
+    expect(decisionStage({ ...base, parts: [part('declined')] }, row)).toBe('todo');
+    expect(decisionStage({ ...base, parts: [part('accepted', b.quantityKg - 100), part('cancelled', 100)] }, row)).toBe('todo');
   });
 });

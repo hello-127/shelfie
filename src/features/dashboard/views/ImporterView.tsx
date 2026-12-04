@@ -2,12 +2,12 @@ import { motion } from 'framer-motion';
 import { AlertTriangle, ChevronRight, Droplets, Layers, Scale, Star, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Card, FreshnessBadge, SectionHeader, StatTile, EmptyState, itemVariants, listVariants } from '../../../components/ui';
+import { Card, FreshnessBadge, SectionHeader, StatTile, EmptyState, Tabs, itemVariants, listVariants } from '../../../components/ui';
 import { useStore } from '../../../state/store';
 import type { BatchStage, FreshnessLabel } from '../../../types';
 import { BatchDrawer } from '../components/BatchDrawer';
 import { ApprovalNote, ConnectivityChip } from '../components/Chips';
-import { useBatchRows, useImpactItems, type BatchRow } from '../data';
+import { decisionStage, useBatchRows, useImpactItems, type BatchRow, type DecisionStage } from '../data';
 import { passportHref, useDashT } from '../format';
 
 const LABELS: FreshnessLabel[] = ['green', 'yellow', 'red'];
@@ -21,14 +21,20 @@ export function ImporterView() {
   const [label, setLabel] = useState('');
   const [stage, setStage] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
+  // Batches are never removed: they move between tabs as shops answer (a decline sends one back to "To decide").
+  const [tab, setTab] = useState<DecisionStage>('todo');
+  const approvals = useStore((s) => s.approvals);
+  const stageOf = (r: BatchRow) => decisionStage(approvals[r.batch.id], r);
   // "Add to analysis" on the passport puts a batch on this watchlist.
   const watchlist = useStore((s) => s.watchlist);
   const toggleWatch = useStore((s) => s.toggleWatch);
   const watched = rows.filter((r) => watchlist.includes(r.batch.id));
 
   const productOptions = useMemo(() => [...new Map(rows.map((r) => [r.product.id, r.product])).values()], [rows]);
+  const counts = { todo: 0, waiting: 0, done: 0 } as Record<DecisionStage, number>;
+  for (const r of rows) counts[stageOf(r)]++;
   const filtered = rows.filter(
-    (r) => (!product || r.product.id === product) && (!label || r.shelfLife.label === label) && (!stage || r.batch.stage === stage),
+    (r) => stageOf(r) === tab && (!product || r.product.id === product) && (!label || r.shelfLife.label === label) && (!stage || r.batch.stage === stage),
   );
   const atRisk = rows.filter((r) => r.shelfLife.label !== 'green').length;
   const open = rows.find((r) => r.batch.id === openId) ?? null;
@@ -73,6 +79,14 @@ export function ImporterView() {
       )}
 
       <SectionHeader title={t('fefo.title')} subtitle={t('fefo.subtitle')} />
+      <div className="mb-3">
+        <Tabs
+          items={(['todo', 'waiting', 'done'] as const).map((k) => ({ key: k, label: `${t(`flow.${k}`)} (${counts[k]})` }))}
+          value={tab}
+          onChange={setTab}
+        />
+        <p className="mt-1 text-xs text-ink/70">{t(`flow.${tab}Hint`)}</p>
+      </div>
       <div className="mb-4 flex flex-wrap gap-2">
         <select aria-label={t('filter.product')} value={product} onChange={(e) => setProduct(e.target.value)} className={select}>
           <option value="">{t('filter.allProducts')}</option>
@@ -89,7 +103,7 @@ export function ImporterView() {
       </div>
 
       {filtered.length === 0 ? (
-        <EmptyState title={t('fefo.empty')} />
+        <EmptyState title={t(`flow.${tab}Empty`)} />
       ) : (
         <>
           {/* Desktop table */}

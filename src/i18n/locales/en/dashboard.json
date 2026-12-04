@@ -234,5 +234,16 @@
     "declined": "You declined. Shelfie re-plans it for the distributor.",
     "note": "Prototype: requests stay in this browser; in the real product the shop gets a notification.",
     "cancelled": "The distributor cancelled this request."
+  },
+  "flow": {
+    "todo": "To decide",
+    "waiting": "Waiting for shops",
+    "done": "Done",
+    "todoHint": "No plan yet, or some kg still need a shop (a request was declined or cancelled).",
+    "waitingHint": "Requests sent. You can still cancel the ones shops have not answered.",
+    "doneHint": "Every kg is accepted by a shop (or the unsafe batch is on hold). Open one to see the details.",
+    "todoEmpty": "Nothing to decide: every batch has a plan.",
+    "waitingEmpty": "No requests waiting for an answer.",
+    "doneEmpty": "No batch is fully placed yet."
   }
 }

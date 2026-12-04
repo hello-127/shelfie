@@ -86,6 +86,15 @@ export function remainingKg(a: Approval | undefined, row: BatchRow): number {
   return Math.max(0, Math.round(row.batch.quantityKg - used));
 }
 
+/** Where a batch is in the decision flow: to decide (no plan, or kg without a shop), waiting for shops, or done. */
+export type DecisionStage = 'todo' | 'waiting' | 'done';
+export function decisionStage(a: Approval | undefined, row: BatchRow): DecisionStage {
+  if (!a) return 'todo';
+  if (!a.parts) return 'done'; // blocked batch on hold, or an old whole-batch approval
+  if (remainingKg(a, row) > 0) return 'todo';
+  return a.parts.some((p) => p.status === 'pending') ? 'waiting' : 'done';
+}
+
 /** kg promised to each shop (waiting or accepted requests), over the given approvals. */
 export function committedKg(approvals: Record<string, Approval | undefined>): Record<string, number> {
   const out: Record<string, number> = {};
