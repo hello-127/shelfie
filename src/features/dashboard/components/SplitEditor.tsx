@@ -33,6 +33,12 @@ export function SplitEditor({ row, destinations, approval, onDone }: { row: Batc
   const [kgBy, setKgBy] = useState<Record<string, number>>(() => {
     const init: Record<string, number> = {};
     for (const o of plan?.allocations ?? []) if (o.destinationId && o.feasible && o.allocatedKg > 0) init[o.destinationId] = Math.round(o.allocatedKg);
+    // Rounding to whole kg can leave 1-2 kg over or under: give the difference to the biggest part.
+    const ids = Object.keys(init);
+    const sum = ids.reduce((a, id) => a + init[id]!, 0);
+    const big = ids.sort((a, b) => init[b]! - init[a]!)[0];
+    const planned = Math.round((plan?.allocations ?? []).reduce((a, x) => a + (x.feasible ? x.allocatedKg : 0), 0));
+    if (big && Math.abs(planned - sum) <= ids.length) init[big] = init[big]! + (planned - sum);
     return init;
   });
 

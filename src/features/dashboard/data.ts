@@ -20,6 +20,8 @@ export interface BatchRow {
   routing: RoutingResult;
   /** recommended + alternatives, de-duplicated */
   options: RouteOption[];
+  /** Destinations as this batch sees them: stock includes kg already promised to shops by OTHER batches. */
+  destinations: Destination[];
 }
 
 interface BaseRow { batch: Batch; product: ProductProfile; shelfLife: ShelfLifeResult }
@@ -81,17 +83,30 @@ export function remainingKg(a: Approval | undefined, row: BatchRow): number {
   return Math.max(0, Math.round(row.batch.quantityKg - used));
 }
 
+/** kg promised to each shop (waiting or accepted requests), over the given approvals. */
+export function committedKg(approvals: Record<string, Approval | undefined>): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const a of Object.values(approvals)) for (const p of a?.parts ?? []) if (p.status !== 'declined') out[p.destinationId] = (out[p.destinationId] ?? 0) + p.kg;
+  return out;
+}
+
 /** All batches, routed live against the current destinations, FEFO-ordered. */
 export function useBatchRows(): { rows: BatchRow[]; destinations: Destination[] } {
   const destinations = useDestinations();
   const spikes = useStore((s) => s.heatSpikes);
   const approvals = useStore((s) => s.approvals);
   const rows = useMemo(() => {
+    const committed = committedKg(approvals);
     const routed = getBaseRows(spikes).map((r) => {
       const declined = declinedIds(approvals[r.batch.id]);
-      const dests = declined.size ? destinations.filter((d) => !declined.has(d.id)) : destinations;
+      const own = committedKg({ [r.batch.id]: approvals[r.batch.id] });
+      const shared = destinations.map((d) => {
+        const used = (committed[d.id] ?? 0) - (own[d.id] ?? 0);
+        return used > 0 ? { ...d, currentStockKg: d.currentStockKg + used } : d;
+      });
+      const dests = declined.size ? shared.filter((d) => !declined.has(d.id)) : shared;
       const routing = routeBatch(r.batch, { product: r.product, shelfLife: r.shelfLife, destinations: dests, now: nowFor(r.batch) });
-      return { ...r, routing, options: uniqueOptions(routing) };
+      return { ...r, routing, options: uniqueOptions(routing), destinations: shared };
     });
     return fefoSort(routed);
   }, [destinations, spikes, approvals]);

@@ -141,6 +141,16 @@ export function routeBatch(batch: Batch, ctx: RouteContext): RoutingResult {
       remaining -= give;
     } else w.option.reasons.push({ code: 'fallback' });
   }
+  // A leftover too small for its own load goes to an outlet already receiving this batch (with room), so nothing is left behind.
+  if (remaining > 0.5) {
+    const top = [...feasibleMarket, ...feasibleRescue]
+      .filter((w) => w.option.allocatedKg > 0 && w.capLeft - w.option.allocatedKg >= remaining)
+      .sort(byScore)[0];
+    if (top) {
+      top.option.allocatedKg = round1(top.option.allocatedKg + remaining);
+      remaining = 0;
+    }
+  }
   for (const w of work) if (w.option.allocatedKg > 0) w.option.status = 'recommended';
 
   const allocations = work.filter((w) => w.option.allocatedKg > 0).map((w) => w.option)

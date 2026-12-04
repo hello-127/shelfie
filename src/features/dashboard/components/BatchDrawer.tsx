@@ -168,7 +168,7 @@ function DrawerBody({ row, destinations, onDone }: { row: BatchRow; destinations
             )}
           </div>
         ) : (
-          <SplitEditor row={row} destinations={destinations} approval={approval} onDone={onDone} />
+          <SplitEditor row={row} destinations={row.destinations} approval={approval} onDone={onDone} />
         )}
         {approval && <Button variant="ghost" onClick={() => clearApproval(row.batch.id)} className="min-h-11">{t('drawer.undo')}</Button>}
       </motion.section>
