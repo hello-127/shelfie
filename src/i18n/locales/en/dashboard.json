@@ -1,6 +1,7 @@
 {
   "title": "Dashboard",
   "roleIntro": {
+    "supplier": "Orders from distributors. Ship an order to create its batch and Shelfie Passport QR.",
     "importer": "Every batch, first-expired-first-out, with a recommended destination.",
     "warehouse": "Scan pallets as they arrive and follow the colour.",
     "retailer": "Set your shop's rules and see which batches can reach you fresh.",
@@ -244,5 +245,45 @@
     "todoEmpty": "Nothing to decide: every batch has a plan.",
     "waitingEmpty": "No requests waiting for an answer.",
     "doneEmpty": "No batch is fully placed yet."
+  },
+  "orders": {
+    "title": "Orders from suppliers",
+    "subtitle": "Buy from a supplier. When it ships, the batch appears below as In transit.",
+    "new": "Order from supplier",
+    "supplier": "Supplier",
+    "product": "Product",
+    "kg": "Quantity (kg)",
+    "send": "Send order",
+    "max": "Between 50 kg and {{kg}} per order.",
+    "sentNote": "Order sent. The supplier answers in its own view (Viewing as: Supplier).",
+    "none": "No orders yet.",
+    "status": {
+      "pending": "Waiting for supplier",
+      "accepted": "Accepted, being packed",
+      "declined": "Declined by supplier",
+      "shipped": "Shipped, in transit"
+    }
+  },
+  "supplier": {
+    "pick": "You are",
+    "origin": "Ships from {{country}}",
+    "products": "My products",
+    "upTo": "up to {{kg}} per order",
+    "ordersTitle": "Orders from distributors",
+    "ordersSub": "Accept an order, then ship it: Shelfie creates the batch and its passport QR.",
+    "none": "No orders yet",
+    "noneBody": "A distributor orders from its dashboard (Viewing as: Importer / Distributor).",
+    "from": "From Importer A",
+    "willCreate": "Shipping creates this batch and its Shelfie Passport:",
+    "batch": "Batch",
+    "lot": "Lot",
+    "gtin": "GTIN (demo)",
+    "sensor": "Sensor",
+    "sensorSim": "Live link (simulated)",
+    "ship": "Ship & create passport",
+    "shippedNote": "Batch {{id}} created and shipped. The distributor sees it as In transit.",
+    "stickHint": "Print the QR sticker and put it on the pallet before it leaves.",
+    "openPassport": "Open passport",
+    "print": "Print stickers"
   }
 }

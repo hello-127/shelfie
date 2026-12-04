@@ -225,7 +225,7 @@ export interface Alert {
   t: string;
 }
 
-export type Role = 'importer' | 'warehouse' | 'retailer' | 'rescue' | 'public';
+export type Role = 'supplier' | 'importer' | 'warehouse' | 'retailer' | 'rescue' | 'public';
 
 export interface ScanEvent {
   batchId: string;

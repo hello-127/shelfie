@@ -74,12 +74,12 @@ Simulated "now" = `meta.json.anchor` (2026-12-04T06:00Z): use it, not `Date.now(
   delay, door-open, reefer failure). Unsafe: CHI-008, TOM-015. Live in-transit: CHI-001, CHI-002, TOM-009.
 - 8 destinations: Retailer A/B/C (min 5/3/2 d), Discount Market A/B (min 1), Restaurant A (1.5), Grocery A (2),
   Food Rescue Partner A (0.5; use_by only if cold chain intact and >= 1 d to use-by). Travel 1-8 h. 56 days sales/product, Thu-Sat peak + noise.
-- Accessors: `src/data/index.ts` (`products`, `batches`, `destinations`, `getBatch`, `getBatchByGs1`…), GS1 helpers in `src/data/gs1.ts`.
+- Accessors: `src/data/index.ts` (`products`, `batches`, `destinations`, `getBatch`, `getBatchByGs1`, `allBatches` incl. shipped…), GS1 helpers in `src/data/gs1.ts`.
 
 ## State (`src/state/store.ts`, Zustand persisted to localStorage `shelfie-state-v1`, try/catch storage)
 role, language, approvals{batchId → {destinationId, decision, approvedAt, role}}, scanEvents[], destinationOverrides{destId → Partial<Destination>},
-watchlist[], donationResponses[]; actions setRole, setLanguage, approve, clearApproval, addScanEvent, setDestinationOverride, toggleWatch, addDonationResponse, resetDemo.
-Roles: importer, warehouse, retailer, rescue, public. No real auth.
+watchlist[], donationResponses[], supplyOrders[], shippedBatches[]; actions setRole, setLanguage, approve, clearApproval, addScanEvent, setDestinationOverride, toggleWatch, addDonationResponse, placeOrder, respondToOrder, shipOrder, resetDemo.
+Roles: supplier, importer, warehouse, retailer, rescue, public. No real auth.
 
 ## Routes (`src/App.tsx`)
 `/` landing · `/dashboard` · `/01/:gtin/10/:batch` passport (GS1 Digital Link) · `/p/:batchId` short alias · `/scan` ·
@@ -113,3 +113,6 @@ Roles: importer, warehouse, retailer, rescue, public. No real auth.
   from that batch's routing (re-plan); Impact counts accepted parts only.
 - brand: final logo (S-ribbon mark) in header, hero, favicons, sticker PNG; Manrope font; palette from brand board
   (Orange/Vermilion/Crimson/Burgundy/Ivory), primary buttons Crimson for AA contrast.
+- suppliers: new Supplier role (`src/data/suppliers.ts`: Supplier A/B/C, product lists). Distributor orders from the dashboard
+  (`SupplierOrders`); supplier accepts and ships (`SupplierView`), which creates the batch (next id, demo GTIN, simulated 8 h
+  live trace) + passport QR sticker; it joins every list as In transit. Stored in `supplyOrders` / `shippedBatches`.

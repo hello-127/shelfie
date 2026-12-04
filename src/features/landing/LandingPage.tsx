@@ -47,7 +47,7 @@ export default function LandingPage() {
       <SimulatedDataBanner />
 
       {/* Hero */}
-      <section className="grid items-center gap-8 lg:grid-cols-[1.25fr_1fr]">
+      <section className="grid items-stretch gap-8 lg:grid-cols-2">
         <Card className="relative flex flex-col items-start gap-5 overflow-hidden p-6 sm:p-10">
           <div className="flex w-full items-center gap-4">
             <motion.span
@@ -201,10 +201,10 @@ function DemoQrCard() {
   const options = [d.routing.recommended, ...d.routing.alternatives];
 
   return (
-    <Card className="p-6" data-testid="demo-qr-card">
+    <Card className="flex h-full flex-col p-6 sm:p-10" data-testid="demo-qr-card">
       <p className="text-xs font-semibold uppercase tracking-wide text-coral-dark">{t('landing:demo.kicker')}</p>
-      <div className="mt-3 flex items-start gap-4">
-        <Link to={path} aria-label={t('landing:demo.open')} className="block w-32 shrink-0 rounded-xl ring-1 ring-peach sm:w-36">
+      <div className="mt-4 flex items-center gap-5">
+        <Link to={path} aria-label={t('landing:demo.open')} className="block w-36 shrink-0 rounded-xl ring-1 ring-peach sm:w-48">
           {svg ? (
             <span className="block [&>svg]:h-auto [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: svg }} />
           ) : (
@@ -212,13 +212,13 @@ function DemoQrCard() {
           )}
         </Link>
         <div className="min-w-0">
-          <p className="font-heading text-xl font-bold text-burgundy">{d.product.name[lang]}</p>
+          <p className="font-heading text-2xl font-bold text-burgundy">{d.product.name[lang]}</p>
           <p className="font-mono text-xs text-ink/70" dir="ltr">{d.batch.id}</p>
           <div className="mt-2"><FreshnessBadge label={d.shelfLife.label} /></div>
-          <p className="mt-2 text-sm text-ink">{t('passport:hero.daysLeft')}: <strong>{range(d.shelfLife.p10, d.shelfLife.p90)}</strong></p>
+          <p className="mt-3 text-base text-ink">{t('passport:hero.daysLeft')}: <strong>{range(d.shelfLife.p10, d.shelfLife.p90)}</strong></p>
         </div>
       </div>
-      <ul className="mt-4 space-y-1.5 text-sm" aria-label={t('landing:demo.shops')}>
+      <ul className="mb-6 mt-6 space-y-2 text-sm" aria-label={t('landing:demo.shops')}>
         {EXAMPLE_SHOPS.map((id) => {
           const dest = d.destinations.find((x) => x.id === id);
           const o = options.find((x) => x.destinationId === id);
@@ -226,7 +226,7 @@ function DemoQrCard() {
           const ok = !!o?.feasible;
           const rec = d.routing.recommended.destinationId === id;
           return (
-            <li key={id} className={`flex items-center gap-2 rounded-xl px-3 py-2 ${rec ? 'bg-coral/10 ring-1 ring-coral' : 'bg-cream'}`}>
+            <li key={id} className={`flex items-center gap-2 rounded-xl px-4 py-3 ${rec ? 'bg-coral/10 ring-1 ring-coral' : 'bg-cream'}`}>
               {ok ? <CheckCircle2 size={16} className="shrink-0 text-fresh-green-ink" aria-hidden /> : <XCircle size={16} className="shrink-0 text-fresh-red" aria-hidden />}
               <span className="font-semibold">{dest.name[lang]}</span>
               <span className="text-xs text-ink/70">{t('landing:demo.needs', { days: f.n1(dest.minDaysOnArrival) })}</span>
@@ -237,7 +237,7 @@ function DemoQrCard() {
           );
         })}
       </ul>
-      <Link to={path} className={buttonClass('primary', 'mt-4 w-full')}>
+      <Link to={path} className={buttonClass('primary', 'mt-auto w-full py-3')}>
         {t('landing:demo.open')} <ArrowRight size={16} className="rtl:rotate-180" aria-hidden />
       </Link>
       <p className="mt-2 text-center text-xs text-ink/70">{t('landing:demo.hint')}</p>

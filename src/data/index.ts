@@ -8,7 +8,13 @@ export const products = productsJson as ProductProfile[];
 export const batches = batchesJson as Batch[];
 export const destinations = destinationsJson as Destination[];
 
+// Batches suppliers shipped during the demo (kept in the store, synced here so lookups by id / QR find them).
+let shipped: Batch[] = [];
+export const setShippedBatches = (list: Batch[]) => { shipped = list; };
+/** Generated batches plus the ones shipped in the demo. */
+export const allBatches = (): Batch[] => (shipped.length ? [...batches, ...shipped] : batches);
+
 export const getProduct = (id: string) => products.find((p) => p.id === id);
-export const getBatch = (id: string) => batches.find((b) => b.id === id);
-export const getBatchByGs1 = (gtin: string, lot: string) => batches.find((b) => b.gtin === gtin && b.lot === lot);
+export const getBatch = (id: string) => allBatches().find((b) => b.id === id);
+export const getBatchByGs1 = (gtin: string, lot: string) => allBatches().find((b) => b.gtin === gtin && b.lot === lot);
 export const getDestination = (id: string) => destinations.find((d) => d.id === id);

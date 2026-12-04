@@ -12,6 +12,7 @@
   },
   "role": {
     "label": "Viewing as",
+    "supplier": "Supplier (farm / packer)",
     "importer": "Importer / Distributor",
     "warehouse": "Warehouse worker",
     "retailer": "Shop / Retailer",

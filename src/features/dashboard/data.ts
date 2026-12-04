@@ -28,8 +28,8 @@ interface BaseRow { batch: Batch; product: ProductProfile; shelfLife: ShelfLifeR
 
 // Shelf life does not depend on shop settings, so it is computed once per session.
 let baseRows: BaseRow[] | null = null;
-function getBaseRows(spikes: Record<string, HeatSpike>): BaseRow[] {
-  const rows = getCachedRows();
+function getBaseRows(spikes: Record<string, HeatSpike>, shipped: Batch[]): BaseRow[] {
+  const rows = shipped.length ? [...getCachedRows(), ...shipped.flatMap(shippedRow)] : getCachedRows();
   if (Object.keys(spikes).length === 0) return rows;
   // Demo mode: re-run the prediction for batches with a simulated heat spike.
   return rows.map((r) => {
@@ -38,6 +38,17 @@ function getBaseRows(spikes: Record<string, HeatSpike>): BaseRow[] {
     const batch = withHeatSpike(r.batch, spike);
     return { ...r, batch, shelfLife: predictShelfLife(batch.readings, r.product, { at: nowFor(batch) }) };
   });
+}
+// Batches shipped by suppliers during the demo: predicted once each.
+const shippedRows = new Map<string, BaseRow>();
+function shippedRow(batch: Batch): BaseRow[] {
+  const hit = shippedRows.get(batch.id);
+  if (hit && hit.batch === batch) return [hit];
+  const product = getProduct(batch.productId);
+  if (!product) return [];
+  const row = { batch, product, shelfLife: predictShelfLife(batch.readings, product, { at: nowFor(batch) }) };
+  shippedRows.set(batch.id, row);
+  return [row];
 }
 function getCachedRows(): BaseRow[] {
   if (baseRows) return baseRows;
@@ -107,9 +118,10 @@ export function useBatchRows(): { rows: BatchRow[]; destinations: Destination[] 
   const destinations = useDestinations();
   const spikes = useStore((s) => s.heatSpikes);
   const approvals = useStore((s) => s.approvals);
+  const shipped = useStore((s) => s.shippedBatches);
   const rows = useMemo(() => {
     const committed = committedKg(approvals);
-    const routed = getBaseRows(spikes).map((r) => {
+    const routed = getBaseRows(spikes, shipped).map((r) => {
       const declined = declinedIds(approvals[r.batch.id]);
       const own = committedKg({ [r.batch.id]: approvals[r.batch.id] });
       const shared = destinations.map((d) => {
@@ -121,7 +133,7 @@ export function useBatchRows(): { rows: BatchRow[]; destinations: Destination[] 
       return { ...r, routing, options: uniqueOptions(routing), destinations: shared };
     });
     return fefoSort(routed);
-  }, [destinations, spikes, approvals]);
+  }, [destinations, spikes, approvals, shipped]);
   return { rows, destinations };
 }
 

@@ -8,6 +8,7 @@ import { useDashT } from './format';
 import { ImporterView } from './views/ImporterView';
 import { RescueView } from './views/RescueView';
 import { RetailerView } from './views/RetailerView';
+import { SupplierView } from './views/SupplierView';
 import { WarehouseView } from './views/WarehouseView';
 
 export default function DashboardPage() {
@@ -23,6 +24,7 @@ export default function DashboardPage() {
       </div>
       <SimulatedDataBanner />
       <motion.div key={role} variants={listVariants} initial="initial" animate="animate">
+        {role === 'supplier' && <SupplierView />}
         {role === 'importer' && <ImporterView />}
         {role === 'warehouse' && <WarehouseView />}
         {role === 'retailer' && <RetailerView />}

@@ -5,7 +5,7 @@ import { useStore } from '../../state/store';
 import type { Role } from '../../types';
 import { Logo } from '../ui';
 
-const roles: Role[] = ['importer', 'warehouse', 'retailer', 'rescue', 'public'];
+const roles: Role[] = ['supplier', 'importer', 'warehouse', 'retailer', 'rescue', 'public'];
 const nav = [
   { to: '/dashboard', key: 'dashboard' },
   { to: '/scan', key: 'scan' },

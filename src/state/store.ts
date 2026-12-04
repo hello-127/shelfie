@@ -1,8 +1,10 @@
 // Shared app state (Zustand, persisted).
 import { create } from 'zustand';
 import { persist, createJSONStorage, type StateStorage } from 'zustand/middleware';
+import { setShippedBatches } from '../data';
 import type { HeatSpike } from '../data/demo';
-import type { Destination, Lang, Role, RouteDecision, ScanEvent } from '../types';
+import type { SupplyOrder } from '../data/suppliers';
+import type { Batch, Destination, Lang, Role, RouteDecision, ScanEvent } from '../types';
 
 /** One shop in an approved plan: the distributor sends a request, the shop accepts or declines it. */
 export interface ApprovalPart {
@@ -41,6 +43,10 @@ interface ShelfieState {
   donationResponses: DonationResponse[];
   /** Demo mode: simulated heat spikes appended to live batches. */
   heatSpikes: Record<string, HeatSpike>;
+  /** Orders the distributor sent to suppliers. */
+  supplyOrders: SupplyOrder[];
+  /** Batches suppliers created (with their passport) when shipping an order. */
+  shippedBatches: Batch[];
   setRole: (role: Role) => void;
   setLanguage: (lang: Lang) => void;
   approve: (batchId: string, approval: Approval) => void;
@@ -56,6 +62,12 @@ interface ShelfieState {
   toggleWatch: (batchId: string) => void;
   addDonationResponse: (r: DonationResponse) => void;
   addHeatSpike: (batchId: string, spike: HeatSpike) => void;
+  /** Distributor orders from a supplier. */
+  placeOrder: (order: SupplyOrder) => void;
+  /** Supplier accepts or declines a waiting order. */
+  respondToOrder: (orderId: string, status: 'accepted' | 'declined') => void;
+  /** Supplier ships an accepted order: the new batch is added for everyone. */
+  shipOrder: (orderId: string, batch: Batch) => void;
   /** Clears every demo change (approvals, scans, edits, spikes...) but keeps role and language. */
   resetDemo: () => void;
 }
@@ -82,6 +94,8 @@ const initial = {
   watchlist: [],
   donationResponses: [],
   heatSpikes: {} as Record<string, HeatSpike>,
+  supplyOrders: [] as SupplyOrder[],
+  shippedBatches: [] as Batch[],
 };
 
 export const useStore = create<ShelfieState>()(
@@ -130,8 +144,26 @@ export const useStore = create<ShelfieState>()(
         })),
       addDonationResponse: (r) => set((s) => ({ donationResponses: [...s.donationResponses, r] })),
       addHeatSpike: (batchId, spike) => set((s) => ({ heatSpikes: { ...s.heatSpikes, [batchId]: spike } })),
+      placeOrder: (order) => set((s) => ({ supplyOrders: [...s.supplyOrders, order] })),
+      respondToOrder: (orderId, status) =>
+        set((s) => ({
+          supplyOrders: s.supplyOrders.map((o) => (o.id === orderId && o.status === 'pending' ? { ...o, status, respondedAt: new Date().toISOString() } : o)),
+        })),
+      shipOrder: (orderId, batch) =>
+        set((s) => {
+          const o = s.supplyOrders.find((x) => x.id === orderId);
+          if (!o || o.status !== 'accepted' || s.shippedBatches.some((b) => b.id === batch.id)) return {};
+          return {
+            supplyOrders: s.supplyOrders.map((x) => (x.id === orderId ? { ...x, status: 'shipped' as const, batchId: batch.id, respondedAt: new Date().toISOString() } : x)),
+            shippedBatches: [...s.shippedBatches, batch],
+          };
+        }),
       resetDemo: () => set((s) => ({ ...initial, role: s.role, language: s.language })),
     }),
     { name: 'shelfie-state-v1', storage: createJSONStorage(() => safeStorage), version: 1 },
   ),
 );
+
+// Keep data lookups (passport, scan, stickers) in step with the batches shipped in the demo.
+setShippedBatches(useStore.getState().shippedBatches);
+useStore.subscribe((s) => setShippedBatches(s.shippedBatches));

@@ -6,6 +6,7 @@ import { Card, FreshnessBadge, SectionHeader, StatTile, EmptyState, Tabs, itemVa
 import { useStore } from '../../../state/store';
 import type { BatchStage, FreshnessLabel } from '../../../types';
 import { BatchDrawer } from '../components/BatchDrawer';
+import { SupplierOrders } from '../components/SupplierOrders';
 import { ApprovalNote, ConnectivityChip } from '../components/Chips';
 import { decisionStage, useBatchRows, useImpactItems, type BatchRow, type DecisionStage } from '../data';
 import { passportHref, useDashT } from '../format';
@@ -77,6 +78,8 @@ export function ImporterView() {
           </ul>
         </section>
       )}
+
+      <SupplierOrders />
 
       <SectionHeader title={t('fefo.title')} subtitle={t('fefo.subtitle')} />
       <div className="mb-3">

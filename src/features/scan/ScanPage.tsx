@@ -5,7 +5,7 @@ import { type FormEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Button, Card, Page, SimulatedDataBanner } from '../../components/ui';
-import { batches } from '../../data';
+import { allBatches } from '../../data';
 import { scanToPath } from './parseScan';
 
 type CamState = 'idle' | 'starting' | 'scanning' | 'denied' | 'unavailable' | 'insecure' | 'success';
@@ -146,7 +146,7 @@ export default function ScanPage() {
               className="min-w-0 flex-1 rounded-xl border border-peach bg-white px-3 py-2.5 font-mono text-base"
               data-testid="manual-input"
             />
-            <datalist id="batch-ids">{batches.map((b) => <option key={b.id} value={b.id} />)}</datalist>
+            <datalist id="batch-ids">{allBatches().map((b) => <option key={b.id} value={b.id} />)}</datalist>
             <Button type="submit" data-testid="manual-submit">{t('scan.open')}</Button>
           </div>
           {error && <p role="alert" className="mt-2 text-sm text-fresh-red">{error}</p>}

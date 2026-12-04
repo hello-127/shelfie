@@ -16,6 +16,7 @@ import { resolveBatch, usePassport } from './usePassport';
 
 /** Where a scan by each role is logged (place codes, translated in the UI). */
 export const rolePlace: Record<Role, string> = {
+  supplier: 'origin',
   importer: 'importer_office',
   warehouse: 'warehouse_a',
   retailer: 'shop',
@@ -25,6 +26,7 @@ export const rolePlace: Record<Role, string> = {
 
 const sections: Record<Role, { ids: boolean; mini: boolean; summary: boolean; stage: boolean; timeline: boolean; insights: boolean }> = {
   public: { ids: false, mini: false, summary: false, stage: false, timeline: false, insights: false },
+  supplier: { ids: true, mini: true, summary: true, stage: true, timeline: true, insights: false },
   warehouse: { ids: true, mini: true, summary: true, stage: true, timeline: true, insights: false },
   retailer: { ids: true, mini: true, summary: true, stage: false, timeline: false, insights: false },
   rescue: { ids: true, mini: false, summary: true, stage: false, timeline: false, insights: false },

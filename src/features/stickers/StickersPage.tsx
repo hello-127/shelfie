@@ -4,8 +4,9 @@ import QRCode from 'qrcode';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, LogoMark, Page, SimulatedDataBanner } from '../../components/ui';
-import { batches, getProduct } from '../../data';
+import { batches as baseBatches, getProduct } from '../../data';
 import { digitalLinkPath } from '../../data/gs1';
+import { useStore } from '../../state/store';
 import type { Batch } from '../../types';
 
 const urlFor = (b: Batch) => `${window.location.origin}${digitalLinkPath(b.gtin, b.lot)}`;
@@ -62,7 +63,7 @@ async function downloadPng(b: Batch, labels: { product: string; scan: string; de
   a.click();
 }
 
-function Sticker({ b }: { b: Batch }) {
+export function Sticker({ b }: { b: Batch }) {
   const { t, i18n } = useTranslation('passport');
   const lang = i18n.language === 'ar' ? 'ar' : 'en';
   const product = getProduct(b.productId);
@@ -98,6 +99,8 @@ function Sticker({ b }: { b: Batch }) {
 
 export default function StickersPage() {
   const { t } = useTranslation('passport');
+  const shipped = useStore((s) => s.shippedBatches);
+  const batches = [...baseBatches, ...shipped];
   return (
     <Page>
       <style>{printCss}</style>
